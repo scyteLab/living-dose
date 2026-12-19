@@ -1,0 +1,367 @@
+{
+  "nav": {
+    "main": "Your sections",
+    "groups": {
+      "health": "Health",
+      "food": "Food",
+      "living": "Living well",
+      "you": "You"
+    },
+    "dashboard": "My Dashboard",
+    "health": "My Health",
+    "progress": "My Progress",
+    "care": "My Care",
+    "nutrition": "My Nutrition",
+    "food": "My Food",
+    "wellness": "My Wellness",
+    "community": "My Community",
+    "learning": "My Learning",
+    "family": "My Family",
+    "wallet": "My Wallet",
+    "profile": "My Profile",
+    "scan": "Snap your plate",
+    "soon": "Soon",
+    "soonLong": "Coming soon",
+    "help": "Help",
+    "signOut": "Sign out",
+    "short": {
+      "dashboard": "Home",
+      "health": "Health",
+      "food": "Food",
+      "more": "More"
+    }
+  },
+  "home": {
+    "docTitle": "My Dashboard",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "morningNoName": "Good morning",
+      "afternoonNoName": "Good afternoon",
+      "eveningNoName": "Good evening"
+    },
+    "status": "Your health journey is active.",
+    "statusNew": "Welcome to Living Dose. Let's take it one step at a time.",
+    "next": {
+      "label": "Your next step",
+      "minutes_one": "About 1 minute",
+      "minutes_other": "About {{count}} minutes",
+      "urgent": {
+        "title": "Please speak to a doctor today",
+        "body": "Something in today's check-in needs a doctor's attention. If it feels serious, call 112 or go to the nearest hospital now.",
+        "cta": "Talk to a doctor"
+      },
+      "joinAppt": {
+        "title": "Your consultation is about to start",
+        "body": "Open it now so you're ready when your expert joins.",
+        "cta": "Open consultation"
+      },
+      "healthCheck": {
+        "title": "Complete your health check",
+        "body": "Five minutes of simple questions gives you your Living Score and a meal plan made for you.",
+        "cta": "Start health check"
+      },
+      "checkin": {
+        "title": "Do today's check-in",
+        "body": "Tell us how you feel and how you slept. It builds a record your doctor can see.",
+        "cta": "Check in"
+      },
+      "retake": {
+        "title": "Time for your 4-weekly health check",
+        "body": "Retake it to see how your Living Score has changed.",
+        "cta": "Retake health check"
+      },
+      "plan": {
+        "title": "See your meal plan",
+        "body": "A week of Nigerian meals, planned around your health and budget.",
+        "cta": "Open meal plan"
+      },
+      "water": {
+        "title": "Time for a glass of water",
+        "body": "You're a little behind on water today. Take a quick selfie with your glass to count it.",
+        "cta": "Add a glass"
+      },
+      "logMeal": {
+        "title": "Tick off what you've eaten",
+        "body": "Mark today's meals as eaten, or snap your plate to log something else.",
+        "cta": "Log a meal"
+      },
+      "allDone": {
+        "title": "You're on track for today",
+        "body": "Nothing else needs doing. Read something short and useful while you're here.",
+        "cta": "Browse My Learning"
+      }
+    },
+    "snapshot": {
+      "title": "Today's health snapshot",
+      "score": "Wellness score",
+      "scoreNone": "After your health check",
+      "nutrition": "Nutrition",
+      "mealsUnit": "meals",
+      "mealsNote": "From today's plan",
+      "activity": "Activity",
+      "minUnit": "min",
+      "activityNote": "Goal: {{goal}} minutes",
+      "water": "Water",
+      "glassUnit": "glasses",
+      "waterNote": "Counted with a selfie",
+      "sleep": "Sleep",
+      "sleepNote": "Last night",
+      "sleepNone": "Add it in today's check-in"
+    },
+    "quick": {
+      "title": "Quick actions",
+      "book": "Book consultation",
+      "logMeal": "Log meal",
+      "checkHealth": "Check health",
+      "shop": "Shop healthy food",
+      "community": "Join community"
+    },
+    "week": {
+      "title": "Your progress",
+      "open": "See all",
+      "streak_one": "1-day check-in streak",
+      "streak_other": "{{count}}-day check-in streak",
+      "best_one": "best 1 day",
+      "best_other": "best {{count}} days",
+      "streakStart": "Check in today to start your streak",
+      "checkins": "Check-ins this week",
+      "water": "Water, daily average",
+      "waterValue_one": "1 glass",
+      "waterValue_other": "{{count}} glasses",
+      "active": "Active this week",
+      "activeValue_one": "1 minute",
+      "activeValue_other": "{{count}} minutes"
+    },
+    "forYou": {
+      "title": "Recommended for you",
+      "body": "Picked from your goals and your health check.",
+      "startTitle": "Your Living Dose starting point",
+      "startBody": "Based on the goals you picked. Start with any of these.",
+      "assessment": "Suggested assessment",
+      "assessments": {
+        "healthCheck": "5-minute health check",
+        "checkin": "Daily health check-in"
+      },
+      "expert": "Relevant professional",
+      "expertTitle": "Talk to a {{who}}",
+      "read_one": "Recommended read · 1 min",
+      "read_other": "Recommended read · {{count}} min"
+    }
+  },
+  "health": {
+    "intro": "Your health profile, assessments and readings in one place, ready to share with your doctor.",
+    "startHere": "Start here",
+    "due": "Due",
+    "scoreTitle": "Living Score",
+    "seeResults": "See results",
+    "lastCheck": "Last health check: {{date}}",
+    "dueNow": "Your next health check is due now.",
+    "dueIn_one": "Next health check in 1 day.",
+    "dueIn_other": "Next health check in {{count}} days.",
+    "noScore": "Take the 5-minute health check to get your Living Score: a simple number for how you're doing, and what to work on first.",
+    "startCheck": "Start health check",
+    "readingsTitle": "Latest readings",
+    "addReading": "Add a reading",
+    "bp": "Blood pressure",
+    "sugar": "Blood sugar",
+    "feeling": "Today",
+    "notYet": "Not added yet",
+    "streak_one": "1-day streak",
+    "streak_other": "{{count}}-day streak",
+    "readingsNote": "Add blood pressure or sugar readings in your daily check-in. Your doctor sees them when you share your results.",
+    "toolsTitle": "Health tools",
+    "tools": {
+      "check": {
+        "title": "Health check",
+        "body": "Five minutes of simple questions. Get your Living Score and priorities.",
+        "again": "Retake every 4 weeks to see your progress."
+      },
+      "checkin": {
+        "title": "Daily check-in",
+        "body": "How you feel, sleep, symptoms and readings. One minute a day."
+      },
+      "results": {
+        "title": "My results",
+        "body": "Your Living Score, what it means and what to work on."
+      },
+      "family": {
+        "title": "Family helpers",
+        "body": "Let someone you trust see how you are and get alerts."
+      },
+      "calculators": {
+        "title": "Health calculators",
+        "body": "BMI, calories, water, body fat and ideal weight."
+      },
+      "goals": {
+        "title": "Health goals",
+        "body": "Set a target and a timeline, track it and get reminders."
+      },
+      "records": {
+        "title": "Lab results and prescriptions",
+        "body": "Upload and keep your medical documents safe."
+      }
+    },
+    "disclaimer": "Assessments on Living Dose are for screening and education. They don't replace a diagnosis from a qualified health professional."
+  },
+  "nutrition": {
+    "intro": "Your meal plan, daily targets and everything for eating well, built from Nigerian foods.",
+    "targetsTitle": "Your daily targets",
+    "kcal": "Energy",
+    "perDay": "kcal a day",
+    "protein": "Protein",
+    "salt": "Salt",
+    "max": "at most",
+    "fibre": "Fibre",
+    "atLeast": "at least",
+    "targetsFromCheck": "Worked out from your health check and goals.",
+    "targetsDefault": "General targets for adults. Take the health check to make them yours.",
+    "toolsTitle": "Nutrition tools",
+    "tools": {
+      "plan": {
+        "title": "Meal planner",
+        "body": "Your week of meals. Swap anything, or shuffle the week."
+      },
+      "snap": {
+        "title": "Snap your plate",
+        "body": "Take a photo of your food to see what's in it."
+      },
+      "recipes": {
+        "title": "Recipes",
+        "body": "{{count}} indigenous and modern recipes, with nutrition worked out."
+      },
+      "list": {
+        "title": "Shopping list",
+        "body": "Everything for this week's meals, ready to tick off."
+      },
+      "packs": {
+        "title": "Meal packs",
+        "body": "All the ingredients for several recipes, delivered together."
+      },
+      "diary": {
+        "title": "Food diary",
+        "body": "Log drinks and anything off your plan, with weekly reports."
+      },
+      "assistant": {
+        "title": "AI nutrition assistant",
+        "body": "Ask about foods, get meal ideas and adapt meals to your budget."
+      },
+      "barcode": {
+        "title": "Barcode scanner",
+        "body": "Scan packaged food to see its nutrition."
+      }
+    }
+  },
+  "wellness": {
+    "intro": "Water, movement, sleep and your mind: the habits that keep you well.",
+    "todayTitle": "Today",
+    "water": "Water",
+    "glasses": "glasses",
+    "active": "Active",
+    "minutes": "minutes",
+    "sleep": "Sleep",
+    "lastNight": "last night",
+    "addWater": "Add a glass of water",
+    "moveTitle": "Log your activity",
+    "moveBody": "Walking, dancing, farm work or sport all count. Aim for {{goal}} minutes a day. This week so far: {{week}} minutes.",
+    "addMinutes_one": "1 min",
+    "addMinutes_other": "{{count}} min",
+    "todayMinutes_one": "1 active minute today",
+    "todayMinutes_other": "{{count}} active minutes today",
+    "toolsTitle": "Wellness tools",
+    "tools": {
+      "water": {
+        "title": "Water selfie challenge",
+        "body": "Count each glass with a quick selfie."
+      },
+      "challenges": {
+        "title": "Community challenges",
+        "body": "Join others for walking, water and healthy-eating challenges."
+      },
+      "move": {
+        "title": "Move more",
+        "body": "How to fit 150 active minutes into a busy week."
+      },
+      "strength": {
+        "title": "Strength at home",
+        "body": "Simple exercises with no equipment."
+      },
+      "sleep": {
+        "title": "Better sleep",
+        "body": "Seven habits that help you sleep well."
+      },
+      "mind": {
+        "title": "Mental wellbeing",
+        "body": "Talk to a psychologist, privately, by video, voice or chat."
+      },
+      "workouts": {
+        "title": "Workout plans",
+        "body": "Guided routines that adjust to your goals."
+      },
+      "wearables": {
+        "title": "Watches and step counters",
+        "body": "Sync your steps, sleep and heart rate."
+      }
+    }
+  },
+  "progress": {
+    "intro": "Your streaks, this week and your Living Score over time.",
+    "checkinStreak": "Check-in streak",
+    "days_one": "1 day",
+    "days_other": "{{count}} days",
+    "best_one": "Best: 1 day",
+    "best_other": "Best: {{count}} days",
+    "mealStreak": "Meals logged",
+    "mealNote": "Days in a row",
+    "water": "Water",
+    "waterNote": "Glasses a day this week",
+    "active": "Active minutes",
+    "activeNote": "This week",
+    "scoreTitle": "Living Score over time",
+    "scoreOne": "Your Living Score is {{score}}. Retake the health check every 4 weeks to see it change.",
+    "scoreUp_one": "Up 1 point since your first check. Now {{score}}.",
+    "scoreUp_other": "Up {{count}} points since your first check. Now {{score}}.",
+    "scoreDown_one": "Down 1 point since your first check. Now {{score}}.",
+    "scoreDown_other": "Down {{count}} points since your first check. Now {{score}}.",
+    "noScores": "Your Living Score will show here after your first health check.",
+    "weekTitle": "Check-ins this week",
+    "weekDone": "Today's check-in is done. Well done.",
+    "weekTodo": "You haven't checked in today yet.",
+    "viewCheckin": "See today's check-in",
+    "doCheckin": "Check in now"
+  },
+  "wallet": {
+    "intro": "Pay for care and food, save towards your health, and support others. Coming soon.",
+    "plannedTitle": "What's coming",
+    "items": {
+      "personal": {
+        "title": "Personal wallet",
+        "body": "Pay for consultations and food in one tap."
+      },
+      "family": {
+        "title": "Family wallet",
+        "body": "One wallet for the whole household."
+      },
+      "savings": {
+        "title": "Health savings",
+        "body": "Save a little at a time towards health goals and check-ups."
+      },
+      "sponsored": {
+        "title": "Sponsored wallet",
+        "body": "Let family abroad or your employer top up your health budget."
+      },
+      "insurance": {
+        "title": "Health plans",
+        "body": "Buy health cover and get emergency support."
+      },
+      "donate": {
+        "title": "Give and sponsor",
+        "body": "Sponsor meals and care for children, older people and hospital patients."
+      }
+    },
+    "partners": "My Wallet will be run with licensed financial partners, so your money is protected.",
+    "shop": "Shop healthy food",
+    "care": "Book an expert"
+  }
+}

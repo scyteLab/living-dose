@@ -8,8 +8,15 @@
   "optional": "(if you want)",
   "legalLine": "If you continue, you agree to our <terms>Terms of use</terms> and <privacy>Privacy policy</privacy>.",
   "demo": "Demo mode: Supabase never connect, so no real code go come. Put any 6 numbers make you continue.",
-  "phone": { "label": "Phone number", "countryLabel": "Country code", "looksGood": "E correct. Your code go come by text message." },
-  "email": { "label": "Email address", "placeholder": "you@example.com" },
+  "phone": {
+    "label": "Phone number",
+    "countryLabel": "Country code",
+    "looksGood": "E correct. Your code go come by text message."
+  },
+  "email": {
+    "label": "Email address",
+    "placeholder": "you@example.com"
+  },
   "steps": {
     "label": "How far you don reach for sign-up",
     "account": "Account",
@@ -29,10 +36,22 @@
     "streak": "6 days straight of healthy living",
     "free": "Free to join. No card needed.",
     "benefits": {
-      "check": { "title": "Free health check and Living Score", "body": "Know where you stand for five minutes." },
-      "plans": { "title": "Meal plans for your body and your pocket", "body": "Dem build am from food wey you sabi, dietitians check am." },
-      "experts": { "title": "Experts dey near you for phone", "body": "Dietitians, doctors and psychologists by video, voice or chat." },
-      "family": { "title": "Care for your whole family", "body": "One account for everybody for house, and your people for abroad." }
+      "check": {
+        "title": "Free health check and Living Score",
+        "body": "Know where you stand for five minutes."
+      },
+      "plans": {
+        "title": "Meal plans for your body and your pocket",
+        "body": "Dem build am from food wey you sabi, dietitians check am."
+      },
+      "experts": {
+        "title": "Experts dey near you for phone",
+        "body": "Dietitians, doctors and psychologists by video, voice or chat."
+      },
+      "family": {
+        "title": "Care for your whole family",
+        "body": "One account for everybody for house, and your people for abroad."
+      }
     },
     "security": {
       "encrypted": "We lock your health records well well (encrypted).",
@@ -114,28 +133,50 @@
     "panelTitle": "Tell us small about yourself.",
     "panelSub": "This one go shape your meal plan, your reminders and the experts wey we go suggest.",
     "who": {
-      "me": { "title": "Only me", "body": "Plans and tracking for yourself." },
-      "family": { "title": "My family", "body": "Profile for everybody for house." },
-      "abroad": { "title": "Person wey I love", "body": "Care for person for home, from abroad." }
+      "me": {
+        "title": "Only me",
+        "body": "Plans and tracking for yourself."
+      },
+      "family": {
+        "title": "My family",
+        "body": "Profile for everybody for house."
+      },
+      "abroad": {
+        "title": "Person wey I love",
+        "body": "Care for person for home, from abroad."
+      }
     },
     "goalsTitle": "Wetin you want make we help you with?",
     "goals": {
       "eat": "Chop healthy",
       "weight": "Lose weight",
       "sugar": "Control blood sugar",
-      "heart": "Heart health",
+      "heart": "Heart and blood pressure",
       "pregnancy": "Healthy pregnancy",
       "kids": "Feed my pikin well",
-      "energy": "More energy"
+      "energy": "More energy",
+      "gain": "Add healthy weight",
+      "fitness": "Make my body strong",
+      "mind": "Make my mind settle",
+      "prevent": "Stop sickness before e start"
     },
     "submit": "Continue",
     "skip": "Skip am for now",
     "footer": "Wetin you choose go shape your plan. Change am anytime for Settings.",
     "viewTitle": "How you want the app to look?",
     "view": {
-      "full": { "title": "Full view", "body": "Your score, meal plan, habits and more, all for one page." },
-      "simple": { "title": "Simple view", "body": "Six big picture buttons, bigger writing and button wey go read am for you. E good for our papa and mama." }
-    }
+      "full": {
+        "title": "Full view",
+        "body": "Your score, meal plan, habits and more, all for one page."
+      },
+      "simple": {
+        "title": "Simple view",
+        "body": "Six big picture buttons, bigger writing and button wey go read am for you. E good for our papa and mama."
+      }
+    },
+    "goalsLead": "Pick as many as you want. You fit change dem any time.",
+    "whoShort": "Na for who?",
+    "submitDashboard": "Go my dashboard"
   },
   "welcome": {
     "docTitle": "Welcome",
@@ -145,9 +186,18 @@
     "goHome": "Go to my home",
     "startHere": "Start here",
     "next": {
-      "check": { "title": "Do your free health check", "body": "About 5 minutes. E go open your Living Score and your plan." },
-      "shop": { "title": "Check healthy food", "body": "Fresh food wey you fit trace, and meal packs." },
-      "care": { "title": "Meet dietitian", "body": "Book video, voice or chat meeting." }
+      "check": {
+        "title": "Do your free health check",
+        "body": "About 5 minutes. E go open your Living Score and your plan."
+      },
+      "shop": {
+        "title": "Check healthy food",
+        "body": "Fresh food wey you fit trace, and meal packs."
+      },
+      "care": {
+        "title": "Meet dietitian",
+        "body": "Book video, voice or chat meeting."
+      }
     }
   },
   "errors": {

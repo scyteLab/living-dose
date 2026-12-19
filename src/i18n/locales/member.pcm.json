@@ -1,0 +1,367 @@
+{
+  "nav": {
+    "main": "Your sections",
+    "groups": {
+      "health": "Health",
+      "food": "Food",
+      "living": "Live well",
+      "you": "You"
+    },
+    "dashboard": "My Dashboard",
+    "health": "My Health",
+    "progress": "My Progress",
+    "care": "My Care",
+    "nutrition": "My Nutrition",
+    "food": "My Food",
+    "wellness": "My Wellness",
+    "community": "My Community",
+    "learning": "My Learning",
+    "family": "My Family",
+    "wallet": "My Wallet",
+    "profile": "My Profile",
+    "scan": "Snap your food",
+    "soon": "Soon",
+    "soonLong": "E dey come soon",
+    "help": "Help",
+    "signOut": "Comot",
+    "short": {
+      "dashboard": "Home",
+      "health": "Health",
+      "food": "Food",
+      "more": "More"
+    }
+  },
+  "home": {
+    "docTitle": "My Dashboard",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "morningNoName": "Good morning",
+      "afternoonNoName": "Good afternoon",
+      "eveningNoName": "Good evening"
+    },
+    "status": "Your health journey dey move.",
+    "statusNew": "Welcome to Living Dose. Make we dey go small small.",
+    "next": {
+      "label": "Wetin you go do next",
+      "minutes_one": "Like 1 minute",
+      "minutes_other": "Like {{count}} minutes",
+      "urgent": {
+        "title": "Abeg talk to doctor today",
+        "body": "Something for your check-in today need doctor eye. If e serious, call 112 or go the hospital wey near you now now.",
+        "cta": "Talk to doctor"
+      },
+      "joinAppt": {
+        "title": "Your meeting with expert don almost start",
+        "body": "Open am now so you go ready when your expert enter.",
+        "cta": "Open the meeting"
+      },
+      "healthCheck": {
+        "title": "Finish your health check",
+        "body": "Five minutes of simple questions go give you your Living Score and meal plan wey dem make for you.",
+        "cta": "Start health check"
+      },
+      "checkin": {
+        "title": "Do your check-in for today",
+        "body": "Tell us how your body be and how you sleep. E go build record wey your doctor fit see.",
+        "cta": "Check in"
+      },
+      "retake": {
+        "title": "Time don reach for your 4-week health check",
+        "body": "Do am again make you see how your Living Score don change.",
+        "cta": "Do health check again"
+      },
+      "plan": {
+        "title": "See your meal plan",
+        "body": "One week of Naija food, wey dem plan for your health and your pocket.",
+        "cta": "Open meal plan"
+      },
+      "water": {
+        "title": "Time to drink one glass of water",
+        "body": "You never drink reach today. Snap quick selfie with your glass make e count.",
+        "cta": "Add one glass"
+      },
+      "logMeal": {
+        "title": "Mark the food wey you don chop",
+        "body": "Mark today food say you don chop am, or snap your plate if na another thing you chop.",
+        "cta": "Log food"
+      },
+      "allDone": {
+        "title": "You dey on track for today",
+        "body": "Nothing remain to do. Read something short wey go help you while you dey here.",
+        "cta": "Go My Learning"
+      }
+    },
+    "snapshot": {
+      "title": "How your health be today",
+      "score": "Wellness score",
+      "scoreNone": "After your health check",
+      "nutrition": "Food",
+      "mealsUnit": "meals",
+      "mealsNote": "From today plan",
+      "activity": "Exercise",
+      "minUnit": "min",
+      "activityNote": "Target: {{goal}} minutes",
+      "water": "Water",
+      "glassUnit": "glasses",
+      "waterNote": "We dey count am with selfie",
+      "sleep": "Sleep",
+      "sleepNote": "Last night",
+      "sleepNone": "Add am for today check-in"
+    },
+    "quick": {
+      "title": "Quick things to do",
+      "book": "Book expert",
+      "logMeal": "Log food",
+      "checkHealth": "Check health",
+      "shop": "Buy healthy food",
+      "community": "Join community"
+    },
+    "week": {
+      "title": "How you dey progress",
+      "open": "See all",
+      "streak_one": "1 day check-in straight",
+      "streak_other": "{{count}} days check-in straight",
+      "best_one": "your best na 1 day",
+      "best_other": "your best na {{count}} days",
+      "streakStart": "Check in today make your streak start",
+      "checkins": "Check-in for this week",
+      "water": "Water, every day average",
+      "waterValue_one": "1 glass",
+      "waterValue_other": "{{count}} glasses",
+      "active": "Exercise this week",
+      "activeValue_one": "1 minute",
+      "activeValue_other": "{{count}} minutes"
+    },
+    "forYou": {
+      "title": "Wetin we recommend for you",
+      "body": "We pick am from your goals and your health check.",
+      "startTitle": "Where you go start for Living Dose",
+      "startBody": "From the goals wey you pick. Start with any one.",
+      "assessment": "Check wey we suggest",
+      "assessments": {
+        "healthCheck": "5-minute health check",
+        "checkin": "Daily health check-in"
+      },
+      "expert": "Expert wey fit help you",
+      "expertTitle": "Talk to {{who}}",
+      "read_one": "Something to read · 1 min",
+      "read_other": "Something to read · {{count}} min"
+    }
+  },
+  "health": {
+    "intro": "Your health profile, checks and readings for one place, ready to show your doctor.",
+    "startHere": "Start here",
+    "due": "Time don reach",
+    "scoreTitle": "Living Score",
+    "seeResults": "See result",
+    "lastCheck": "Last health check: {{date}}",
+    "dueNow": "Time don reach for your next health check.",
+    "dueIn_one": "Next health check go reach in 1 day.",
+    "dueIn_other": "Next health check go reach in {{count}} days.",
+    "noScore": "Do the 5-minute health check make you get your Living Score: one simple number wey show how you dey, and wetin to work on first.",
+    "startCheck": "Start health check",
+    "readingsTitle": "Your last readings",
+    "addReading": "Add reading",
+    "bp": "Blood pressure",
+    "sugar": "Blood sugar",
+    "feeling": "Today",
+    "notYet": "You never add am",
+    "streak_one": "1 day straight",
+    "streak_other": "{{count}} days straight",
+    "readingsNote": "Add your blood pressure or sugar reading for your daily check-in. Your doctor go see dem when you share your result.",
+    "toolsTitle": "Health tools",
+    "tools": {
+      "check": {
+        "title": "Health check",
+        "body": "Five minutes of simple questions. Get your Living Score and wetin to face first.",
+        "again": "Do am again every 4 weeks make you see your progress."
+      },
+      "checkin": {
+        "title": "Daily check-in",
+        "body": "How you feel, how you sleep, wetin dey worry your body and your readings. One minute every day."
+      },
+      "results": {
+        "title": "My result",
+        "body": "Your Living Score, wetin e mean and wetin to work on."
+      },
+      "family": {
+        "title": "Family helpers",
+        "body": "Make person wey you trust see how you dey and get alert."
+      },
+      "calculators": {
+        "title": "Health calculators",
+        "body": "BMI, calories, water, body fat and the weight wey fit you."
+      },
+      "goals": {
+        "title": "Health goals",
+        "body": "Set target and time, follow am and get reminder."
+      },
+      "records": {
+        "title": "Lab result and prescription",
+        "body": "Upload and keep your hospital papers safe."
+      }
+    },
+    "disclaimer": "The checks for Living Dose na for screening and to teach you. E no fit replace wetin correct health worker go tell you."
+  },
+  "nutrition": {
+    "intro": "Your meal plan, wetin you need every day and everything to chop well, from Naija food.",
+    "targetsTitle": "Wetin you need every day",
+    "kcal": "Energy",
+    "perDay": "kcal every day",
+    "protein": "Protein",
+    "salt": "Salt",
+    "max": "no pass this",
+    "fibre": "Fibre",
+    "atLeast": "at least",
+    "targetsFromCheck": "We calculate am from your health check and your goals.",
+    "targetsDefault": "General target for big people. Do health check make e be your own.",
+    "toolsTitle": "Food tools",
+    "tools": {
+      "plan": {
+        "title": "Meal planner",
+        "body": "Your food for the week. Change any one, or shuffle the whole week."
+      },
+      "snap": {
+        "title": "Snap your food",
+        "body": "Snap your food make you see wetin dey inside."
+      },
+      "recipes": {
+        "title": "Recipes",
+        "body": "{{count}} local and modern recipes, with their nutrition."
+      },
+      "list": {
+        "title": "Market list",
+        "body": "Everything for this week food, ready make you tick am."
+      },
+      "packs": {
+        "title": "Meal packs",
+        "body": "All the things for plenty recipes, we go deliver am together."
+      },
+      "diary": {
+        "title": "Food diary",
+        "body": "Write drinks and anything wey no dey your plan, with report every week."
+      },
+      "assistant": {
+        "title": "AI food helper",
+        "body": "Ask about food, get meal idea and make food fit your pocket."
+      },
+      "barcode": {
+        "title": "Barcode scanner",
+        "body": "Scan packaged food make you see wetin dey inside."
+      }
+    }
+  },
+  "wellness": {
+    "intro": "Water, exercise, sleep and your mind: the habits wey dey keep you well.",
+    "todayTitle": "Today",
+    "water": "Water",
+    "glasses": "glasses",
+    "active": "Exercise",
+    "minutes": "minutes",
+    "sleep": "Sleep",
+    "lastNight": "last night",
+    "addWater": "Add one glass of water",
+    "moveTitle": "Write your exercise",
+    "moveBody": "Waka, dance, farm work or sport, all of dem count. Try do {{goal}} minutes every day. This week reach now: {{week}} minutes.",
+    "addMinutes_one": "1 min",
+    "addMinutes_other": "{{count}} min",
+    "todayMinutes_one": "1 minute exercise today",
+    "todayMinutes_other": "{{count}} minutes exercise today",
+    "toolsTitle": "Wellness tools",
+    "tools": {
+      "water": {
+        "title": "Water selfie challenge",
+        "body": "Count every glass with quick selfie."
+      },
+      "challenges": {
+        "title": "Community challenges",
+        "body": "Join other people for waka, water and healthy food challenges."
+      },
+      "move": {
+        "title": "Move your body more",
+        "body": "How to fit 150 minutes of exercise inside busy week."
+      },
+      "strength": {
+        "title": "Strength for house",
+        "body": "Simple exercise wey no need any equipment."
+      },
+      "sleep": {
+        "title": "Better sleep",
+        "body": "Seven habits wey go help you sleep well."
+      },
+      "mind": {
+        "title": "Your mind",
+        "body": "Talk to psychologist for private, by video, voice or chat."
+      },
+      "workouts": {
+        "title": "Workout plans",
+        "body": "Exercise routine wey go follow your goals."
+      },
+      "wearables": {
+        "title": "Watch and step counter",
+        "body": "Connect your steps, sleep and heart rate."
+      }
+    }
+  },
+  "progress": {
+    "intro": "Your streaks, this week and your Living Score as e dey change.",
+    "checkinStreak": "Check-in straight",
+    "days_one": "1 day",
+    "days_other": "{{count}} days",
+    "best_one": "Best: 1 day",
+    "best_other": "Best: {{count}} days",
+    "mealStreak": "Food wey you log",
+    "mealNote": "Days straight",
+    "water": "Water",
+    "waterNote": "Glasses every day this week",
+    "active": "Exercise minutes",
+    "activeNote": "This week",
+    "scoreTitle": "Your Living Score as e dey change",
+    "scoreOne": "Your Living Score na {{score}}. Do health check again every 4 weeks make you see am change.",
+    "scoreUp_one": "E don go up 1 point since your first check. E don reach {{score}}.",
+    "scoreUp_other": "E don go up {{count}} points since your first check. E don reach {{score}}.",
+    "scoreDown_one": "E don come down 1 point since your first check. E na {{score}} now.",
+    "scoreDown_other": "E don come down {{count}} points since your first check. E na {{score}} now.",
+    "noScores": "Your Living Score go show here after your first health check.",
+    "weekTitle": "Check-in for this week",
+    "weekDone": "You don do today check-in. Well done.",
+    "weekTodo": "You never check in today.",
+    "viewCheckin": "See today check-in",
+    "doCheckin": "Check in now"
+  },
+  "wallet": {
+    "intro": "Pay for care and food, save for your health, and support other people. E dey come soon.",
+    "plannedTitle": "Wetin dey come",
+    "items": {
+      "personal": {
+        "title": "Your own wallet",
+        "body": "Pay for expert and food with one touch."
+      },
+      "family": {
+        "title": "Family wallet",
+        "body": "One wallet for everybody for house."
+      },
+      "savings": {
+        "title": "Health savings",
+        "body": "Save small small for your health goals and check-up."
+      },
+      "sponsored": {
+        "title": "Sponsored wallet",
+        "body": "Make family wey dey abroad or your work fill your health money."
+      },
+      "insurance": {
+        "title": "Health plans",
+        "body": "Buy health cover and get help for emergency."
+      },
+      "donate": {
+        "title": "Give and sponsor",
+        "body": "Sponsor food and care for children, old people and people wey dey hospital."
+      }
+    },
+    "partners": "My Wallet go run with licensed money partners, so your money go dey safe.",
+    "shop": "Buy healthy food",
+    "care": "Book expert"
+  }
+}

@@ -22,6 +22,7 @@ import simpleEn from './locales/simple.en.json'
 import checkinEn from './locales/checkin.en.json'
 import familyEn from './locales/family.en.json'
 import pushEn from './locales/push.en.json'
+import memberEn from './locales/member.en.json'
 
 // Every piece of UI text lives in locales/*.json so we can add
 // French, Yoruba, Hausa, Igbo, Swahili and more without touching components.
@@ -59,6 +60,7 @@ i18n.use(initReactI18next).init({
       checkin: checkinEn,
       family: familyEn,
       push: pushEn,
+      member: memberEn,
     },
     pcm,
   },

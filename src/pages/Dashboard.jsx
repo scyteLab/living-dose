@@ -1,132 +1,114 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GlassWater, ScanLine, Video } from 'lucide-react'
-import CheckinCard from '@/components/checkin/CheckinCard'
 import FamilyStrip from '@/components/family/FamilyStrip'
 import SimpleHome from '@/components/simple/SimpleHome'
 import SimplePrompt from '@/components/simple/SimplePrompt'
-import GettingStarted from '@/components/dashboard/GettingStarted'
-import Habits from '@/components/dashboard/Habits'
 import NextConsultation from '@/components/dashboard/NextConsultation'
-import ScoreCard from '@/components/dashboard/ScoreCard'
-import { OrderCard, ReadCard, WeeklyFocus } from '@/components/dashboard/SideCards'
+import { OrderCard } from '@/components/dashboard/SideCards'
 import TodayMeals from '@/components/dashboard/TodayMeals'
-import WeekStrip from '@/components/dashboard/WeekStrip'
-import styles from '@/components/dashboard/Dashboard.module.css'
-import Button from '@/components/ui/Button'
-import { PROFESSIONALS_BY_ID } from '@/data/professionals'
+import NextStep from '@/components/member/home/NextStep'
+import Snapshot from '@/components/member/home/Snapshot'
+import QuickActions from '@/components/member/home/QuickActions'
+import WeekProgress from '@/components/member/home/WeekProgress'
+import ForYou from '@/components/member/home/ForYou'
+import styles from '@/components/member/home/Home.module.css'
 import useAuth from '@/hooks/useAuth'
+import useCheckins from '@/hooks/useCheckins'
 import useDashboard from '@/hooks/useDashboard'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
 import useMealPlan from '@/hooks/useMealPlan'
-import { relativeWhen } from '@/lib/care/format'
-import { partOfDay } from '@/lib/dashboard/insights'
+import { fullCheckStatus, isUrgent, weekDots } from '@/lib/checkin/checkins'
+import { partOfDay, weekMinutes, weekWaterAverage } from '@/lib/dashboard/insights'
+import { nextStep } from '@/lib/member/nextStep'
+import { recommendations } from '@/lib/member/recommend'
 import { useSimpleView } from '@/lib/simple/view'
 import { formatLocale } from '@/i18n'
 
 const todayIndex = () => (new Date().getDay() + 6) % 7
 
-/** Signed-in Home: today at a glance, built from the person's own data. */
+/**
+ * My Dashboard. One page for every member, new or not, laid out as in the brief:
+ * your next step, today's health snapshot, quick actions, today's plan,
+ * your progress and what's recommended for you.
+ */
 export default function Dashboard() {
-  const { t, i18n } = useTranslation('dashboard')
-  const tc = useTranslation('care').t
-  useDocumentTitle(t('docTitle'))
+  const { t, i18n } = useTranslation('member')
+  useDocumentTitle(t('home.docTitle'))
   const { user, firstName } = useAuth()
   const dash = useDashboard(user)
   const mp = useMealPlan(user)
+  const ci = useCheckins(user.id)
   // The time the page opened, so everything on it agrees on "now"
-  const [now] = useState(() => Date.now())
+  const [now] = useState(() => new Date())
   const [simple, setSimple] = useSimpleView(user?.id)
+  const goals = user.user_metadata?.goals
+  const recs = useMemo(() => recommendations(goals ?? [], dash.record ?? null), [goals, dash.record])
 
   // Simple view: six big picture buttons instead of the full dashboard
   if (simple) {
-    if (dash.loading) return <div className={styles.loading} role="status" aria-label={t('docTitle')} />
+    if (dash.loading) return <div className={styles.loading} role="status" aria-label={t('home.docTitle')} />
     return <SimpleHome userId={user.id} firstName={firstName} water={dash.todayHabits.water} onFullView={() => setSimple(false)} />
   }
 
-  if (dash.loading || mp.loading || !mp.plan) return <div className={styles.loading} role="status" aria-label={t('docTitle')} />
-
-  // New members: the getting-started checklist until the health check is done
-  if (!dash.record) {
-    return (
-      <>
-        <GettingStarted
-          firstName={firstName}
-          status={{ hasResult: false, planSeen: dash.planSeen, hasOrder: dash.hasOrder, hasAppointment: dash.hasAppointment }}
-          water={dash.todayHabits.water}
-        />
-        <div className={styles.simplePrompt}>
-          <FamilyStrip userId={user.id} />
-        </div>
-        <div className={styles.simplePrompt}>
-          <SimplePrompt onSwitch={() => setSimple(true)} />
-        </div>
-      </>
-    )
-  }
+  if (dash.loading || mp.loading || !mp.plan) return <div className={styles.loading} role="status" aria-label={t('home.docTitle')} />
 
   const di = mp.weekOffset === 0 ? todayIndex() : 0
   const day = mp.plan.days[di]
   const slots = Object.keys(day.meals).filter((s) => day.meals[s])
-  const done = slots.filter((s) => mp.week.eaten[`${di}.${s}`]).length
-  const part = partOfDay()
-  const dateText = new Intl.DateTimeFormat(formatLocale(i18n.language), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+  const meals = { done: slots.filter((s) => mp.week.eaten[`${di}.${s}`]).length, total: slots.length }
+  const isNew = !dash.record
 
-  // One-line summary of the day
-  const lines = [done ? t('summaryMeals', { done, total: slots.length }) : t('summaryNoneYet')]
-  if (dash.nextAppt && new Date(dash.nextAppt.start).getTime() - now < 48 * 3600e3) {
-    lines.push(
-      t('summaryAppt', {
-        name: PROFESSIONALS_BY_ID[dash.nextAppt.professionalId].name,
-        when: relativeWhen(dash.nextAppt.start, formatLocale(i18n.language), tc),
-      }),
-    )
-  }
+  const step = nextStep({
+    hasRecord: !isNew,
+    fullCheck: fullCheckStatus(dash.record?.createdAt, now).state,
+    checkin: ci.todays,
+    urgent: isUrgent(ci.todays),
+    nextAppt: dash.nextAppt,
+    planSeen: dash.planSeen,
+    water: dash.todayHabits.water,
+    mealsDone: meals.done,
+    now,
+  })
+
+  const part = partOfDay(now)
+  const dateText = new Intl.DateTimeFormat(formatLocale(i18n.language), { weekday: 'long', day: 'numeric', month: 'long' }).format(now)
 
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <div className={styles.headText}>
-          <p className={styles.eyebrow}>{dateText}</p>
-          <h1 className={styles.title}>{firstName ? t(`greeting.${part}`, { name: firstName }) : t(`greeting.${part}NoName`)}</h1>
-          <p className={styles.lead}>{lines.join(' ')}</p>
-        </div>
-        <div className={styles.quick}>
-          <Button to="/scan" variant="outline" size="sm">
-            <ScanLine size={18} strokeWidth={2} aria-hidden="true" />
-            {t('snap')}
-          </Button>
-          <Button to="/challenges/water" variant="outline" size="sm">
-            <GlassWater size={18} strokeWidth={2} aria-hidden="true" />
-            {t('waterSelfie')}
-          </Button>
-          <Button to="/care" variant="care" size="sm">
-            <Video size={18} strokeWidth={2} aria-hidden="true" />
-            {t('bookExpert')}
-          </Button>
-        </div>
+        <p className={styles.eyebrow}>{dateText}</p>
+        <h1 className={styles.title}>{firstName ? t(`home.greeting.${part}`, { name: firstName }) : t(`home.greeting.${part}NoName`)}</h1>
+        <p className={styles.status}>
+          <span className={styles.statusDot} aria-hidden="true" />
+          {isNew ? t('home.statusNew') : t('home.status')}
+        </p>
       </header>
 
-      <CheckinCard userId={user.id} />
+      <NextStep step={step} />
+
       <FamilyStrip userId={user.id} />
 
-      <div className={styles.rowA}>
-        <ScoreCard record={dash.record} now={now} />
+      <Snapshot record={dash.record} meals={meals} minutes={dash.todayHabits.minutes} water={dash.todayHabits.water} checkin={ci.todays} />
+
+      <QuickActions />
+
+      <div className={styles.row}>
         <TodayMeals day={day} dayIndex={di} eaten={mp.week.eaten} onToggle={(slot) => mp.toggleEaten(di, slot)} target={mp.targets.kcal} />
+        <div className={styles.stack}>
+          <NextConsultation appt={dash.nextAppt} />
+          {dash.latestOrder && <OrderCard order={dash.latestOrder} />}
+        </div>
       </div>
 
-      <div className={styles.rowB}>
-        <Habits today={dash.todayHabits} addMinutes={dash.addMinutes} setMood={dash.setMood} />
-        <NextConsultation appt={dash.nextAppt} />
+      <div className={styles.row}>
+        <WeekProgress
+          dots={weekDots(ci.list, ci.today)}
+          streak={ci.streak}
+          waterAvg={weekWaterAverage(dash.habits, now)}
+          minutes={weekMinutes(dash.habits, now)}
+        />
+        <ForYou recs={recs} isNew={isNew} />
       </div>
-
-      <div className={styles.rowC}>
-        <WeeklyFocus record={dash.record} habits={dash.habits} />
-        <OrderCard order={dash.latestOrder} />
-        <ReadCard record={dash.record} />
-      </div>
-
-      <WeekStrip planStore={mp.store} habits={dash.habits} />
 
       <SimplePrompt onSwitch={() => setSimple(true)} />
     </div>

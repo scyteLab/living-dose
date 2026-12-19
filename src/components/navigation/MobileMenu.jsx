@@ -9,6 +9,7 @@ import useRegion from '@/hooks/useRegion'
 import useAuth from '@/hooks/useAuth'
 import { siteNav, languages } from '@/config/navigation'
 import RegionOptions from './RegionOptions'
+import { SectionList } from '@/components/member/MemberSidebar'
 import styles from './MobileMenu.module.css'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), summary, input:not([disabled])'
@@ -71,21 +72,26 @@ export default function MobileMenu({ id, open, onClose }) {
           </button>
         </div>
 
-        <nav aria-label={t('nav.main')}>
-          <ul className={styles.list}>
-            {siteNav.map(({ key, path, icon: Icon, tone }) => (
-              <li key={key}>
-                <NavLink to={path} end={path === '/'} onClick={onClose} className={({ isActive }) => clsx(styles.link, isActive && styles.active)}>
-                  <span className={clsx(styles.badge, styles[tone])} aria-hidden="true">
-                    <Icon size={20} strokeWidth={1.8} />
-                  </span>
-                  <span className={styles.linkText}>{t(`nav.${key}`)}</span>
-                  <ChevronRight className={styles.arrow} size={18} strokeWidth={2} aria-hidden="true" />
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {user ? (
+          // Members see their own sections (My Health, My Nutrition and so on)
+          <SectionList onNavigate={onClose} />
+        ) : (
+          <nav aria-label={t('nav.main')}>
+            <ul className={styles.list}>
+              {siteNav.map(({ key, path, icon: Icon, tone }) => (
+                <li key={key}>
+                  <NavLink to={path} end={path === '/'} onClick={onClose} className={({ isActive }) => clsx(styles.link, isActive && styles.active)}>
+                    <span className={clsx(styles.badge, styles[tone])} aria-hidden="true">
+                      <Icon size={20} strokeWidth={1.8} />
+                    </span>
+                    <span className={styles.linkText}>{t(`nav.${key}`)}</span>
+                    <ChevronRight className={styles.arrow} size={18} strokeWidth={2} aria-hidden="true" />
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <details className={styles.region}>
           <summary className={styles.summary}>

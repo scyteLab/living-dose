@@ -151,10 +151,14 @@
       "eat": "Eat healthier",
       "weight": "Lose weight",
       "sugar": "Manage blood sugar",
-      "heart": "Heart health",
+      "heart": "Heart and blood pressure",
       "pregnancy": "Healthy pregnancy",
       "kids": "Feed my children well",
-      "energy": "More energy"
+      "energy": "More energy",
+      "gain": "Gain healthy weight",
+      "fitness": "Get fitter",
+      "mind": "Feel better in my mind",
+      "prevent": "Prevent disease"
     },
     "submit": "Continue",
     "skip": "Skip for now",
@@ -169,7 +173,10 @@
         "title": "Simple view",
         "body": "Six big picture buttons, bigger text and a Read to me button. Good for older family members."
       }
-    }
+    },
+    "goalsLead": "Pick as many as you like. You can change them any time.",
+    "whoShort": "Who is it for?",
+    "submitDashboard": "Go to my dashboard"
   },
   "welcome": {
     "docTitle": "Welcome",

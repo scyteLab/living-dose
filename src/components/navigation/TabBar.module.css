@@ -26,9 +26,18 @@
   text-decoration: none;
 }
 
-.active_leaf  { color: var(--leaf-deep);  font-weight: 700; }
-.active_ember { color: var(--ember-deep); font-weight: 700; }
-.active_sky   { color: var(--sky-deep);   font-weight: 700; }
+.active_leaf {
+  color: var(--leaf-deep);
+  font-weight: 700;
+}
+.active_ember {
+  color: var(--ember-deep);
+  font-weight: 700;
+}
+.active_sky {
+  color: var(--sky-deep);
+  font-weight: 700;
+}
 
 .fab {
   justify-self: center;
@@ -51,4 +60,11 @@
   .tabbar {
     display: none;
   }
+}
+
+/* The member "More" tab is a button that opens the menu */
+.tabButton {
+  border: 0;
+  background: none;
+  padding: 0;
 }

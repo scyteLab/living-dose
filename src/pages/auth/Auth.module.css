@@ -416,10 +416,26 @@
   border-color: #d3ccbc;
 }
 
-.goal_leaf  { border-color: var(--leaf-deep);  background: var(--leaf-tint);  color: var(--leaf-deep); }
-.goal_ember { border-color: var(--ember-deep); background: var(--ember-tint); color: var(--ember-deep); }
-.goal_sky   { border-color: var(--sky-deep);   background: var(--sky-tint);   color: var(--sky-deep); }
-.goal_plum  { border-color: var(--plum);       background: var(--plum-tint);  color: var(--plum); }
+.goal_leaf {
+  border-color: var(--leaf-deep);
+  background: var(--leaf-tint);
+  color: var(--leaf-deep);
+}
+.goal_ember {
+  border-color: var(--ember-deep);
+  background: var(--ember-tint);
+  color: var(--ember-deep);
+}
+.goal_sky {
+  border-color: var(--sky-deep);
+  background: var(--sky-tint);
+  color: var(--sky-deep);
+}
+.goal_plum {
+  border-color: var(--plum);
+  background: var(--plum-tint);
+  color: var(--plum);
+}
 
 .skip {
   justify-self: center;
@@ -469,4 +485,10 @@
   .submit {
     height: 44px;
   }
+}
+
+/* "Who is it for?" chips are radios inside labels */
+.goalChip:has(input:focus-visible) {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
 }

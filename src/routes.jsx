@@ -1,6 +1,7 @@
 /* Route config, not a component file, so the fast-refresh rule doesn't apply here */
 /* eslint-disable react-refresh/only-export-components */
 import { lazy } from 'react'
+import { Navigate } from 'react-router-dom'
 import AppShell from '@/layouts/AppShell'
 import RouteError from '@/components/system/RouteError'
 import AuthShell from '@/components/auth/AuthShell'
@@ -10,6 +11,11 @@ import HealthCheckProvider from '@/providers/HealthCheckProvider'
 // Pages load on demand so the first screen stays small and fast on mobile data.
 const Home = lazy(() => import('@/pages/Home'))
 const Plan = lazy(() => import('@/pages/Plan'))
+const HealthHub = lazy(() => import('@/pages/my/HealthHub'))
+const NutritionHub = lazy(() => import('@/pages/my/NutritionHub'))
+const WellnessHub = lazy(() => import('@/pages/my/WellnessHub'))
+const ProgressPage = lazy(() => import('@/pages/my/ProgressPage'))
+const WalletPage = lazy(() => import('@/pages/my/WalletPage'))
 const Scan = lazy(() => import('@/pages/Scan'))
 const CheckIn = lazy(() => import('@/pages/CheckIn'))
 const Family = lazy(() => import('@/pages/Family'))
@@ -61,7 +67,6 @@ const SignIn = lazy(() => import('@/pages/auth/SignIn'))
 const SignUp = lazy(() => import('@/pages/auth/SignUp'))
 const Verify = lazy(() => import('@/pages/auth/Verify'))
 const Onboarding = lazy(() => import('@/pages/auth/Onboarding'))
-const Welcome = lazy(() => import('@/pages/auth/Welcome'))
 const HealthCheckIntro = lazy(() => import('@/pages/healthCheck/HealthCheckIntro'))
 const HealthCheckSection = lazy(() => import('@/pages/healthCheck/HealthCheckSection'))
 const HealthCheckCalculating = lazy(() => import('@/pages/healthCheck/HealthCheckCalculating'))
@@ -76,6 +81,48 @@ export const routes = [
     errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
+      // The member's "My" sections (My Care, My Food, My Community, My Learning and
+      // My Profile are the existing /care, /shop, /community, /learn and /account)
+      {
+        path: 'health',
+        element: (
+          <RequireAuth>
+            <HealthHub />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'nutrition',
+        element: (
+          <RequireAuth>
+            <NutritionHub />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'wellness',
+        element: (
+          <RequireAuth>
+            <WellnessHub />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'progress',
+        element: (
+          <RequireAuth>
+            <ProgressPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'wallet',
+        element: (
+          <RequireAuth>
+            <WalletPage />
+          </RequireAuth>
+        ),
+      },
       { path: 'plan', element: <Plan /> },
       { path: 'scan', element: <Scan /> },
       {
@@ -219,14 +266,8 @@ export const routes = [
           </RequireAuth>
         ),
       },
-      {
-        path: 'welcome',
-        element: (
-          <RequireAuth>
-            <Welcome />
-          </RequireAuth>
-        ),
-      },
+      // Sign-up now goes straight to the dashboard
+      { path: 'welcome', element: <Navigate to="/" replace /> },
       {
         // Staff console: sign-in required here, staff role checked inside StaffLayout
         path: 'staff',
