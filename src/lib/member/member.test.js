@@ -42,6 +42,7 @@ describe('nextStep', () => {
     expect(nextStep({ ...base, water: 1, mealsDone: 0, now: at(8) }).id).toBe('allDone')
     expect(nextStep({ ...base, mealsDone: 0, now: at(13) }).id).toBe('logMeal')
     expect(nextStep(base).id).toBe('allDone')
+    expect(nextStep({ ...base, goalNeedsUpdate: true }).id).toBe('goalUpdate')
   })
 
   it('expects a sensible amount by each hour', () => {

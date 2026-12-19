@@ -32,6 +32,7 @@ const MINUTE = 60_000
  * @param {boolean} s.planSeen         has opened the meal plan at least once
  * @param {number}  s.water            glasses today
  * @param {number}  s.mealsDone        meals ticked today
+ * @param {boolean} s.goalNeedsUpdate  a weight, BP or sugar goal hasn't been updated for a week
  * @param {Date}    s.now
  * @returns {{ id: string, to: string, tone: string, minutes?: number }}
  */
@@ -52,5 +53,6 @@ export function nextStep(s) {
   if (!s.planSeen) return { id: 'plan', to: '/plan', tone: 'ember', minutes: 2 }
   if (s.water < 8 && s.water < expectedWater(hour)) return { id: 'water', to: '/challenges/water', tone: 'sky', minutes: 1 }
   if (s.mealsDone < expectedMeals(hour)) return { id: 'logMeal', to: '/plan', tone: 'ember', minutes: 1 }
+  if (s.goalNeedsUpdate) return { id: 'goalUpdate', to: '/health/goals', tone: 'ember', minutes: 1 }
   return { id: 'allDone', to: '/learn', tone: 'leaf' }
 }

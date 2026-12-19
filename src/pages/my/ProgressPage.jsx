@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TrendingUp } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ChevronRight, TrendingUp } from 'lucide-react'
 import { ScoreChart, WeekDots } from '@/components/checkin/parts'
 import { HubCard, HubHeader, Stat } from '@/components/member/Hub'
 import styles from '@/components/member/Hub.module.css'
@@ -9,6 +10,8 @@ import useAuth from '@/hooks/useAuth'
 import useCheckins from '@/hooks/useCheckins'
 import useDashboard from '@/hooks/useDashboard'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
+import useGoals from '@/hooks/useGoals'
+import { goalStatus } from '@/lib/goals/goals'
 import { weekDots } from '@/lib/checkin/checkins'
 import { mealStreak, weekMinutes, weekWaterAverage } from '@/lib/dashboard/insights'
 import { loadScoreHistory } from '@/lib/healthCheck/storage'
@@ -21,6 +24,7 @@ export default function ProgressPage() {
   const { user } = useAuth()
   const dash = useDashboard(user)
   const ci = useCheckins(user.id)
+  const { goals } = useGoals(user.id)
   const [scores, setScores] = useState(null)
   const [planStore] = useState(() => loadPlanStore(user.id))
 
@@ -83,6 +87,37 @@ export default function ProgressPage() {
           </Button>
         </HubCard>
       </div>
+
+      <HubCard
+        title={t('progress.goalsTitle')}
+        action={
+          <Link to="/health/goals" className={styles.cardLink}>
+            {goals.length ? t('progress.goalsOpen') : t('progress.goalsAdd')}
+            <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </Link>
+        }
+      >
+        {goals.length ? (
+          <ul className={styles.goalMini}>
+            {goals.slice(0, 4).map((g) => {
+              const st = goalStatus(g, { checkins: ci.list, habits: dash.habits })
+              return (
+                <li key={g.id}>
+                  <span className={styles.goalMiniTop}>
+                    <span>{g.type === 'custom' ? g.title : t(`goals.types.${g.type}`)}</span>
+                    <span className={styles.small}>{t(`goals.states.${st.state}`)}</span>
+                  </span>
+                  <span className={styles.goalMiniBar} aria-hidden="true">
+                    <span style={{ width: `${Math.round(st.progress * 100)}%` }} />
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className={styles.muted}>{t('progress.goalsNone')}</p>
+        )}
+      </HubCard>
     </div>
   )
 }

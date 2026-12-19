@@ -91,6 +91,11 @@
         "title": "You dey on track for today",
         "body": "Nothing remain to do. Read something short wey go help you while you dey here.",
         "cta": "Go My Learning"
+      },
+      "goalUpdate": {
+        "title": "Update your goal",
+        "body": "One week don pass since your last reading. Add today own make you see your progress.",
+        "cta": "Update goal"
       }
     },
     "snapshot": {
@@ -203,7 +208,9 @@
         "body": "Upload and keep your hospital papers safe."
       }
     },
-    "disclaimer": "The checks for Living Dose na for screening and to teach you. E no fit replace wetin correct health worker go tell you."
+    "disclaimer": "The checks for Living Dose na for screening and to teach you. E no fit replace wetin correct health worker go tell you.",
+    "goalsCount_one": "1 goal",
+    "goalsCount_other": "{{count}} goals"
   },
   "nutrition": {
     "intro": "Your meal plan, wetin you need every day and everything to chop well, from Naija food.",
@@ -329,7 +336,11 @@
     "weekDone": "You don do today check-in. Well done.",
     "weekTodo": "You never check in today.",
     "viewCheckin": "See today check-in",
-    "doCheckin": "Check in now"
+    "doCheckin": "Check in now",
+    "goalsTitle": "Your goals",
+    "goalsOpen": "See goals",
+    "goalsAdd": "Set goal",
+    "goalsNone": "Set goal, like better weight or 8 glasses of water every day, and see your progress here."
   },
   "wallet": {
     "intro": "Pay for care and food, save for your health, and support other people. E dey come soon.",
@@ -363,5 +374,249 @@
     "partners": "My Wallet go run with licensed money partners, so your money go dey safe.",
     "shop": "Buy healthy food",
     "care": "Book expert"
+  },
+  "calc": {
+    "title": "Health calculators",
+    "intro": "Quick check for you or person for your family. We go fill wetin we know from your health check, and you fit change anything.",
+    "pick": "Choose calculator",
+    "filled": "We fill am from your health check",
+    "fillIn": "Fill the boxes make you see your result.",
+    "disclaimer": "These calculators dey give estimate for screening and to teach you. E no fit replace wetin doctor or dietitian go tell you.",
+    "fields": {
+      "sex": "Man or woman",
+      "age": "Age",
+      "heightCm": "Height",
+      "weightKg": "Weight",
+      "waistCm": "Waist",
+      "neckCm": "Neck",
+      "hipCm": "Hips",
+      "activeMinutes": "Exercise minutes every day",
+      "activity": "How you dey move body?",
+      "goal": "Wetin you want",
+      "stage": "You get belle or you dey breastfeed?"
+    },
+    "choices": {
+      "sex": {
+        "female": "Woman",
+        "male": "Man"
+      },
+      "activity": {
+        "low": "I dey sit down most times",
+        "light": "Small small",
+        "moderate": "I dey active most days",
+        "high": "I dey very active"
+      },
+      "goal": {
+        "keep": "Keep my weight",
+        "lose": "Reduce weight",
+        "gain": "Add weight"
+      },
+      "stage": {
+        "none": "No",
+        "pregnant": "I get belle",
+        "breastfeeding": "I dey breastfeed"
+      }
+    },
+    "units": {
+      "years": "years",
+      "cm": "cm",
+      "kg": "kg",
+      "min": "min"
+    },
+    "actions": {
+      "seeWeight": "See the weight wey fit you",
+      "weightGoal": "Set goal: reach {{kg}} kg",
+      "plan": "See food for this target",
+      "waterGoal_one": "Set goal: 1 glass every day",
+      "waterGoal_other": "Set goal: {{count}} glasses every day",
+      "dietitian": "Talk to dietitian"
+    },
+    "bmi": {
+      "name": "BMI",
+      "what": "Body mass index dey compare your weight with your height.",
+      "resultLabel": "Your BMI",
+      "explain": {
+        "under": "Your BMI dey below the healthy range (18.5 to 24.9). Dietitian fit help you add weight the correct way.",
+        "healthy": "Your BMI dey inside the healthy range (18.5 to 24.9). Continue with your good habits.",
+        "over": "Your BMI pass the healthy range (18.5 to 24.9). Small change for food and exercise fit bring am down.",
+        "obese": "Your BMI pass the healthy range well well. E dey increase risk of diabetes and high BP. Doctor or dietitian fit help you make plan."
+      }
+    },
+    "weight": {
+      "name": "Weight wey fit you",
+      "what": "The weight range wey healthy for your height.",
+      "resultLabel": "Healthy weight for your height",
+      "explain": {
+        "range": "Add your weight make you see where you dey.",
+        "within": "You dey inside your healthy range. Well done.",
+        "above": "You pass your healthy range by {{toGo}} kg. To reduce like half kilo every week na safe.",
+        "below": "You dey {{toGo}} kg below your healthy range."
+      }
+    },
+    "calories": {
+      "name": "Calories every day",
+      "what": "How much energy your body need every day.",
+      "resultLabel": "Your target every day",
+      "explain": "To keep your weight, you need like {{keep}} kcal every day. Your body dey use like {{bmr}} kcal even when you dey rest."
+    },
+    "water": {
+      "name": "Water",
+      "what": "How much water to drink every day.",
+      "resultLabel": "Drink every day",
+      "explain_one": "Na like 1 glass every day. Drink more when weather hot.",
+      "explain_other": "Na like {{count}} glasses every day. Drink more when weather hot and when you sweat."
+    },
+    "bodyFat": {
+      "name": "Body fat",
+      "what": "Estimate from three tape measure (the US Navy method).",
+      "resultLabel": "Your body fat (estimate)",
+      "howTo": "Use soft tape: waist for your belly button, neck just under your Adam's apple, hips for where e wide pass.",
+      "explain": {
+        "essential": "E low well well. Talk to doctor if you no expect am.",
+        "athletic": "Like athlete. Lean and strong.",
+        "fit": "Fit and healthy.",
+        "average": "E dey average. More exercise and less sugary food fit bring am down.",
+        "high": "E high and e dey increase risk of heart disease and diabetes. Dietitian fit help."
+      }
+    },
+    "waist": {
+      "name": "Waist check",
+      "what": "Make your waist no pass half of your height. Na one of the best sign of heart health.",
+      "resultLabel": "Waist and height",
+      "explain": {
+        "healthy": "Your waist no reach half of your height. E healthy.",
+        "raised": "Your waist pass half of your height small. Try make am under {{aim}} cm.",
+        "high": "Your waist pass half of your height well well, and e dey increase heart and diabetes risk. Try make am under {{aim}} cm."
+      }
+    },
+    "bands": {
+      "bmi": {
+        "under": "Weight too small",
+        "healthy": "Healthy",
+        "over": "Weight pass",
+        "obese": "Weight pass well well"
+      },
+      "weight": {
+        "within": "Inside your healthy range",
+        "above": "E pass your range",
+        "below": "E dey below your range"
+      },
+      "bodyFat": {
+        "essential": "Low well well",
+        "athletic": "Like athlete",
+        "fit": "Fit",
+        "average": "Average",
+        "high": "High"
+      },
+      "waist": {
+        "healthy": "Healthy",
+        "raised": "E high small",
+        "high": "E high"
+      }
+    }
+  },
+  "goals": {
+    "title": "Health goals",
+    "intro": "Set target and date, and see how you dey do. Small small steady steps dey work pass.",
+    "add": "Add goal",
+    "active_one": "Your goal",
+    "active_other": "Your goals ({{count}})",
+    "achieved_one": "1 goal don reach",
+    "achieved_other": "{{count}} goals don reach",
+    "reminderNote": "Your dashboard go remind you when goal need update. We save your goals for your account.",
+    "types": {
+      "weight": "Weight",
+      "bp": "Blood pressure",
+      "sugar": "Blood sugar",
+      "water": "Water",
+      "activity": "Exercise",
+      "custom": "Another thing"
+    },
+    "titles": {
+      "weight": "Reach {{target}} kg",
+      "bp": "Blood pressure under {{sys}}/{{dia}}",
+      "sugar": "Fasting sugar under {{target}} mg/dL",
+      "water_one": "1 glass of water every day",
+      "water_other": "{{count}} glasses of water every day",
+      "activity_one": "1 minute exercise every day",
+      "activity_other": "{{count}} minutes exercise every day"
+    },
+    "units": {
+      "weight": "kg",
+      "bp": "mmHg",
+      "sugar": "mg/dL"
+    },
+    "states": {
+      "achieved": "E don reach",
+      "onTrack": "E dey on track",
+      "behind": "E dey behind",
+      "overdue": "Date don pass",
+      "started": "E dey go"
+    },
+    "card": {
+      "habit": "You do am {{days}} days out of last 7 · today {{today}} out of {{target}}",
+      "now": "Now {{now}} {{unit}} · you start from {{start}} {{unit}}",
+      "by_one": "By {{date}} · 1 day remain",
+      "by_other": "By {{date}} · {{count}} days remain",
+      "was": "The target date na {{date}}",
+      "update": "Update",
+      "save": "Save",
+      "today_weight": "Your weight today",
+      "today_sugar": "Your fasting sugar today",
+      "addWater": "Add water",
+      "logActivity": "Write exercise",
+      "done": "Mark say e don do",
+      "notDone": "E never do",
+      "delete": "Delete goal",
+      "deleteAsk": "Delete this goal?",
+      "deleteYes": "Yes, delete am",
+      "deleteNo": "No, leave am"
+    },
+    "form": {
+      "title": "Add goal",
+      "kind": "Your goal na about wetin?",
+      "weightNow": "Your weight now",
+      "weightTarget": "The weight wey you want",
+      "bpTargetSys": "Target: top number",
+      "bpTargetDia": "Target: bottom number",
+      "bpNowSys": "Now: top number (if you want)",
+      "bpNowDia": "Now: bottom number (if you want)",
+      "bpNote": "Most big people suppose dey under 130/85. Ask your doctor wetin correct for you. The readings for your daily check-in go update this goal.",
+      "sugarNow": "Your fasting sugar now",
+      "sugarTarget": "Your target",
+      "water": "Glasses of water every day",
+      "glasses": "glasses",
+      "activity": "Exercise minutes every day",
+      "minutes": "minutes",
+      "custom": "Your goal",
+      "customHint": "like: Stop to add salt for table",
+      "by": "Reach am by",
+      "months_one": "1 month",
+      "months_other": "{{count}} months",
+      "noDate": "No date",
+      "byDate": "Target date: {{date}}",
+      "error": {
+        "weight": "Abeg add your weight now and target between 25 and 300 kg.",
+        "bp": "Abeg add target between 90/50 and 160/100.",
+        "sugar": "Abeg add your sugar now and target between 60 and 200 mg/dL.",
+        "water": "Abeg choose between 4 and 16 glasses.",
+        "activity": "Abeg choose between 10 and 120 minutes.",
+        "custom": "Abeg write your goal."
+      },
+      "save": "Save goal",
+      "cancel": "Cancel",
+      "sys": "Top number",
+      "dia": "Bottom number"
+    },
+    "empty": {
+      "title": "Set your first goal",
+      "body": "Pick one make you start. You fit add more later.",
+      "weight": "Reach better weight",
+      "bp": "Bring my blood pressure down",
+      "water": "Drink enough water every day",
+      "activity": "Move my body every day",
+      "sugar": "Bring my blood sugar down",
+      "custom": "Another thing"
+    }
   }
 }

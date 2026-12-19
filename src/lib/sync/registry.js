@@ -15,6 +15,8 @@ export const SYNCED = [
   // Saved articles and feedback are kept per device; they sync for whoever is signed in
   { kind: 'savedArticles', key: () => 'ld.learn.saved' },
   { kind: 'articleFeedback', key: () => 'ld.learn.feedback' },
+  // Health goals (v0.40, needs 0017_health_goals_sync.sql). Kept last so nothing else waits on it
+  { kind: 'healthGoals', key: (u) => `ld.goals.${u}` },
 ]
 
 /** Meal photos stay on the device (they're large); entries sync without them. */

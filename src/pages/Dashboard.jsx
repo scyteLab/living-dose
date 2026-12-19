@@ -19,6 +19,7 @@ import useDocumentTitle from '@/hooks/useDocumentTitle'
 import useMealPlan from '@/hooks/useMealPlan'
 import { fullCheckStatus, isUrgent, weekDots } from '@/lib/checkin/checkins'
 import { partOfDay, weekMinutes, weekWaterAverage } from '@/lib/dashboard/insights'
+import { loadGoals, needsUpdate } from '@/lib/goals/goals'
 import { nextStep } from '@/lib/member/nextStep'
 import { recommendations } from '@/lib/member/recommend'
 import { useSimpleView } from '@/lib/simple/view'
@@ -67,6 +68,7 @@ export default function Dashboard() {
     planSeen: dash.planSeen,
     water: dash.todayHabits.water,
     mealsDone: meals.done,
+    goalNeedsUpdate: loadGoals(user.id).some((g) => needsUpdate(g, { checkins: ci.list, now })),
     now,
   })
 

@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button'
 import useAuth from '@/hooks/useAuth'
 import useCheckins from '@/hooks/useCheckins'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
+import useGoals from '@/hooks/useGoals'
 import { fullCheckStatus } from '@/lib/checkin/checkins'
 import { BAND_COLOUR } from '@/lib/healthCheck/display'
 import { loadLatestResult } from '@/lib/healthCheck/storage'
@@ -22,6 +23,7 @@ export default function HealthHub() {
   useDocumentTitle(t('nav.health'))
   const { user } = useAuth()
   const ci = useCheckins(user.id)
+  const { goals } = useGoals(user.id)
   const [record, setRecord] = useState(undefined)
 
   useEffect(() => {
@@ -65,9 +67,24 @@ export default function HealthHub() {
           },
         ]
       : []),
+    {
+      key: 'calculators',
+      to: '/health/calculators',
+      icon: Calculator,
+      tone: 'sky',
+      label: t('health.tools.calculators.title'),
+      body: t('health.tools.calculators.body'),
+    },
+    {
+      key: 'goals',
+      to: '/health/goals',
+      icon: Target,
+      tone: 'ember',
+      label: t('health.tools.goals.title'),
+      body: t('health.tools.goals.body'),
+      badge: goals.length ? t('health.goalsCount', { count: goals.length }) : null,
+    },
     { key: 'family', to: '/family', icon: HeartHandshake, tone: 'sky', label: t('health.tools.family.title'), body: t('health.tools.family.body') },
-    { key: 'calculators', icon: Calculator, label: t('health.tools.calculators.title'), body: t('health.tools.calculators.body'), soon: true },
-    { key: 'goals', icon: Target, label: t('health.tools.goals.title'), body: t('health.tools.goals.body'), soon: true },
     { key: 'records', icon: Upload, label: t('health.tools.records.title'), body: t('health.tools.records.body'), soon: true },
   ]
 

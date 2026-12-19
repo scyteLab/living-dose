@@ -333,3 +333,34 @@ a.feature:hover {
 .selfStart {
   justify-self: start;
 }
+
+/* Goal progress, small (My Progress) */
+.goalMini {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.goalMiniTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-weight: 700;
+}
+
+.goalMiniBar {
+  display: block;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  overflow: hidden;
+}
+.goalMiniBar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--leaf);
+}

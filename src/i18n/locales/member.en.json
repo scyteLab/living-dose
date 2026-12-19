@@ -91,6 +91,11 @@
         "title": "You're on track for today",
         "body": "Nothing else needs doing. Read something short and useful while you're here.",
         "cta": "Browse My Learning"
+      },
+      "goalUpdate": {
+        "title": "Update your goal",
+        "body": "It's been a week since your last reading. Add today's to see your progress.",
+        "cta": "Update goal"
       }
     },
     "snapshot": {
@@ -203,7 +208,9 @@
         "body": "Upload and keep your medical documents safe."
       }
     },
-    "disclaimer": "Assessments on Living Dose are for screening and education. They don't replace a diagnosis from a qualified health professional."
+    "disclaimer": "Assessments on Living Dose are for screening and education. They don't replace a diagnosis from a qualified health professional.",
+    "goalsCount_one": "1 goal",
+    "goalsCount_other": "{{count}} goals"
   },
   "nutrition": {
     "intro": "Your meal plan, daily targets and everything for eating well, built from Nigerian foods.",
@@ -329,7 +336,11 @@
     "weekDone": "Today's check-in is done. Well done.",
     "weekTodo": "You haven't checked in today yet.",
     "viewCheckin": "See today's check-in",
-    "doCheckin": "Check in now"
+    "doCheckin": "Check in now",
+    "goalsTitle": "Your goals",
+    "goalsOpen": "See goals",
+    "goalsAdd": "Set a goal",
+    "goalsNone": "Set a goal, like a healthy weight or 8 glasses of water a day, and watch your progress here."
   },
   "wallet": {
     "intro": "Pay for care and food, save towards your health, and support others. Coming soon.",
@@ -363,5 +374,249 @@
     "partners": "My Wallet will be run with licensed financial partners, so your money is protected.",
     "shop": "Shop healthy food",
     "care": "Book an expert"
+  },
+  "calc": {
+    "title": "Health calculators",
+    "intro": "Quick checks for you or a family member. We fill in what we know from your health check, and you can change anything.",
+    "pick": "Choose a calculator",
+    "filled": "Filled in from your health check",
+    "fillIn": "Fill in the boxes to see your result.",
+    "disclaimer": "These calculators give estimates for screening and education. They don't replace advice from a doctor or dietitian.",
+    "fields": {
+      "sex": "Sex",
+      "age": "Age",
+      "heightCm": "Height",
+      "weightKg": "Weight",
+      "waistCm": "Waist",
+      "neckCm": "Neck",
+      "hipCm": "Hips",
+      "activeMinutes": "Active minutes a day",
+      "activity": "How active are you?",
+      "goal": "Your aim",
+      "stage": "Are you pregnant or breastfeeding?"
+    },
+    "choices": {
+      "sex": {
+        "female": "Woman",
+        "male": "Man"
+      },
+      "activity": {
+        "low": "Mostly sitting",
+        "light": "A little",
+        "moderate": "Active most days",
+        "high": "Very active"
+      },
+      "goal": {
+        "keep": "Keep my weight",
+        "lose": "Lose weight",
+        "gain": "Gain weight"
+      },
+      "stage": {
+        "none": "No",
+        "pregnant": "Pregnant",
+        "breastfeeding": "Breastfeeding"
+      }
+    },
+    "units": {
+      "years": "years",
+      "cm": "cm",
+      "kg": "kg",
+      "min": "min"
+    },
+    "actions": {
+      "seeWeight": "See your healthy weight",
+      "weightGoal": "Set a goal: reach {{kg}} kg",
+      "plan": "See meals for this target",
+      "waterGoal_one": "Set a goal: 1 glass a day",
+      "waterGoal_other": "Set a goal: {{count}} glasses a day",
+      "dietitian": "Talk to a dietitian"
+    },
+    "bmi": {
+      "name": "BMI",
+      "what": "Body mass index compares your weight with your height.",
+      "resultLabel": "Your BMI",
+      "explain": {
+        "under": "Your BMI is below the healthy range (18.5 to 24.9). A dietitian can help you gain weight in a healthy way.",
+        "healthy": "Your BMI is in the healthy range (18.5 to 24.9). Keep up your good habits.",
+        "over": "Your BMI is above the healthy range (18.5 to 24.9). Small changes to meals and activity can bring it down.",
+        "obese": "Your BMI is well above the healthy range. This raises the risk of diabetes and high blood pressure. A doctor or dietitian can help you make a plan."
+      }
+    },
+    "weight": {
+      "name": "Healthy weight",
+      "what": "The weight range that's healthy for your height.",
+      "resultLabel": "Healthy weight for your height",
+      "explain": {
+        "range": "Add your weight to see where you are.",
+        "within": "You're within your healthy range. Well done.",
+        "above": "You're {{toGo}} kg above your healthy range. Losing about half a kilo a week is safe.",
+        "below": "You're {{toGo}} kg below your healthy range."
+      }
+    },
+    "calories": {
+      "name": "Daily calories",
+      "what": "How much energy your body needs each day.",
+      "resultLabel": "Your daily target",
+      "explain": "To keep your weight you need about {{keep}} kcal a day. Your body uses about {{bmr}} kcal just at rest."
+    },
+    "water": {
+      "name": "Water",
+      "what": "How much to drink each day.",
+      "resultLabel": "Drink each day",
+      "explain_one": "That's about 1 glass a day. Drink more in hot weather.",
+      "explain_other": "That's about {{count}} glasses a day. Drink more in hot weather and when you sweat."
+    },
+    "bodyFat": {
+      "name": "Body fat",
+      "what": "An estimate from three tape-measure readings (the US Navy method).",
+      "resultLabel": "Estimated body fat",
+      "howTo": "Measure with a soft tape: waist at your belly button, neck just below the Adam's apple, hips at the widest point.",
+      "explain": {
+        "essential": "This is very low. Talk to a doctor if you weren't expecting it.",
+        "athletic": "Athlete level. Lean and strong.",
+        "fit": "A fit, healthy level.",
+        "average": "An average level. More activity and fewer sugary foods can bring it down.",
+        "high": "This is high and raises the risk of heart disease and diabetes. A dietitian can help."
+      }
+    },
+    "waist": {
+      "name": "Waist check",
+      "what": "Keep your waist to less than half your height. It's one of the best signs of heart health.",
+      "resultLabel": "Waist to height",
+      "explain": {
+        "healthy": "Your waist is less than half your height. That's healthy.",
+        "raised": "Your waist is a little more than half your height. Aim for under {{aim}} cm.",
+        "high": "Your waist is well over half your height, which raises heart and diabetes risk. Aim for under {{aim}} cm."
+      }
+    },
+    "bands": {
+      "bmi": {
+        "under": "Underweight",
+        "healthy": "Healthy",
+        "over": "Overweight",
+        "obese": "Obese"
+      },
+      "weight": {
+        "within": "In your healthy range",
+        "above": "Above your range",
+        "below": "Below your range"
+      },
+      "bodyFat": {
+        "essential": "Very low",
+        "athletic": "Athletic",
+        "fit": "Fit",
+        "average": "Average",
+        "high": "High"
+      },
+      "waist": {
+        "healthy": "Healthy",
+        "raised": "A little high",
+        "high": "High"
+      }
+    }
+  },
+  "goals": {
+    "title": "Health goals",
+    "intro": "Set a target and a date, and see how you're doing. Small, steady steps work best.",
+    "add": "Add a goal",
+    "active_one": "Your goal",
+    "active_other": "Your goals ({{count}})",
+    "achieved_one": "1 goal achieved",
+    "achieved_other": "{{count}} goals achieved",
+    "reminderNote": "Your dashboard reminds you when a goal needs an update. Goals are saved to your account.",
+    "types": {
+      "weight": "Weight",
+      "bp": "Blood pressure",
+      "sugar": "Blood sugar",
+      "water": "Water",
+      "activity": "Activity",
+      "custom": "Something else"
+    },
+    "titles": {
+      "weight": "Reach {{target}} kg",
+      "bp": "Blood pressure under {{sys}}/{{dia}}",
+      "sugar": "Fasting sugar under {{target}} mg/dL",
+      "water_one": "1 glass of water a day",
+      "water_other": "{{count}} glasses of water a day",
+      "activity_one": "1 active minute a day",
+      "activity_other": "{{count}} active minutes a day"
+    },
+    "units": {
+      "weight": "kg",
+      "bp": "mmHg",
+      "sugar": "mg/dL"
+    },
+    "states": {
+      "achieved": "Achieved",
+      "onTrack": "On track",
+      "behind": "Behind",
+      "overdue": "Date passed",
+      "started": "In progress"
+    },
+    "card": {
+      "habit": "Met on {{days}} of the last 7 days · today {{today}} of {{target}}",
+      "now": "Now {{now}} {{unit}} · started at {{start}} {{unit}}",
+      "by_one": "By {{date}} · 1 day left",
+      "by_other": "By {{date}} · {{count}} days left",
+      "was": "Target date was {{date}}",
+      "update": "Update",
+      "save": "Save",
+      "today_weight": "Today's weight",
+      "today_sugar": "Today's fasting sugar",
+      "addWater": "Add water",
+      "logActivity": "Log activity",
+      "done": "Mark as done",
+      "notDone": "Not done yet",
+      "delete": "Delete goal",
+      "deleteAsk": "Delete this goal?",
+      "deleteYes": "Yes, delete",
+      "deleteNo": "No, keep it"
+    },
+    "form": {
+      "title": "Add a goal",
+      "kind": "What is your goal about?",
+      "weightNow": "Your weight now",
+      "weightTarget": "Your target weight",
+      "bpTargetSys": "Target: top number",
+      "bpTargetDia": "Target: bottom number",
+      "bpNowSys": "Now: top number (optional)",
+      "bpNowDia": "Now: bottom number (optional)",
+      "bpNote": "Most adults should aim for under 130/85. Ask your doctor what's right for you. Readings from your daily check-in update this goal.",
+      "sugarNow": "Your fasting sugar now",
+      "sugarTarget": "Your target",
+      "water": "Glasses of water a day",
+      "glasses": "glasses",
+      "activity": "Active minutes a day",
+      "minutes": "minutes",
+      "custom": "Your goal",
+      "customHint": "e.g. Stop adding salt at the table",
+      "by": "Reach it by",
+      "months_one": "1 month",
+      "months_other": "{{count}} months",
+      "noDate": "No date",
+      "byDate": "Target date: {{date}}",
+      "error": {
+        "weight": "Please add your weight now and a target between 25 and 300 kg.",
+        "bp": "Please add a target between 90/50 and 160/100.",
+        "sugar": "Please add your sugar now and a target between 60 and 200 mg/dL.",
+        "water": "Please choose between 4 and 16 glasses.",
+        "activity": "Please choose between 10 and 120 minutes.",
+        "custom": "Please write your goal."
+      },
+      "save": "Save goal",
+      "cancel": "Cancel",
+      "sys": "Top number",
+      "dia": "Bottom number"
+    },
+    "empty": {
+      "title": "Set your first goal",
+      "body": "Pick one to start. You can add more later.",
+      "weight": "Reach a healthy weight",
+      "bp": "Lower my blood pressure",
+      "water": "Drink enough water every day",
+      "activity": "Be active every day",
+      "sugar": "Bring my blood sugar down",
+      "custom": "Something else"
+    }
   }
 }
