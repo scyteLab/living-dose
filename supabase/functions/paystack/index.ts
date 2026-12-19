@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
     const { count } = await admin.from('payments').select('id', { count: 'exact', head: true }).eq('order_id', order.id)
     const reference = paymentReference(order.id, (count ?? 0) + 1)
     const amount = toKobo(order.total)
-    const site = Deno.env.get('SITE_URL') ?? 'https://livingdose.netlify.app'
+    const site = Deno.env.get('SITE_URL') ?? 'https://livingdose.com.ng'
 
     const { error: insertError } = await admin.from('payments').insert({ order_id: order.id, user_id: user.id, reference, amount_kobo: amount })
     if (insertError) return json({ error: 'could-not-start' }, 500)

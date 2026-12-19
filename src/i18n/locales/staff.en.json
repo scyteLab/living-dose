@@ -222,7 +222,7 @@
     "stateFilter": "Filter by state",
     "allStates": "All states",
     "everything": "Everything",
-    "empty": "No one has joined the waitlist yet. Share livingdose.netlify.app/shuttle-meds to start.",
+    "empty": "No one has joined the waitlist yet. Share livingdose.com.ng/shuttle-meds to start.",
     "noMessages": "No Contact messages yet.",
     "loadError": "We couldn't load the list. If this is new, run migration 0013 in Supabase, then refresh.",
     "cols": {

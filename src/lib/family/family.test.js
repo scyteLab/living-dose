@@ -5,7 +5,7 @@ beforeEach(() => {
   const map = new Map()
   globalThis.window = {
     localStorage: { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) },
-    location: { origin: 'https://livingdose.netlify.app' },
+    location: { origin: 'https://livingdose.com.ng' },
   }
 })
 

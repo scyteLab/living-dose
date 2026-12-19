@@ -69,7 +69,7 @@
     "copy": "Copy code",
     "copied": "Copied",
     "messageTitle": "Message to share",
-    "message": "We've partnered with Living Dose to support your health. Sign up free at livingdose.netlify.app, take the 5-minute health check, then go to My account → Organisation and enter the code {{code}}. Your personal results stay private to you: we only ever see anonymised totals for the whole group.",
+    "message": "We've partnered with Living Dose to support your health. Sign up free at livingdose.com.ng, take the 5-minute health check, then go to My account → Organisation and enter the code {{code}}. Your personal results stay private to you: we only ever see anonymised totals for the whole group.",
     "copyMessage": "Copy message",
     "steps": "How it works for your people",
     "stepsItems": [

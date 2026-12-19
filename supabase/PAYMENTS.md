@@ -18,7 +18,7 @@ Install the Supabase CLI (supabase.com/docs/guides/cli), then from the project f
 ```bash
 supabase login
 supabase link --project-ref uuuoymrszvtttagdtpel
-supabase secrets set PAYSTACK_SECRET_KEY=sk_test_xxxxxxxx SITE_URL=https://livingdose.netlify.app
+supabase secrets set PAYSTACK_SECRET_KEY=sk_test_xxxxxxxx SITE_URL=https://livingdose.com.ng
 supabase functions deploy paystack
 supabase functions deploy paystack-webhook --no-verify-jwt
 ```

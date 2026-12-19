@@ -11,4 +11,4 @@ Disallow: /welcome
 Disallow: /verify
 Disallow: /care/appointments
 
-Sitemap: https://livingdose.netlify.app/sitemap.xml
+Sitemap: https://livingdose.com.ng/sitemap.xml
