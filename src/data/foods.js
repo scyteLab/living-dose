@@ -4,6 +4,7 @@
  * sizes. A dietitian must verify them against the West African Food Composition
  * Table (FAO, 2019) before launch.
  * Meal-plan recipes (data/recipes.js) can be logged too.
+ * `alcohol` is grams of alcohol (7 kcal per gram), for drinks that have it.
  */
 const f = (id, name, portion, kcal, protein, carbs, fat, fibre, salt, veg, group) => ({ id, name, portion, kcal, protein, carbs, fat, fibre, salt, veg, group })
 
@@ -49,12 +50,43 @@ export const FOODS = [
   f('banana', 'Banana', '1 medium', 105, 1.3, 27, 0.4, 3, 0, 1, 'snack'),
   f('orange', 'Orange', '1 medium', 62, 1.2, 15, 0.2, 3, 0, 1, 'snack'),
   f('garden-egg', 'Garden eggs', '3 small', 45, 1.5, 10, 0.3, 4, 0, 1, 'snack'),
+  // More everyday foods (v0.41, for the food diary)
+  f('pap-milk', 'Pap (ogi) with milk and sugar', '1 bowl (300 g)', 200, 4, 40, 3, 1, 0.1, 0, 'grains'),
+  f('cornflakes', 'Cornflakes with milk and sugar', '1 bowl', 260, 8, 48, 5, 1, 0.6, 0, 'grains'),
+  f('abacha', 'Abacha (African salad)', '1 plate (250 g)', 420, 6, 45, 24, 6, 1.5, 0.5, 'grains'),
+  f('yam-fried', 'Fried yam', '6 pieces (150 g)', 330, 3, 50, 13, 6, 0.3, 0, 'beans'),
+  f('shawarma', 'Chicken shawarma', '1 wrap', 600, 25, 60, 28, 4, 2.5, 0.5, 'snack'),
+  f('sausage-roll', 'Sausage roll', '1 roll (70 g)', 230, 5, 22, 13, 1, 0.8, 0, 'snack'),
+  f('plantain-chips', 'Plantain chips', '1 pack (50 g)', 260, 1, 30, 15, 2, 0.3, 0, 'snack'),
+  f('popcorn', 'Popcorn, sweet', '1 pack (30 g)', 140, 2, 22, 5, 3, 0.2, 0, 'snack'),
+  f('cake', 'Cake', '1 slice (80 g)', 320, 4, 45, 14, 1, 0.4, 0, 'snack'),
+  f('tiger-nuts', 'Tiger nuts', '1 handful (30 g)', 140, 1.5, 19, 7, 9, 0, 0, 'snack'),
+  f('apple', 'Apple', '1 medium', 95, 0.5, 25, 0.3, 4, 0, 1, 'snack'),
+  f('pineapple', 'Pineapple', '1 cup (165 g)', 82, 1, 22, 0.2, 2.3, 0, 1, 'snack'),
+  f('watermelon', 'Watermelon', '2 slices (300 g)', 90, 2, 23, 0.5, 1, 0, 1, 'snack'),
+  f('cucumber', 'Cucumber', '1 medium', 30, 1.3, 7, 0.2, 2, 0, 1, 'snack'),
   // Drinks
   f('soft-drink', 'Soft drink', '1 bottle (50 cl)', 210, 0, 53, 0, 0, 0, 0, 'drink'),
   f('malt', 'Malt drink', '1 can (33 cl)', 230, 1.5, 55, 0, 0, 0.1, 0, 'drink'),
   f('zobo-sweet', 'Zobo, sweetened', '1 glass (300 ml)', 120, 0, 30, 0, 0, 0, 0, 'drink'),
   f('tea-sugar', 'Tea with milk and 2 sugars', '1 mug', 70, 1.5, 12, 1.5, 0, 0, 0, 'drink'),
   f('water', 'Water', '1 glass', 0, 0, 0, 0, 0, 0, 0, 'drink'),
+  // More drinks (v0.41)
+  f('soft-drink-zero', 'Diet or zero-sugar soft drink', '1 bottle (50 cl)', 2, 0, 0, 0, 0, 0.1, 0, 'drink'),
+  f('fruit-juice', 'Fruit juice, packaged', '1 glass (250 ml)', 115, 0.5, 28, 0, 0.5, 0, 0, 'drink'),
+  f('zobo-plain', 'Zobo, no sugar', '1 glass (300 ml)', 10, 0, 2, 0, 0, 0, 0, 'drink'),
+  f('kunu', 'Kunun zaki', '1 glass (300 ml)', 150, 2, 34, 1, 1, 0, 0, 'drink'),
+  f('fura-nono', 'Fura da nono', '1 cup (300 ml)', 260, 9, 38, 8, 2, 0.2, 0, 'drink'),
+  f('coconut-water', 'Coconut water', '1 glass (250 ml)', 45, 0.5, 9, 0.5, 2.5, 0.6, 0, 'drink'),
+  f('milk', 'Milk, full cream', '1 glass (250 ml)', 155, 8, 12, 8, 0, 0.25, 0, 'drink'),
+  f('yoghurt-sweet', 'Yoghurt drink, sweetened', '1 bottle (300 ml)', 240, 9, 40, 5, 0, 0.3, 0, 'drink'),
+  f('cocoa-drink', 'Cocoa drink with milk and sugar', '1 mug', 180, 6, 28, 5, 1, 0.2, 0, 'drink'),
+  f('tea-plain', 'Tea, no sugar', '1 mug', 2, 0, 0, 0, 0, 0, 0, 'drink'),
+  f('coffee-black', 'Coffee, black', '1 mug', 5, 0.3, 0, 0, 0, 0, 0, 'drink'),
+  f('coffee-milk', 'Coffee with milk and sugar', '1 mug', 80, 2, 13, 2, 0, 0.1, 0, 'drink'),
+  f('energy-drink', 'Energy drink', '1 can (33 cl)', 150, 0, 37, 0, 0, 0.3, 0, 'drink'),
+  { ...f('palm-wine', 'Palm wine', '1 glass (300 ml)', 120, 0.5, 10, 0, 0, 0, 0, 'drink'), alcohol: 10 },
+  { ...f('beer', 'Beer', '1 bottle (60 cl)', 260, 2.5, 21, 0, 0, 0, 0, 'drink'), alcohol: 24 },
 ]
 
 export const FOODS_BY_ID = Object.fromEntries(FOODS.map((x) => [x.id, x]))

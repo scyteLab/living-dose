@@ -248,7 +248,7 @@
       },
       "diary": {
         "title": "Food diary",
-        "body": "Log drinks and anything off your plan, with weekly reports."
+        "body": "Log food and drinks, including anything off your plan, and get a weekly report."
       },
       "assistant": {
         "title": "AI nutrition assistant",
@@ -617,6 +617,131 @@
       "activity": "Be active every day",
       "sugar": "Bring my blood sugar down",
       "custom": "Something else"
+    }
+  },
+  "diary": {
+    "title": "Food diary",
+    "intro": "Everything you eat and drink, in one place. Meals you tick on your plan are added for you.",
+    "pickDay": "Choose a day",
+    "today": "Today",
+    "todayTotal": "Today so far",
+    "ofKcal": "of {{target}} kcal",
+    "snap": "Snap your plate",
+    "protein": "Protein",
+    "fibre": "Fibre",
+    "salt": "Salt",
+    "veg": "Veg and fruit",
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snacks",
+      "drink": "Drinks"
+    },
+    "add": "Add",
+    "addTo": "Add to {{meal}}",
+    "emptySlot": {
+      "breakfast": "Nothing logged for breakfast.",
+      "lunch": "Nothing logged for lunch.",
+      "dinner": "Nothing logged for dinner.",
+      "snack": "No snacks logged.",
+      "drink": "No drinks logged. Soft drinks, malt and juice count too."
+    },
+    "searchLabel": "Search for a food or drink",
+    "searchHint": "Search: jollof, malt, akara…",
+    "added": "Added {{name}}",
+    "recipe": "Recipe, 1 serving",
+    "noResults": "Nothing found. Try another word, like rice or soup.",
+    "recent": "Add again",
+    "popular": "Popular",
+    "done": "Done",
+    "fromPlan": "From your meal plan",
+    "snapped": "Snapped",
+    "serving": "1 serving",
+    "sizeLabel": "Portion size for {{name}}",
+    "sizes": {
+      "small": "Small",
+      "normal": "Normal",
+      "large": "Large"
+    },
+    "remove": "Remove {{name}}",
+    "report": {
+      "title": "Your week",
+      "logged_one": "You logged food on 1 of the last 7 days.",
+      "logged_other": "You logged food on {{count}} of the last 7 days.",
+      "chartLabel": "Calories each day for the last 7 days, compared with your target",
+      "target": "Target {{kcal}}",
+      "avgKcal": "Calories a day",
+      "avgProtein": "Protein a day",
+      "avgSalt": "Salt a day",
+      "sugary": "Sugary drinks",
+      "top": "Most logged:",
+      "dietitian": "Talk it through with a dietitian"
+    },
+    "tips": {
+      "logMore": "Log on more days for a truer picture. Tapping \"Eaten\" on your meal plan counts too.",
+      "sugaryDrinks_one": "You had 1 sugary drink this week. Water, zobo without sugar or plain tea are good swaps.",
+      "sugaryDrinks_other": "You had {{count}} sugary drinks this week. Each one is like 10 or more cubes of sugar. Try water, zobo without sugar or plain tea.",
+      "salt": "Salt went over {{salt}} g on some days. Use fewer seasoning cubes and taste before adding salt.",
+      "veg": "Aim for 5 portions of vegetables and fruit a day. Add ugu, garden eggs or an orange.",
+      "fibre": "You could do with more fibre: beans, unripe plantain, ofada or brown rice and vegetables all help.",
+      "kcalHigh": "You've been eating more than your target. Smaller portions of swallow and rice make a big difference.",
+      "kcalLow": "You're well under your target. If you haven't logged everything, that's fine. If you have, please eat enough.",
+      "great": "A good week. Your meals are balanced. Keep it up."
+    }
+  },
+  "records": {
+    "title": "Lab results and prescriptions",
+    "intro": "Keep your lab results, prescriptions and doctors' letters safe in one place, ready for your next consultation.",
+    "addTitle": "Add a document",
+    "addBody": "Take a clear photo of the paper, or choose a photo or PDF. Up to 10 MB.",
+    "takePhoto": "Take a photo",
+    "chooseFile": "Choose a file",
+    "privacy": "Only you can see your documents. When you book an expert and tick \"Share my results\", they can see the documents you've marked as shared. Mark any document private to keep it to yourself.",
+    "listTitle_one": "Your document",
+    "listTitle_other": "Your documents ({{count}})",
+    "filter": "Show",
+    "all": "All",
+    "kinds": {
+      "lab": "Lab result",
+      "prescription": "Prescription",
+      "scan": "Scan or X-ray",
+      "letter": "Doctor's letter",
+      "other": "Other"
+    },
+    "kindsPlural": {
+      "lab": "Lab results",
+      "prescription": "Prescriptions",
+      "scan": "Scans",
+      "letter": "Letters",
+      "other": "Other"
+    },
+    "open": "Open",
+    "shared": "Shared with my experts",
+    "private": "Private",
+    "delete": "Delete {{name}}",
+    "deleteAsk": "Delete this document? This can't be undone.",
+    "form": {
+      "title": "About this document",
+      "kind": "What is it?",
+      "name": "Name",
+      "nameHint": "e.g. Full blood count",
+      "date": "Date on the document",
+      "note": "Note (optional)",
+      "noteHint": "e.g. Fasting test, hospital name",
+      "save": "Save document",
+      "saving": "Saving…"
+    },
+    "errors": {
+      "none": "Please choose a file.",
+      "type": "Please choose a photo (JPG, PNG) or a PDF.",
+      "tooBig": "That file is over 10 MB. Try a smaller photo.",
+      "tooBigDemo": "That file is too big for this preview version. Try a photo under 1.5 MB.",
+      "meta": "Please give the document a name.",
+      "upload": "We couldn't save that just now. Check your connection and try again.",
+      "notSetUp": "Document uploads aren't switched on yet. Please try again later.",
+      "generic": "Something went wrong. Please try again.",
+      "open": "We couldn't open that document. Please try again."
     }
   }
 }

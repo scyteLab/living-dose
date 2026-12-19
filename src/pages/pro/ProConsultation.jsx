@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Lock, Plus, ShieldAlert, Trash2, Video } from 'lucide-react'
 import styles from '@/components/staff/Staff.module.css'
 import ProHistory from '@/components/checkin/ProHistory'
+import ProDocuments from '@/components/checkin/ProDocuments'
 import Button from '@/components/ui/Button'
 import Field from '@/components/ui/Field'
 import Tag from '@/components/ui/Tag'
@@ -265,6 +266,7 @@ function ConsultationView({ pro, data, reload }) {
             )}
           </section>
           {results && <ProHistory checkins={data.checkins} scores={data.scores} />}
+          {results && <ProDocuments appointmentId={appt.id} />}
           <p className={styles.guide}>
             <ShieldAlert size={18} strokeWidth={2} aria-hidden="true" />
             {t('consult.safety')}

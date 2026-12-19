@@ -9,7 +9,7 @@ describe('foods', () => {
   it('have unique ids and calories that match their macros', () => {
     expect(new Set(FOODS.map((x) => x.id)).size).toBe(FOODS.length)
     FOODS.filter((x) => x.kcal > 40).forEach((x) => {
-      const fromMacros = x.protein * 4 + x.carbs * 4 + x.fat * 9
+      const fromMacros = x.protein * 4 + x.carbs * 4 + x.fat * 9 + (x.alcohol ?? 0) * 7
       expect(Math.abs(fromMacros - x.kcal) / x.kcal).toBeLessThan(0.2)
     })
   })

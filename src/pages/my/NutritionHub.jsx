@@ -25,6 +25,7 @@ export default function NutritionHub() {
 
   const tools = [
     { key: 'plan', to: '/plan', icon: CalendarDays, tone: 'ember', label: t('nutrition.tools.plan.title'), body: t('nutrition.tools.plan.body') },
+    { key: 'diary', to: '/nutrition/diary', icon: NotebookPen, tone: 'ember', label: t('nutrition.tools.diary.title'), body: t('nutrition.tools.diary.body') },
     { key: 'snap', to: '/scan', icon: ScanLine, tone: 'ember', label: t('nutrition.tools.snap.title'), body: t('nutrition.tools.snap.body') },
     {
       key: 'recipes',
@@ -36,7 +37,6 @@ export default function NutritionHub() {
     },
     { key: 'list', to: '/plan', icon: ShoppingCart, tone: 'leaf', label: t('nutrition.tools.list.title'), body: t('nutrition.tools.list.body') },
     { key: 'packs', to: '/shop?c=packs', icon: Package, tone: 'leaf', label: t('nutrition.tools.packs.title'), body: t('nutrition.tools.packs.body') },
-    { key: 'diary', icon: NotebookPen, label: t('nutrition.tools.diary.title'), body: t('nutrition.tools.diary.body'), soon: true },
     { key: 'assistant', icon: Bot, label: t('nutrition.tools.assistant.title'), body: t('nutrition.tools.assistant.body'), soon: true },
     { key: 'barcode', icon: Barcode, label: t('nutrition.tools.barcode.title'), body: t('nutrition.tools.barcode.body'), soon: true },
   ]

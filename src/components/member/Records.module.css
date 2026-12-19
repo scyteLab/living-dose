@@ -1,0 +1,68 @@
+/* Lab results and prescriptions */
+
+.drop {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5);
+  border: 2px dashed #c3e0fb;
+  border-radius: 26px;
+  background: var(--sky-tint);
+}
+
+.fileLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.note {
+  min-height: 72px;
+  padding-block: var(--space-2);
+  resize: vertical;
+  font-family: inherit;
+}
+
+.filters {
+  margin-bottom: var(--space-3);
+}
+
+.doc {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  min-width: 0;
+}
+
+.docHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.docNote {
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.sharedOn {
+  border-color: #c3e0fb;
+  background: var(--sky-tint);
+}

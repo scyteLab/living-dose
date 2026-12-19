@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { RECIPES_BY_ID } from '@/data/recipes'
-import { generatePlan, portionFor } from '@/lib/mealPlan/generate'
+import { buildWeekPlan } from '@/lib/mealPlan/week'
 import { addDays, loadPlanStore, savePlanStore, toIso, weekStartOf } from '@/lib/mealPlan/storage'
 import { dailyTargets } from '@/lib/mealPlan/targets'
 import { loadLatestResult } from '@/lib/healthCheck/storage'
@@ -38,21 +37,13 @@ export default function useMealPlan(user) {
 
   const plan = useMemo(() => {
     if (record === undefined) return null
-    const base = generatePlan({ seed: userId, weekStart, settings: store.settings, targets, shuffle: week.shuffle ?? 0 })
-    const days = base.days.map((day, d) => {
-      const meals = { ...day.meals }
-      for (const slot of Object.keys(meals)) {
-        const keptId = week.kept?.[`${d}.${slot}`]
-        if (keptId && RECIPES_BY_ID[keptId])
-          meals[slot] = { recipeId: keptId, portion: portionFor(RECIPES_BY_ID[keptId], slot, targets.kcal, store.settings.snacks) }
-        const swapId = week.overrides[`${d}.${slot}`]
-        if (swapId && RECIPES_BY_ID[swapId]) {
-          meals[slot] = { recipeId: swapId, portion: portionFor(RECIPES_BY_ID[swapId], slot, targets.kcal, store.settings.snacks), swapped: true }
-        }
-      }
-      return { date: addDays(weekStart, d), meals }
+    return buildWeekPlan({
+      seed: userId,
+      weekStart,
+      settings: store.settings,
+      targets,
+      week: { overrides: week.overrides, kept: week.kept, shuffle: week.shuffle },
     })
-    return { ...base, days }
   }, [record, userId, weekStart, store.settings, targets, week.overrides, week.kept, week.shuffle])
 
   const updateWeek = useCallback(

@@ -85,7 +85,7 @@ export default function HealthHub() {
       badge: goals.length ? t('health.goalsCount', { count: goals.length }) : null,
     },
     { key: 'family', to: '/family', icon: HeartHandshake, tone: 'sky', label: t('health.tools.family.title'), body: t('health.tools.family.body') },
-    { key: 'records', icon: Upload, label: t('health.tools.records.title'), body: t('health.tools.records.body'), soon: true },
+    { key: 'records', to: '/health/records', icon: Upload, tone: 'sky', label: t('health.tools.records.title'), body: t('health.tools.records.body') },
   ]
 
   return (

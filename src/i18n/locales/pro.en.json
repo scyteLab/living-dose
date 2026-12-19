@@ -89,7 +89,18 @@
     "failed": "That didn't save. Check your connection and try again.",
     "history": "Health over time",
     "noCheckins": "No daily check-ins in the last 60 days.",
-    "checkinSummary": "{{count}} check-ins in the last 60 days · felt unwell on {{unwell}} · {{readings}} with BP or sugar readings."
+    "checkinSummary": "{{count}} check-ins in the last 60 days · felt unwell on {{unwell}} · {{readings}} with BP or sugar readings.",
+    "documents": "Shared documents",
+    "noDocuments": "No lab results or prescriptions shared.",
+    "docKinds": {
+      "lab": "Lab result",
+      "prescription": "Prescription",
+      "scan": "Scan or X-ray",
+      "letter": "Doctor's letter",
+      "other": "Other"
+    },
+    "openDocument": "Open {{name}}",
+    "documentError": "That document couldn't be opened. Please try again."
   },
   "availability": {
     "title": "Availability",

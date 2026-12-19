@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { HeartPulse, ScanLine, ShoppingBasket, Users, Video } from 'lucide-react'
+import { HeartPulse, NotebookPen, ShoppingBasket, Users, Video } from 'lucide-react'
 import clsx from 'clsx'
 import styles from './Home.module.css'
 
 const ACTIONS = [
   { id: 'book', to: '/care', icon: Video, tone: 'sky' },
-  { id: 'logMeal', to: '/scan', icon: ScanLine, tone: 'ember' },
+  { id: 'logMeal', to: '/nutrition/diary', icon: NotebookPen, tone: 'ember' },
   { id: 'checkHealth', to: '/check-in', icon: HeartPulse, tone: 'leaf' },
   { id: 'shop', to: '/shop', icon: ShoppingBasket, tone: 'leaf' },
   { id: 'community', to: '/community', icon: Users, tone: 'plum' },

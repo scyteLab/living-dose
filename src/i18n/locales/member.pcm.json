@@ -248,7 +248,7 @@
       },
       "diary": {
         "title": "Food diary",
-        "body": "Write drinks and anything wey no dey your plan, with report every week."
+        "body": "Write the food and drinks wey you take, even the ones wey no dey your plan, and get report every week."
       },
       "assistant": {
         "title": "AI food helper",
@@ -617,6 +617,131 @@
       "activity": "Move my body every day",
       "sugar": "Bring my blood sugar down",
       "custom": "Another thing"
+    }
+  },
+  "diary": {
+    "title": "Food diary",
+    "intro": "Everything wey you chop and drink, for one place. The meals wey you tick for your plan, we go add dem for you.",
+    "pickDay": "Choose day",
+    "today": "Today",
+    "todayTotal": "Today reach now",
+    "ofKcal": "out of {{target}} kcal",
+    "snap": "Snap your food",
+    "protein": "Protein",
+    "fibre": "Fibre",
+    "salt": "Salt",
+    "veg": "Vegetable and fruit",
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Small chops",
+      "drink": "Drinks"
+    },
+    "add": "Add",
+    "addTo": "Add to {{meal}}",
+    "emptySlot": {
+      "breakfast": "You never write anything for breakfast.",
+      "lunch": "You never write anything for lunch.",
+      "dinner": "You never write anything for dinner.",
+      "snack": "You never write any small chops.",
+      "drink": "You never write any drink. Minerals, malt and juice dey count too."
+    },
+    "searchLabel": "Find food or drink",
+    "searchHint": "Find: jollof, malt, akara…",
+    "added": "We don add {{name}}",
+    "recipe": "Recipe, 1 plate",
+    "noResults": "We no see am. Try another word, like rice or soup.",
+    "recent": "Add am again",
+    "popular": "Wetin people dey chop",
+    "done": "I don finish",
+    "fromPlan": "From your meal plan",
+    "snapped": "You snap am",
+    "serving": "1 plate",
+    "sizeLabel": "How much {{name}}",
+    "sizes": {
+      "small": "Small",
+      "normal": "Normal",
+      "large": "Big"
+    },
+    "remove": "Remove {{name}}",
+    "report": {
+      "title": "Your week",
+      "logged_one": "You write food for 1 day out of the last 7.",
+      "logged_other": "You write food for {{count}} days out of the last 7.",
+      "chartLabel": "Calories every day for the last 7 days, compare am with your target",
+      "target": "Target {{kcal}}",
+      "avgKcal": "Calories every day",
+      "avgProtein": "Protein every day",
+      "avgSalt": "Salt every day",
+      "sugary": "Sweet drinks",
+      "top": "Wetin you chop pass:",
+      "dietitian": "Talk am over with dietitian"
+    },
+    "tips": {
+      "logMore": "Write your food for more days make the picture correct. When you tap \"Eaten\" for your meal plan, e dey count too.",
+      "sugaryDrinks_one": "You drink 1 sweet drink this week. Water, zobo without sugar or plain tea na better change.",
+      "sugaryDrinks_other": "You drink {{count}} sweet drinks this week. Each one be like 10 or more cubes of sugar. Try water, zobo without sugar or plain tea.",
+      "salt": "Salt pass {{salt}} g for some days. Use less seasoning cube and taste am before you add salt.",
+      "veg": "Try chop 5 portions of vegetable and fruit every day. Add ugu, garden egg or orange.",
+      "fibre": "You need more fibre: beans, unripe plantain, ofada or brown rice and vegetable go help.",
+      "kcalHigh": "You don dey chop pass your target. Smaller swallow and rice go make big difference.",
+      "kcalLow": "You dey far below your target. If you never write everything, no wahala. If you don write am, abeg chop well.",
+      "great": "Better week. Your food balance well. Continue like that."
+    }
+  },
+  "records": {
+    "title": "Lab results and prescriptions",
+    "intro": "Keep your lab results, prescriptions and doctor letters safe for one place, ready for your next meeting with expert.",
+    "addTitle": "Add document",
+    "addBody": "Snap the paper well, or choose photo or PDF. E no fit pass 10 MB.",
+    "takePhoto": "Snap am",
+    "chooseFile": "Choose file",
+    "privacy": "Na only you fit see your documents. When you book expert and tick \"Share my results\", dem fit see the documents wey you mark as shared. Mark any document private if you wan keep am to yourself.",
+    "listTitle_one": "Your document",
+    "listTitle_other": "Your documents ({{count}})",
+    "filter": "Show",
+    "all": "All",
+    "kinds": {
+      "lab": "Lab result",
+      "prescription": "Prescription",
+      "scan": "Scan or X-ray",
+      "letter": "Doctor letter",
+      "other": "Another one"
+    },
+    "kindsPlural": {
+      "lab": "Lab results",
+      "prescription": "Prescriptions",
+      "scan": "Scans",
+      "letter": "Letters",
+      "other": "Others"
+    },
+    "open": "Open",
+    "shared": "Shared with my experts",
+    "private": "Private",
+    "delete": "Delete {{name}}",
+    "deleteAsk": "Delete this document? You no fit bring am back.",
+    "form": {
+      "title": "About this document",
+      "kind": "Wetin e be?",
+      "name": "Name",
+      "nameHint": "like: Full blood count",
+      "date": "Date wey dey the document",
+      "note": "Note (if you want)",
+      "noteHint": "like: Fasting test, hospital name",
+      "save": "Save document",
+      "saving": "E dey save…"
+    },
+    "errors": {
+      "none": "Abeg choose file.",
+      "type": "Abeg choose photo (JPG, PNG) or PDF.",
+      "tooBig": "That file pass 10 MB. Try smaller photo.",
+      "tooBigDemo": "That file too big for this preview version. Try photo wey no reach 1.5 MB.",
+      "meta": "Abeg give the document name.",
+      "upload": "We no fit save am now. Check your network and try again.",
+      "notSetUp": "Document upload never start. Abeg try again later.",
+      "generic": "Something no work. Abeg try again.",
+      "open": "We no fit open that document. Abeg try again."
     }
   }
 }
