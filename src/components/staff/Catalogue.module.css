@@ -1,0 +1,100 @@
+/* Staff → Shop catalogue and Recipes */
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-5);
+}
+.settings > h2 {
+  flex-basis: 100%;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.money {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--moss);
+}
+
+.money input,
+.input {
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+}
+.money input {
+  width: 110px;
+}
+.input {
+  width: 100%;
+  min-width: 140px;
+}
+.money input:focus,
+.input:focus {
+  outline: none;
+  border-color: var(--leaf-deep);
+  box-shadow: 0 0 0 3px var(--leaf-tint);
+}
+
+.table td {
+  vertical-align: top;
+}
+
+.meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--moss);
+  font-size: var(--text-xs);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--leaf-deep);
+}
+
+.actions {
+  white-space: nowrap;
+}
+.actions > * + * {
+  margin-left: var(--space-2);
+}
+
+.rowHidden td {
+  background: var(--cream);
+}
+
+.recipeName {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.table th:first-child,
+.table td:first-child {
+  width: 34%;
+  min-width: 240px;
+}

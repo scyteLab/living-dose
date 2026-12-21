@@ -11,6 +11,7 @@
  * The same person and week always get the same plan (seeded), until settings change.
  */
 import { RECIPES, RECIPES_BY_ID } from '@/data/recipes'
+import { isRecipeHidden } from '@/lib/catalog/catalog'
 
 export const SLOTS = ['breakfast', 'lunch', 'dinner', 'snack']
 const SHARE_WITH_SNACK = { breakfast: 0.25, lunch: 0.35, dinner: 0.3, snack: 0.1 }
@@ -62,7 +63,10 @@ export function baseOf(recipe) {
 
 /** Recipes allowed at all for this person, for one meal slot. */
 export function eligible(slot, settings, focus) {
-  return RECIPES.filter((r) => r.meal === slot && !r.contains.some((c) => settings.avoid.includes(c)) && (!focus.pregnancy || r.tags.includes('pregnancy')))
+  return RECIPES.filter(
+    (r) =>
+      r.meal === slot && !isRecipeHidden(r.id) && !r.contains.some((c) => settings.avoid.includes(c)) && (!focus.pregnancy || r.tags.includes('pregnancy')),
+  )
 }
 
 /** How well a recipe suits this person right now (higher is better). */

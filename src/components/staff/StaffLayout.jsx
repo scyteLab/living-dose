@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Ambulance, ArrowLeft, ClipboardCheck, FileClock, Flag, LayoutDashboard, Package, Video } from 'lucide-react'
+import { Ambulance, ArrowLeft, BookOpenText, ClipboardCheck, FileClock, Flag, LayoutDashboard, Package, Store, Video } from 'lucide-react'
 import clsx from 'clsx'
 import Logo from '@/components/brand/Logo'
 import Button from '@/components/ui/Button'
@@ -13,6 +13,8 @@ import styles from './Staff.module.css'
 const NAV = [
   { to: '/staff', id: 'overview', icon: LayoutDashboard, end: true },
   { to: '/staff/orders', id: 'orders', icon: Package },
+  { to: '/staff/catalogue', id: 'catalogue', icon: Store },
+  { to: '/staff/recipes', id: 'recipes', icon: BookOpenText },
   { to: '/staff/appointments', id: 'appointments', icon: Video },
   { to: '/staff/moderation', id: 'moderation', icon: Flag },
   { to: '/staff/content', id: 'content', icon: ClipboardCheck },

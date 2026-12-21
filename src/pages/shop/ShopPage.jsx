@@ -43,7 +43,7 @@ export default function ShopPage() {
 
   // The catalogue is small, so filtering on every render is instant
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const matches = PRODUCTS.filter(
+  const matches = PRODUCTS.filter((p) => !p.hidden).filter(
     (p) =>
       (category === 'all' || p.category === category) &&
       diets.every((d) => p.tags.includes(d)) &&
@@ -72,7 +72,14 @@ export default function ShopPage() {
             {t('searchLabel')}
           </label>
           <Search className={styles.searchIcon} size={20} strokeWidth={2} aria-hidden="true" />
-          <input id={searchId} type="search" placeholder={t('searchPlaceholder')} value={q} onChange={(e) => update({ q: e.target.value })} autoComplete="off" />
+          <input
+            id={searchId}
+            type="search"
+            placeholder={t('searchPlaceholder')}
+            value={q}
+            onChange={(e) => update({ q: e.target.value })}
+            autoComplete="off"
+          />
           {q && (
             <button type="button" className={styles.searchClear} onClick={() => update({ q: '' })} aria-label={t('clear')}>
               <X size={18} strokeWidth={2} aria-hidden="true" />
@@ -85,7 +92,13 @@ export default function ShopPage() {
 
       <nav className={styles.categories} aria-label={t('categories.all')}>
         {['all', ...CATEGORIES].map((c) => (
-          <button key={c} type="button" aria-pressed={category === c} className={clsx(styles.categoryChip, category === c && styles.categoryOn)} onClick={() => update({ c })}>
+          <button
+            key={c}
+            type="button"
+            aria-pressed={category === c}
+            className={clsx(styles.categoryChip, category === c && styles.categoryOn)}
+            onClick={() => update({ c })}
+          >
             {t(`categories.${c}`)}
           </button>
         ))}
@@ -94,7 +107,13 @@ export default function ShopPage() {
       <div className={styles.toolbar}>
         <div className={styles.diets} role="group" aria-label={t('filters.label')}>
           {DIETS.map((d) => (
-            <button key={d} type="button" aria-pressed={diets.includes(d)} className={clsx(styles.dietChip, diets.includes(d) && styles.dietOn)} onClick={() => toggleDiet(d)}>
+            <button
+              key={d}
+              type="button"
+              aria-pressed={diets.includes(d)}
+              className={clsx(styles.dietChip, diets.includes(d) && styles.dietOn)}
+              onClick={() => toggleDiet(d)}
+            >
               {t(`filters.${d}`)}
             </button>
           ))}

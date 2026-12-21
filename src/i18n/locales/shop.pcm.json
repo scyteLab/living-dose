@@ -96,7 +96,8 @@
     "items_other": "{{count}} items",
     "signInToCheckout": "Sign in make you check out",
     "openCount_one": "Basket, {{count}} item",
-    "openCount_other": "Basket, {{count}} items"
+    "openCount_other": "Basket, {{count}} items",
+    "unavailable": "E don finish for now. Remove am make you continue."
   },
   "checkout": {
     "docTitle": "Checkout",
@@ -203,5 +204,6 @@
     "tryAgain": "Try again",
     "opening": "Paystack dey open…",
     "dueOnDelivery": "Pay when e reach"
-  }
+  },
+  "outOfStock": "E don finish"
 }

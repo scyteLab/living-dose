@@ -10,6 +10,10 @@ import { registerServiceWorker } from '@/lib/pwa'
 import '@/i18n'
 import '@/styles/global.css'
 import App from './App'
+import { startCatalog } from '@/lib/catalog/catalog'
+
+// Prices, stock and hidden recipes set by staff
+startCatalog()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -17,10 +21,10 @@ createRoot(document.getElementById('root')).render(
       <RegionProvider>
         <AuthProvider>
           <SyncProvider>
-<CartProvider>
-            <App />
-          </CartProvider>
-</SyncProvider>
+            <CartProvider>
+              <App />
+            </CartProvider>
+          </SyncProvider>
         </AuthProvider>
       </RegionProvider>
     </QueryClientProvider>

@@ -1228,3 +1228,15 @@
   font-size: var(--text-sm);
   color: var(--moss);
 }
+
+/* Out of stock or hidden by staff */
+.addOff,
+.addOff:hover {
+  background: var(--cream);
+  color: var(--moss);
+  cursor: not-allowed;
+}
+
+.lineOff {
+  opacity: 0.65;
+}

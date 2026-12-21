@@ -11,7 +11,9 @@
     "moderation": "Moderation",
     "content": "Clinical review",
     "activity": "Activity log",
-    "waitlist": "Waitlist and messages"
+    "waitlist": "Waitlist and messages",
+    "catalogue": "Shop catalogue",
+    "recipes": "Recipes"
   },
   "gate": {
     "title": "Staff only",
@@ -241,5 +243,60 @@
     },
     "noOrgs": "No organisation has asked for Shuttle Meds yet.",
     "byPlace": "Type of place"
+  },
+  "catalogue": {
+    "title": "Shop catalogue",
+    "search": "Search products",
+    "intro": "Change prices, names, sizes and stock here. Changes show in the shop straight away and are the prices the server charges. Every change is saved in the activity log.",
+    "delivery": "Delivery",
+    "deliveryFee": "Delivery fee",
+    "freeFrom": "Free delivery from",
+    "save": "Save",
+    "saved": "Saved",
+    "filter": "Show",
+    "all_one": "All (1)",
+    "all_other": "All ({{count}})",
+    "outOfStockFilter": "Out of stock ({{count}})",
+    "hiddenFilter": "Hidden ({{count}})",
+    "cols": {
+      "name": "Product",
+      "unit": "Size",
+      "price": "Price",
+      "stock": "Stock",
+      "shop": "In the shop"
+    },
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "shown": "Shown",
+    "hiddenLabel": "Hidden",
+    "packRecipes_one": "pack with 1 recipe",
+    "packRecipes_other": "pack with {{count}} recipes",
+    "was": "App default {{price}}",
+    "none": "No products match.",
+    "errors": {
+      "name": "Name must be 2 to 80 letters.",
+      "unit": "Please add a size.",
+      "price": "Please enter a whole price in naira.",
+      "fee": "Please enter a delivery fee in naira.",
+      "threshold": "Please enter an amount in naira.",
+      "error": "That didn't save. Please try again."
+    },
+    "note": "Out-of-stock products stay in the shop marked \"Out of stock\" and can't be bought. Hidden products don't show at all. A product already in someone's basket is set aside when it goes out of stock."
+  },
+  "recipes": {
+    "title": "Recipes",
+    "search": "Search recipes or ingredients",
+    "filter": "Show",
+    "intro": "{{count}} recipes. Hidden recipes ({{hidden}}) don't appear in new meal plans, the recipe library or food search. People who already have one in their plan can still open it.",
+    "cols": {
+      "recipe": "Recipe",
+      "meal": "Meal",
+      "nutrition": "Per serving",
+      "show": "In the app"
+    },
+    "nutrition": "{{kcal}} kcal · {{protein}} g protein · {{salt}} g salt",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "note": "To change a recipe's ingredients, amounts or steps, mark the change in the recipe review sheet and the developer updates it, so the nutrition is worked out again."
   }
 }

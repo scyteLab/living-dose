@@ -21,7 +21,7 @@ export default function ProductPage() {
   const product = PRODUCTS_BY_ID[productId]
   useDocumentTitle(product?.name ?? t('docTitle'), product ? `${product.name} (${product.unit}). ${product.description}` : undefined)
 
-  if (!product) {
+  if (!product || product.hidden) {
     return (
       <div className={styles.page}>
         <PageIntro title={t('product.notFound')}>
@@ -32,7 +32,7 @@ export default function ProductPage() {
   }
 
   // Related: same category first, sharing a diet tag if possible
-  const related = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category)
+  const related = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category && !p.hidden)
     .sort((a, b) => b.tags.filter((x) => product.tags.includes(x)).length - a.tags.filter((x) => product.tags.includes(x)).length)
     .slice(0, 4)
 

@@ -1,9 +1,11 @@
 import { shop } from '@/config/shop'
 import { PRODUCTS_BY_ID } from '@/data/products'
+import { isForSale } from '@/lib/catalog/catalog'
 
 /**
  * Basket maths as pure functions. A basket is { [productId]: quantity }.
- * Unknown products (e.g. removed from the catalogue) are ignored.
+ * Unknown products (e.g. removed from the catalogue) are ignored. Products that are
+ * out of stock or hidden stay in the basket but aren't counted or ordered.
  */
 export const clampQty = (qty) => Math.max(0, Math.min(shop.maxQuantity, Math.round(qty)))
 
@@ -19,8 +21,15 @@ export const addToBasket = (basket, productId, qty = 1) => setQuantity(basket, p
 
 export function basketLines(basket) {
   return Object.entries(basket)
-    .filter(([id]) => PRODUCTS_BY_ID[id])
+    .filter(([id]) => isForSale(PRODUCTS_BY_ID[id]))
     .map(([id, qty]) => ({ product: PRODUCTS_BY_ID[id], qty, total: PRODUCTS_BY_ID[id].price * qty }))
+}
+
+/** Items in the basket that can't be bought right now. */
+export function unavailableLines(basket) {
+  return Object.entries(basket)
+    .filter(([id]) => PRODUCTS_BY_ID[id] && !isForSale(PRODUCTS_BY_ID[id]))
+    .map(([id, qty]) => ({ product: PRODUCTS_BY_ID[id], qty }))
 }
 
 export function basketTotals(basket) {
@@ -31,6 +40,7 @@ export function basketTotals(basket) {
   const delivery = subtotal === 0 || free ? 0 : shop.deliveryFee
   return {
     lines,
+    unavailable: unavailableLines(basket),
     itemCount,
     subtotal,
     delivery,

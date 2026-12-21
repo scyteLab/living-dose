@@ -50,7 +50,7 @@ export default function RecipePage() {
   }
 
   const item = LIBRARY.find((i) => i.kind === 'recipe' && i.id === r.id)
-  const products = [...new Set(r.ingredients.map((ing) => PRODUCTS.find((p) => p.ingredientIds.includes(ing.id))?.id).filter(Boolean))]
+  const products = [...new Set(r.ingredients.map((ing) => PRODUCTS.find((p) => !p.hidden && p.ingredientIds.includes(ing.id))?.id).filter(Boolean))]
   const more = LIBRARY.filter((i) => i.kind === 'recipe' && i.id !== r.id && i.meal === r.meal).slice(0, 3)
 
   return (

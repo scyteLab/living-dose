@@ -1,5 +1,6 @@
 import { ARTICLES, ARTICLE_FOR_PRIORITY, ARTICLES_BY_SLUG } from '@/data/articles'
 import { RECIPES } from '@/data/recipes'
+import { isRecipeHidden } from '@/lib/catalog/catalog'
 
 /** All the words in an article, for reading time and search. */
 export function articleText(a) {
@@ -43,6 +44,7 @@ export function searchLibrary({ query = '', topic = 'all', kind = 'all', region 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   return LIBRARY.filter(
     (item) =>
+      !(item.kind === 'recipe' && isRecipeHidden(item.id)) &&
       (topic === 'all' || item.topic === topic) &&
       (kind === 'all' || item.kind === kind) &&
       (region === 'all' || item.region === region) &&

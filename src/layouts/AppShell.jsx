@@ -12,6 +12,7 @@ import MemberTopBar from '@/components/member/MemberTopBar'
 import MemberTabBar from '@/components/member/MemberTabBar'
 import ReadAloud from '@/components/simple/ReadAloud'
 import useAuth from '@/hooks/useAuth'
+import { useCatalogVersion } from '@/lib/catalog/catalog'
 import { useSimpleView, useSimpleViewClass } from '@/lib/simple/view'
 import styles from './AppShell.module.css'
 
@@ -22,6 +23,7 @@ import styles from './AppShell.module.css'
  */
 export default function AppShell() {
   const { version: syncVersion } = useSync()
+  const catalogVersion = useCatalogVersion()
   const { t } = useTranslation()
   const { user } = useAuth()
   const [simple] = useSimpleView(user?.id)
@@ -40,7 +42,7 @@ export default function AppShell() {
         }
       >
         {/* Reloads the page's data when newer data arrives from another device */}
-        <Outlet key={syncVersion} />
+        <Outlet key={`${syncVersion}-${catalogVersion}`} />
       </Suspense>
     </main>
   )

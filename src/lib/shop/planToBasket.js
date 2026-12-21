@@ -1,4 +1,5 @@
 import { PRODUCTS } from '@/data/products'
+import { isForSale } from '@/lib/catalog/catalog'
 import { buildShoppingList } from '@/lib/mealPlan/shoppingList'
 
 /**
@@ -10,7 +11,7 @@ export function productsForPlan(days, household = 1) {
   const matched = new Map()
   const missing = []
   for (const item of items) {
-    const product = PRODUCTS.find((p) => p.ingredientIds.includes(item.id))
+    const product = PRODUCTS.find((p) => isForSale(p) && p.ingredientIds.includes(item.id))
     if (!product) {
       missing.push(item.name)
       continue
@@ -23,7 +24,7 @@ export function productsForPlan(days, household = 1) {
   const extra = household >= 4 ? 1 : 0
   return {
     products: [...matched.values()].map((m) => {
-      const p = PRODUCTS.find((x) => x.id === m.productId)
+      const p = PRODUCTS.find((x) => x.id === m.productId && isForSale(x))
       return { ...m, qty: m.qty + (p.category === 'produce' ? extra : 0) }
     }),
     missing,

@@ -5,6 +5,7 @@
  */
 import { FOODS_BY_ID } from '@/data/foods'
 import { RECIPES_BY_ID } from '@/data/recipes'
+import { isRecipeHidden } from '@/lib/catalog/catalog'
 
 const key = (userId) => `ld.diary.${userId}`
 export const PORTIONS = [0.75, 1, 1.5]
@@ -89,6 +90,8 @@ export function searchFoods(query, { foods, recipes }) {
   if (!words.length) return []
   return [
     ...foods.filter((x) => match(x.name)).map((x) => ({ source: 'food', id: x.id, name: x.name, portion: x.portion, kcal: x.kcal })),
-    ...recipes.filter((r) => match(r.name)).map((r) => ({ source: 'recipe', id: r.id, name: r.name, portion: '1 serving', kcal: r.kcal })),
+    ...recipes
+      .filter((r) => !isRecipeHidden(r.id) && match(r.name))
+      .map((r) => ({ source: 'recipe', id: r.id, name: r.name, portion: '1 serving', kcal: r.kcal })),
   ].slice(0, 12)
 }

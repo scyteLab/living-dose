@@ -96,7 +96,8 @@
     "items_other": "{{count}} items",
     "signInToCheckout": "Sign in to check out",
     "openCount_one": "Basket, {{count}} item",
-    "openCount_other": "Basket, {{count}} items"
+    "openCount_other": "Basket, {{count}} items",
+    "unavailable": "Out of stock right now. Remove it to carry on."
   },
   "checkout": {
     "docTitle": "Checkout",
@@ -203,5 +204,6 @@
     "tryAgain": "Try again",
     "opening": "Opening Paystack…",
     "dueOnDelivery": "Pay on delivery"
-  }
+  },
+  "outOfStock": "Out of stock"
 }

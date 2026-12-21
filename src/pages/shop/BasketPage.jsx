@@ -48,7 +48,7 @@ export default function BasketPage() {
   const { user } = useAuth()
   const { totals, setQty, remove, clear } = useCart()
 
-  if (totals.itemCount === 0) {
+  if (totals.itemCount === 0 && totals.unavailable.length === 0) {
     return (
       <div className={styles.page}>
         <div className={styles.emptyBasket}>
@@ -98,10 +98,22 @@ export default function BasketPage() {
               </button>
             </li>
           ))}
+          {totals.unavailable.map(({ product }) => (
+            <li key={product.id} className={`${styles.line} ${styles.lineOff}`}>
+              <ProductTile product={product} size="sm" />
+              <div className={styles.lineInfo}>
+                <span className={styles.lineName}>{product.name}</span>
+                <span className={styles.lineUnit}>{t('basket.unavailable')}</span>
+              </div>
+              <button type="button" className={styles.iconButton} onClick={() => remove(product.id)} aria-label={t('basket.remove', { name: product.name })}>
+                <Trash2 size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </li>
+          ))}
         </ul>
 
         <OrderSummary totals={totals}>
-          {user ? (
+          {totals.itemCount === 0 ? null : user ? (
             <Button to="/checkout" variant="action" className={styles.full}>
               {t('basket.checkout')}
               <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
