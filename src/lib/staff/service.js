@@ -31,19 +31,30 @@ export async function staffAppointments() {
 export async function staffSetAppointmentStatus(appt, status, staff) {
   if (!remote) return setAppointmentStatus(local(), staff, appt.userId, appt.id, status)
   unwrap(await supabase.from('appointments').update({ status }).eq('id', appt.id))
-  await supabase.from('staff_activity').insert({ staff_id: (await supabase.auth.getUser()).data.user.id, action: 'appointment.status', detail: `${appt.id} → ${status}` })
+  await supabase
+    .from('staff_activity')
+    .insert({ staff_id: (await supabase.auth.getUser()).data.user.id, action: 'appointment.status', detail: `${appt.id} → ${status}` })
 }
 
 export async function staffActivity() {
   if (!remote) return listActivity(local())
-  const rows = unwrap(await supabase.from('staff_activity').select('*').order('created_at', { ascending: false }).limit(300))
-  return rows.map((r) => ({ at: r.created_at, staff: `Staff ${String(r.staff_id).slice(0, 8)}`, action: r.action, detail: r.detail }))
+  const [rows, team] = await Promise.all([
+    supabase.from('staff_activity').select('*').order('created_at', { ascending: false }).limit(300).then(unwrap),
+    // Names for the "Who" column; older servers without the Team function just show an id
+    supabase.rpc('staff_team').then(({ data }) => data ?? []),
+  ])
+  const names = new Map(team.map((m) => [m.user_id, m.name || m.email]))
+  return rows.map((r) => ({ at: r.created_at, staff: names.get(r.staff_id) ?? `Staff ${String(r.staff_id).slice(0, 8)}`, action: r.action, detail: r.detail }))
 }
 
 export async function staffReports() {
   if (!remote) return listReports(local())
   const rows = unwrap(
-    await supabase.from('community_reports').select('*, community_posts(body, group_id), community_replies(body, post_id)').order('created_at', { ascending: false }).limit(300),
+    await supabase
+      .from('community_reports')
+      .select('*, community_posts(body, group_id), community_replies(body, post_id)')
+      .order('created_at', { ascending: false })
+      .limit(300),
   )
   return rows.map((r) => ({
     id: r.id,
@@ -64,8 +75,13 @@ export async function staffResolveReport(report, decision, staff) {
 }
 
 /** The overview, worked out from the same lists the other pages use. */
-export async function staffOverview(now = new Date()) {
-  const [orders, appts, reports] = await Promise.all([staffOrders(), staffAppointments(), staffReports()])
+export async function staffOverview(now = new Date(), can = () => true) {
+  const none = async () => []
+  const [orders, appts, reports] = await Promise.all([
+    can('orders') ? staffOrders() : none(),
+    can('appointments') ? staffAppointments() : none(),
+    can('moderation') ? staffReports() : none(),
+  ])
   const today = now.toISOString().slice(0, 10)
   const open = orders.filter((o) => o.status !== 'delivered' && o.status !== 'cancelled')
   const upcoming = appts.filter((a) => a.status === 'booked' && new Date(a.start) >= now)

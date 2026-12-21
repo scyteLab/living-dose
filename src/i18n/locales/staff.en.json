@@ -13,7 +13,8 @@
     "activity": "Activity log",
     "waitlist": "Waitlist and messages",
     "catalogue": "Shop catalogue",
-    "recipes": "Recipes"
+    "recipes": "Recipes",
+    "team": "Team"
   },
   "gate": {
     "title": "Staff only",
@@ -37,7 +38,8 @@
     "goOrders": "Go to orders",
     "goAppointments": "See consultations",
     "goModeration": "Review reports",
-    "goContent": "See clinical review"
+    "goContent": "See clinical review",
+    "yourRole": "You are a {{role}}: {{areas}}."
   },
   "orders": {
     "title": "Orders",
@@ -96,7 +98,8 @@
       "pending": "Awaiting payment",
       "paid": "Paid",
       "failed": "Payment failed"
-    }
+    },
+    "viewOnly": "View only: your role can see orders and payments but not change them."
   },
   "appointments": {
     "title": "Consultations",
@@ -198,7 +201,8 @@
       "order.status": "Order status",
       "appointment.status": "Consultation",
       "moderation.remove": "Removed post",
-      "moderation.keep": "Kept post"
+      "moderation.keep": "Kept post",
+      "team.role": "Team role changed"
     }
   },
   "loadError": "This couldn't be loaded. Check your connection and refresh the page.",
@@ -298,5 +302,61 @@
     "shown": "Shown",
     "hidden": "Hidden",
     "note": "To change a recipe's ingredients, amounts or steps, mark the change in the recipe review sheet and the developer updates it, so the nutrition is worked out again."
+  },
+  "roles": {
+    "admin": "Super admin",
+    "staff": "Staff (all areas)",
+    "health": "Health admin",
+    "nutrition": "Nutrition admin",
+    "marketplace": "Marketplace admin",
+    "finance": "Finance admin",
+    "content": "Content admin",
+    "support": "Support admin"
+  },
+  "roleAreas": {
+    "admin": "Everything, and gives team access",
+    "staff": "Every area except Team",
+    "health": "Consultations and clinical review",
+    "nutrition": "Recipes and clinical review",
+    "marketplace": "Orders and the shop catalogue",
+    "finance": "Orders and payments (view only)",
+    "content": "Recipes and community moderation",
+    "support": "Orders, consultations, moderation, waitlist and messages"
+  },
+  "previewAs": "Preview as (demo)",
+  "noArea": {
+    "title": "Not part of your role",
+    "body": "Your role ({{role}}) doesn't include this page. Ask the super admin if you need it.",
+    "back": "Go to the overview"
+  },
+  "team": {
+    "title": "Team",
+    "intro": "Give each person on the Living Dose team one role. They only see the parts of the staff console their role needs, and the server enforces it. They must have signed up on Living Dose first.",
+    "add": "Add someone to the team",
+    "email": "Their sign-up email",
+    "role": "Role",
+    "addButton": "Add to team",
+    "roleHelp": "This role can use: {{areas}}.",
+    "save": "Save",
+    "saved": "Saved",
+    "remove": "Remove access",
+    "removeConfirm": "Remove staff access for {{email}}? They keep their normal Living Dose account.",
+    "you": "You",
+    "lastSignIn": "Last signed in {{when}}",
+    "cols": {
+      "person": "Person",
+      "role": "Role",
+      "actions": "Actions"
+    },
+    "signInAgain": "A new or changed role takes effect the next time that person signs in (or within an hour).",
+    "errors": {
+      "email": "Enter a valid email address.",
+      "role": "Pick a role.",
+      "no-account": "No Living Dose account uses that email. Ask them to sign up first, then add them.",
+      "own-role": "You can't change your own role. Another super admin can.",
+      "invalid-role": "That role is not allowed.",
+      "not-allowed": "Only a super admin can change the team.",
+      "error": "Couldn't save. Check your connection and try again."
+    }
   }
 }

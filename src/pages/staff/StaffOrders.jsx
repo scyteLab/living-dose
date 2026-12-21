@@ -7,7 +7,9 @@ import useStaffData from '@/components/staff/useStaffData'
 import Button from '@/components/ui/Button'
 import Dialog from '@/components/ui/Dialog'
 import Tag from '@/components/ui/Tag'
+import useAuth from '@/hooks/useAuth'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
+import { canStaff } from '@/lib/staff/access'
 import { nextStatus } from '@/lib/staff/api'
 import { staffOrders, staffSetOrderStatus } from '@/lib/staff/service'
 import { formatPrice } from '@/lib/shop/money'
@@ -20,6 +22,8 @@ export default function StaffOrders() {
   const { t, i18n } = useTranslation('staff')
   useDocumentTitle(t('orders.title'))
   const { data, error, refresh, staff } = useStaffData(staffOrders)
+  const { user } = useAuth()
+  const canMove = canStaff(user, 'orders.update')
   const orders = data ?? []
   const [actionError, setActionError] = useState(false)
   const [filter, setFilter] = useState('open')
@@ -65,6 +69,7 @@ export default function StaffOrders() {
           <input id="order-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('orders.searchPlaceholder')} />
         </div>
       </div>
+      {!canMove && <p className={styles.viewOnly}>{t('orders.viewOnly')}</p>}
       <div className={styles.filters} role="group" aria-label={t('orders.title')}>
         {FILTERS.map((f) => (
           <button
@@ -124,7 +129,11 @@ export default function StaffOrders() {
                       <span className={styles.small}>{t(`orders.payment.${o.paymentStatus ?? 'dueOnDelivery'}`)}</span>
                     </td>
                     <td>
-                      {next && o.payment === 'paystack' && o.paymentStatus !== 'paid' ? (
+                      {!canMove ? (
+                        <button type="button" className={styles.rowLink} onClick={() => setOpenId(o.id)}>
+                          {t('orders.view')}
+                        </button>
+                      ) : next && o.payment === 'paystack' && o.paymentStatus !== 'paid' ? (
                         <span className={styles.small}>{t('orders.payment.pending')}</span>
                       ) : next ? (
                         <Button size="sm" variant={next === 'delivered' ? 'primary' : 'outline'} onClick={() => move(o, next)}>
@@ -199,7 +208,7 @@ export default function StaffOrders() {
                 </ol>
               </section>
             )}
-            {!['delivered', 'cancelled'].includes(current.status) && (
+            {canMove && !['delivered', 'cancelled'].includes(current.status) && (
               <div className={styles.detailActions}>
                 <Button onClick={() => move(current, nextStatus(current.status))}>{t(`orders.advance.${nextStatus(current.status)}`)}</Button>
                 <button

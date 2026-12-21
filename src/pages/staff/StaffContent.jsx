@@ -43,7 +43,9 @@ export default function StaffContent() {
                     </a>
                     <span className={styles.small}>{tl(`topics.${a.topic}`)}</span>
                   </th>
-                  <td>{a.reviewedBy ? <Tag tone="leaf">{t('content.reviewed', { name: a.reviewedBy })}</Tag> : <Tag tone="ember">{t('content.awaiting')}</Tag>}</td>
+                  <td>
+                    {a.reviewedBy ? <Tag tone="leaf">{t('content.reviewed', { name: a.reviewedBy })}</Tag> : <Tag tone="ember">{t('content.awaiting')}</Tag>}
+                  </td>
                 </tr>
               ))}
             </tbody>

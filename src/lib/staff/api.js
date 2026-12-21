@@ -57,7 +57,11 @@ export function setOrderStatus(storage, staff, userId, orderId, status, extra = 
   if (status !== 'cancelled' && order.payment === 'paystack' && order.paymentStatus !== 'paid') throw new Error('awaiting-payment')
   if (status === 'delivered' && order.payment !== 'paystack') extra = { ...extra, paymentStatus: 'paid' }
   const history = [...(order.history ?? [{ status: order.status, at: order.createdAt }]), { status, at: new Date().toISOString(), by: staff?.name }]
-  write(storage, key, orders.map((o) => (o.id === orderId ? { ...o, ...extra, status, history } : o)))
+  write(
+    storage,
+    key,
+    orders.map((o) => (o.id === orderId ? { ...o, ...extra, status, history } : o)),
+  )
   logAction(storage, staff, 'order.status', `${orderId} → ${status}`)
 }
 
@@ -71,7 +75,11 @@ export function listAllAppointments(storage) {
 
 export function setAppointmentStatus(storage, staff, userId, id, status) {
   const key = `ld.appointments.${userId}`
-  write(storage, key, read(storage, key, []).map((a) => (a.id === id ? { ...a, status } : a)))
+  write(
+    storage,
+    key,
+    read(storage, key, []).map((a) => (a.id === id ? { ...a, status } : a)),
+  )
   logAction(storage, staff, 'appointment.status', `${id} → ${status}`)
 }
 
@@ -82,7 +90,12 @@ const HIDDEN = 'ld.moderation.hidden'
 
 /** Called when a member reports a post or reply. */
 export function fileReport(storage, report) {
-  const item = { id: `rep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, status: 'open', createdAt: new Date().toISOString(), ...report }
+  const item = {
+    id: `rep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    status: 'open',
+    createdAt: new Date().toISOString(),
+    ...report,
+  }
   write(storage, QUEUE, [item, ...read(storage, QUEUE, [])].slice(0, 500))
   return item
 }
@@ -96,7 +109,15 @@ export function resolveReport(storage, staff, reportId, decision) {
   const report = queue.find((r) => r.id === reportId)
   if (!report) return
   // Every open report on the same item is settled by one decision
-  write(storage, QUEUE, queue.map((r) => (r.itemId === report.itemId && r.status === 'open' ? { ...r, status: decision === 'remove' ? 'removed' : 'kept', resolvedAt: new Date().toISOString() } : r)))
+  write(
+    storage,
+    QUEUE,
+    queue.map((r) =>
+      r.itemId === report.itemId && r.status === 'open'
+        ? { ...r, status: decision === 'remove' ? 'removed' : 'kept', resolvedAt: new Date().toISOString() }
+        : r,
+    ),
+  )
   if (decision === 'remove') write(storage, HIDDEN, [...new Set([...read(storage, HIDDEN, []), report.itemId])])
   logAction(storage, staff, `moderation.${decision}`, `${report.kind} ${report.itemId} (${report.reason})`)
 }
@@ -115,6 +136,10 @@ export function overview(storage, now = new Date()) {
     cashDue: open.reduce((sum, o) => sum + o.total, 0),
     upcomingAppointments: appts.length,
     next24h: appts.filter((a) => new Date(a.start) - now < 864e5).length,
-    openReports: new Set(listReports(storage).filter((r) => r.status === 'open').map((r) => r.itemId)).size,
+    openReports: new Set(
+      listReports(storage)
+        .filter((r) => r.status === 'open')
+        .map((r) => r.itemId),
+    ).size,
   }
 }
