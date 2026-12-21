@@ -45,7 +45,7 @@
     "noNote": "No note added.",
     "status": "Status",
     "join": "Start consultation",
-    "joinNote": "The call opens 10 minutes before the start once the video service is connected.",
+    "joinNote": "The room opens 10 minutes before the start. The video or voice call and the chat all happen there.",
     "complete": "Mark as completed",
     "noShow": "Mark as no-show",
     "results": "Health check results",
@@ -100,7 +100,9 @@
       "other": "Other"
     },
     "openDocument": "Open {{name}}",
-    "documentError": "That document couldn't be opened. Please try again."
+    "documentError": "That document couldn't be opened. Please try again.",
+    "openRoom": "Open the room",
+    "chatHistory": "See the chat from this consultation"
   },
   "availability": {
     "title": "Availability",

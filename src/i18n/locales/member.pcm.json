@@ -799,5 +799,66 @@
     "newCount_other": "{{count}} new",
     "stepsDone_one": "{{done}} out of 1 step don do",
     "stepsDone_other": "{{done}} out of {{count}} steps don do"
+  },
+  "room": {
+    "docTitle": "Consultation room",
+    "notFound": "We no fit find that consultation.",
+    "backToBooking": "Go back to the booking",
+    "backToConsultation": "Go back to the consultation",
+    "title": {
+      "video": "Video call with {{name}}",
+      "voice": "Voice call with {{name}}",
+      "chat": "Chat with {{name}}"
+    },
+    "statusEarly": "E go open by {{time}}",
+    "statusOpen": "E don open · e go end by {{time}}",
+    "statusOver": "Time don reach · chat go still open small",
+    "statusClosed": "This consultation don end",
+    "chat": "Chat",
+    "chatNotSetUp": "Chat never start. Abeg try again later.",
+    "chatEmpty": "Greet {{name}}. Message dey reach sharp sharp.",
+    "chatEarly": "Chat go open 10 minutes before e start.",
+    "chatNone": "No message for this consultation.",
+    "message": "Your message",
+    "placeholder": "Type message…",
+    "send": "Send",
+    "chatOpensSoon": "You fit write from 10 minutes before e start.",
+    "chatClosed": "Chat close {{minutes}} minutes after the consultation.",
+    "sendErrors": {
+      "empty": "Abeg type message.",
+      "closed": "Chat don close.",
+      "generic": "Your message no go. Check your network and try again."
+    },
+    "voiceCall": "Voice call",
+    "videoCall": "Video call",
+    "leave": "Comot from call",
+    "connecting": "E dey connect…",
+    "startVoice": "Start voice call",
+    "startVideo": "Start video call",
+    "tips": {
+      "network": "Strong network or Wi-Fi go work well",
+      "quiet": "Find quiet place; earpiece go help",
+      "mic": "Allow the microphone when your phone ask",
+      "camera": "Allow the camera and microphone when your phone ask"
+    },
+    "callEarly": "Call go open 10 minutes before e start. You fit wait here.",
+    "callEnded": "Call don end. The chat still dey here.",
+    "callErrors": {
+      "notSetUp": "Video and voice call never start. Abeg use the chat for now.",
+      "demo": "Call dey work for the live site. For this preview, use the chat.",
+      "early": "Call never open. E go open 10 minutes before e start.",
+      "closed": "This call don close.",
+      "signin": "Abeg sign in again make you join.",
+      "offline": "E be like say network no dey. Check am and try again.",
+      "generic": "We no fit start the call. Try again, or use the chat."
+    },
+    "emergency": "If na emergency, call 112 or go the hospital wey near you.",
+    "privacy": "Na only you and the member fit see this chat. Keep clinical notes for your private notes.",
+    "join": {
+      "video": "Join video call",
+      "voice": "Join voice call",
+      "chat": "Open the chat"
+    },
+    "history": "See the chat"
   }
 }

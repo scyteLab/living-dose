@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarPlus, CircleCheck, Clock, Video } from 'lucide-react'
+import { CalendarPlus, CircleCheck, Clock, MessageCircle, Phone, Video } from 'lucide-react'
 import Avatar from '@/components/care/Avatar'
 import styles from '@/components/care/Care.module.css'
 import PageIntro from '@/components/page/PageIntro'
@@ -20,6 +20,7 @@ import { formatLocale } from '@/i18n'
 export default function AppointmentPage() {
   const { appointmentId } = useParams()
   const { t, i18n } = useTranslation('care')
+  const tm = useTranslation('member').t
   const locale = formatLocale(i18n.language)
   useDocumentTitle(t('appt.docTitle', { id: appointmentId }))
   const { user, firstName } = useAuth()
@@ -56,6 +57,7 @@ export default function AppointmentPage() {
 
   const p = PROFESSIONALS_BY_ID[appt.professionalId]
   const typeLabel = t(`typesLong.${appt.type}`)
+  const JoinIcon = { video: Video, voice: Phone, chat: MessageCircle }[appt.type] ?? Video
   const state = joinState(appt, now)
   const whenText = `${formatDay(appt.start, locale)}, ${formatTime(appt.start, locale)} (WAT)`
   const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -139,9 +141,9 @@ export default function AppointmentPage() {
 
           <div className={styles.joinBox}>
             {state === 'open' && (
-              <Button variant="care" className={styles.full}>
-                <Video size={18} strokeWidth={2} aria-hidden="true" />
-                {t('appt.join')}
+              <Button to={`/care/appointments/${appt.id}/room`} variant="care" className={styles.full}>
+                <JoinIcon size={18} strokeWidth={2} aria-hidden="true" />
+                {tm(`room.join.${appt.type}`)}
               </Button>
             )}
             {state === 'waiting' && (
@@ -153,7 +155,11 @@ export default function AppointmentPage() {
                 <p className={styles.hint}>{t('appt.joinOpens')}</p>
               </>
             )}
-            {state === 'ended' && <p className={styles.hint}>{t('appt.ended')}</p>}
+            {state === 'ended' && (
+              <p className={styles.hint}>
+                {t('appt.ended')} <Link to={`/care/appointments/${appt.id}/room`}>{tm('room.history')}</Link>
+              </p>
+            )}
             {state === 'cancelled' && <p className={styles.cancelledText}>{t('appt.cancelled')}</p>}
           </div>
 

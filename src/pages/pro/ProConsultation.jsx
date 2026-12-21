@@ -12,6 +12,7 @@ import Tag from '@/components/ui/Tag'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
 import { formatDay, formatTime } from '@/lib/care/format'
 import { proConsultation, proMark, proSaveNote, proSaveSummary } from '@/lib/pro/service'
+import { roomState } from '@/lib/care/room'
 import { formatLocale } from '@/i18n'
 
 const FOLLOW_UPS = ['none', '2weeks', '4weeks', '3months']
@@ -65,6 +66,7 @@ function ConsultationView({ pro, data, reload }) {
   }
 
   const results = data.results
+  const roomOpen = roomState(appt).call === 'open' || roomState(appt).chat === 'open'
   const m = results?.measures
 
   const send = async (e) => {
@@ -114,9 +116,9 @@ function ConsultationView({ pro, data, reload }) {
             </dl>
             {appt.status === 'booked' && (
               <div className={styles.rowActions}>
-                <Button variant="care" disabled>
+                <Button to={`/pro/consultations/${appt.id}/room`} variant="care">
                   <Video size={18} strokeWidth={2} aria-hidden="true" />
-                  {t('consult.join')}
+                  {roomOpen ? t('consult.join') : t('consult.openRoom')}
                 </Button>
                 <button
                   type="button"
@@ -132,6 +134,11 @@ function ConsultationView({ pro, data, reload }) {
               </div>
             )}
             {appt.status === 'booked' && <p className={styles.small}>{t('consult.joinNote')}</p>}
+            {appt.status === 'completed' && (
+              <Link to={`/pro/consultations/${appt.id}/room`} className={styles.rowLink}>
+                {t('consult.chatHistory')}
+              </Link>
+            )}
           </section>
 
           <form className={styles.panel} onSubmit={send} noValidate>

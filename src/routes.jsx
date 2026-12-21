@@ -44,6 +44,7 @@ const StaffWaitlist = lazy(() => import('@/pages/staff/StaffWaitlist'))
 const ProLayout = lazy(() => import('@/components/pro/ProLayout'))
 const ProSchedule = lazy(() => import('@/pages/pro/ProSchedule'))
 const ProConsultation = lazy(() => import('@/pages/pro/ProConsultation'))
+const ProRoom = lazy(() => import('@/pages/pro/ProRoom'))
 const ProAvailability = lazy(() => import('@/pages/pro/ProAvailability'))
 const OrgLayout = lazy(() => import('@/components/org/OrgLayout'))
 const OrgOverview = lazy(() => import('@/pages/org/OrgOverview'))
@@ -53,6 +54,7 @@ const Professional = lazy(() => import('@/pages/care/ProfessionalPage'))
 const Appointment = lazy(() => import('@/pages/care/AppointmentPage'))
 const Appointments = lazy(() => import('@/pages/care/AppointmentsPage'))
 const CarePlans = lazy(() => import('@/pages/care/CarePlansPage'))
+const Room = lazy(() => import('@/pages/care/RoomPage'))
 const Community = lazy(() => import('@/pages/community/CommunityPage'))
 const CommunityGroup = lazy(() => import('@/pages/community/GroupPage'))
 const CommunityPost = lazy(() => import('@/pages/community/PostPage'))
@@ -256,6 +258,14 @@ export const routes = [
         ),
       },
       {
+        path: 'care/appointments/:appointmentId/room',
+        element: (
+          <RequireAuth>
+            <Room />
+          </RequireAuth>
+        ),
+      },
+      {
         path: 'care/appointments/:appointmentId',
         element: (
           <RequireAuth>
@@ -342,6 +352,7 @@ export const routes = [
         children: [
           { index: true, element: <ProSchedule /> },
           { path: 'consultations/:appointmentId', element: <ProConsultation /> },
+          { path: 'consultations/:appointmentId/room', element: <ProRoom /> },
           { path: 'availability', element: <ProAvailability /> },
         ],
       },

@@ -799,5 +799,66 @@
     "newCount_other": "{{count}} new",
     "stepsDone_one": "{{done}} of 1 step done",
     "stepsDone_other": "{{done}} of {{count}} steps done"
+  },
+  "room": {
+    "docTitle": "Consultation room",
+    "notFound": "We couldn't find that consultation.",
+    "backToBooking": "Back to the booking",
+    "backToConsultation": "Back to the consultation",
+    "title": {
+      "video": "Video call with {{name}}",
+      "voice": "Voice call with {{name}}",
+      "chat": "Chat with {{name}}"
+    },
+    "statusEarly": "Opens at {{time}}",
+    "statusOpen": "Open now · ends at {{time}}",
+    "statusOver": "Time's up · the chat stays open a little longer",
+    "statusClosed": "This consultation has ended",
+    "chat": "Chat",
+    "chatNotSetUp": "Chat isn't switched on yet. Please try again later.",
+    "chatEmpty": "Say hello to {{name}}. Messages arrive straight away.",
+    "chatEarly": "The chat opens 10 minutes before the start.",
+    "chatNone": "No messages in this consultation.",
+    "message": "Your message",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "chatOpensSoon": "You can write from 10 minutes before the start.",
+    "chatClosed": "The chat closed {{minutes}} minutes after the consultation.",
+    "sendErrors": {
+      "empty": "Please type a message.",
+      "closed": "The chat is closed now.",
+      "generic": "Your message didn't send. Check your connection and try again."
+    },
+    "voiceCall": "Voice call",
+    "videoCall": "Video call",
+    "leave": "Leave call",
+    "connecting": "Connecting…",
+    "startVoice": "Start voice call",
+    "startVideo": "Start video call",
+    "tips": {
+      "network": "A strong signal or Wi-Fi works best",
+      "quiet": "Find a quiet place; earphones help",
+      "mic": "Allow the microphone when your phone asks",
+      "camera": "Allow the camera and microphone when your phone asks"
+    },
+    "callEarly": "The call opens 10 minutes before the start. You can wait here.",
+    "callEnded": "The call has ended. The chat is still here.",
+    "callErrors": {
+      "notSetUp": "Video and voice calls aren't switched on yet. Please use the chat for now.",
+      "demo": "Calls work on the live site. In this preview, use the chat.",
+      "early": "The call isn't open yet. It opens 10 minutes before the start.",
+      "closed": "This call has closed.",
+      "signin": "Please sign in again to join.",
+      "offline": "You seem to be offline. Check your connection and try again.",
+      "generic": "We couldn't start the call. Please try again, or use the chat."
+    },
+    "emergency": "In an emergency, call 112 or go to the nearest hospital.",
+    "privacy": "Only you and the member can see this chat. Keep clinical notes in your private notes.",
+    "join": {
+      "video": "Join video call",
+      "voice": "Join voice call",
+      "chat": "Open the chat"
+    },
+    "history": "See the chat"
   }
 }
