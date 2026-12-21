@@ -45,6 +45,12 @@ describe('nextStep', () => {
     expect(nextStep({ ...base, goalNeedsUpdate: true }).id).toBe('goalUpdate')
   })
 
+  it('points to a new care plan and a follow-up that is due', () => {
+    expect(nextStep({ ...base, hasRecord: false, newPlan: { id: 'LC-1' } })).toMatchObject({ id: 'newPlan', to: '/care/appointments/LC-1#plan' })
+    expect(nextStep({ ...base, followUpDue: { professionalId: 'p1' } })).toMatchObject({ id: 'followUp', to: '/care/p1' })
+    expect(nextStep({ ...base, checkin: null, followUpDue: { professionalId: 'p1' } }).id).toBe('checkin')
+  })
+
   it('expects a sensible amount by each hour', () => {
     expect(expectedWater(8)).toBe(0)
     expect(expectedWater(21)).toBe(8)

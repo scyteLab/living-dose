@@ -52,6 +52,7 @@ const Care = lazy(() => import('@/pages/care/CarePage'))
 const Professional = lazy(() => import('@/pages/care/ProfessionalPage'))
 const Appointment = lazy(() => import('@/pages/care/AppointmentPage'))
 const Appointments = lazy(() => import('@/pages/care/AppointmentsPage'))
+const CarePlans = lazy(() => import('@/pages/care/CarePlansPage'))
 const Community = lazy(() => import('@/pages/community/CommunityPage'))
 const CommunityGroup = lazy(() => import('@/pages/community/GroupPage'))
 const CommunityPost = lazy(() => import('@/pages/community/PostPage'))
@@ -238,6 +239,14 @@ export const routes = [
         ),
       },
       { path: 'care', element: <Care /> },
+      {
+        path: 'care/plans',
+        element: (
+          <RequireAuth>
+            <CarePlans />
+          </RequireAuth>
+        ),
+      },
       {
         path: 'care/appointments',
         element: (

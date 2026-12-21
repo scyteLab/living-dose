@@ -29,7 +29,7 @@ export function appointmentFromRow(row) {
     status: row.status,
     createdAt: row.created_at,
     cancelledAt: row.cancelled_at ?? null,
-    summary: s ? { summary: s.summary, nextSteps: s.next_steps ?? [], followUp: s.follow_up, writtenAt: s.written_at } : null,
+    summary: s ? { summary: s.summary, nextSteps: s.next_steps ?? [], followUp: s.follow_up, writtenAt: s.written_at, plan: s.plan ?? {} } : null,
   }
 }
 
@@ -128,14 +128,19 @@ export async function cancelAppointment(userId, id) {
   const appt = list.find((a) => a.id === id)
   if (!appt) return null
   const updated = { ...appt, status: 'cancelled', cancelledAt: new Date().toISOString() }
-  write(key(userId), list.map((a) => (a.id === id ? updated : a)))
-  write(BOOKED_KEY, [...bookedSlots()].filter((k) => k !== `${appt.professionalId}|${appt.start}`))
+  write(
+    key(userId),
+    list.map((a) => (a.id === id ? updated : a)),
+  )
+  write(
+    BOOKED_KEY,
+    [...bookedSlots()].filter((k) => k !== `${appt.professionalId}|${appt.start}`),
+  )
   return updated
 }
 
 /** Can it still be changed for free? */
-export const freeToCancel = (appt, now = new Date()) =>
-  new Date(appt.start).getTime() - now.getTime() >= care.freeCancellationHours * 60 * 60 * 1000
+export const freeToCancel = (appt, now = new Date()) => new Date(appt.start).getTime() - now.getTime() >= care.freeCancellationHours * 60 * 60 * 1000
 
 /** Joining opens a few minutes before the start and closes at the end. */
 export function joinState(appt, now = new Date()) {
@@ -149,7 +154,11 @@ export function joinState(appt, now = new Date()) {
 }
 
 const icsDate = (iso) => iso.replace(/[-:]/g, '').replace(/\.\d{3}/, '')
-const icsText = (s) => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, (c) => `\\${c}`)
+const icsText = (s) =>
+  s
+    .replace(/\\/g, '\\\\')
+    .replace(/\n/g, '\\n')
+    .replace(/[,;]/g, (c) => `\\${c}`)
 
 /** A calendar file (works with Google, Apple and Outlook calendars). */
 export function toIcs(appt, { title, description }) {

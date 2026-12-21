@@ -19,6 +19,7 @@ import useDocumentTitle from '@/hooks/useDocumentTitle'
 import useMealPlan from '@/hooks/useMealPlan'
 import { fullCheckStatus, isUrgent, weekDots } from '@/lib/checkin/checkins'
 import { partOfDay, weekMinutes, weekWaterAverage } from '@/lib/dashboard/insights'
+import { followUpState, isNewPlan, loadProgress, plansFrom } from '@/lib/care/carePlan'
 import { loadGoals, needsUpdate } from '@/lib/goals/goals'
 import { nextStep } from '@/lib/member/nextStep'
 import { recommendations } from '@/lib/member/recommend'
@@ -59,6 +60,11 @@ export default function Dashboard() {
   const meals = { done: slots.filter((s) => mp.week.eaten[`${di}.${s}`]).length, total: slots.length }
   const isNew = !dash.record
 
+  // Care plans: one not opened yet, or a follow-up that's due (latest plan per professional)
+  const plans = plansFrom(dash.appointments ?? [])
+  const latestPerPro = plans.filter((a, i) => plans.findIndex((b) => b.professionalId === a.professionalId) === i)
+  const planProgressAll = loadProgress(user.id)
+
   const step = nextStep({
     hasRecord: !isNew,
     fullCheck: fullCheckStatus(dash.record?.createdAt, now).state,
@@ -68,6 +74,8 @@ export default function Dashboard() {
     planSeen: dash.planSeen,
     water: dash.todayHabits.water,
     mealsDone: meals.done,
+    newPlan: plans.find((a) => isNewPlan(a, planProgressAll)) ?? null,
+    followUpDue: latestPerPro.find((a) => followUpState(a, dash.appointments, now).state === 'due') ?? null,
     goalNeedsUpdate: loadGoals(user.id).some((g) => needsUpdate(g, { checkins: ci.list, now })),
     now,
   })

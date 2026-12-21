@@ -33,6 +33,8 @@ const MINUTE = 60_000
  * @param {number}  s.water            glasses today
  * @param {number}  s.mealsDone        meals ticked today
  * @param {boolean} s.goalNeedsUpdate  a weight, BP or sugar goal hasn't been updated for a week
+ * @param {object|null} s.newPlan      a care plan the member hasn't opened yet { id }
+ * @param {object|null} s.followUpDue  a follow-up that's due and not booked { professionalId }
  * @param {Date}    s.now
  * @returns {{ id: string, to: string, tone: string, minutes?: number }}
  */
@@ -47,8 +49,10 @@ export function nextStep(s) {
     if (startsIn < 30 * MINUTE) return { id: 'joinAppt', to: `/care/appointments/${s.nextAppt.id}`, tone: 'sky' }
   }
 
+  if (s.newPlan) return { id: 'newPlan', to: `/care/appointments/${s.newPlan.id}#plan`, tone: 'leaf', minutes: 2 }
   if (!s.hasRecord) return { id: 'healthCheck', to: '/health-check', tone: 'ember', minutes: 5 }
   if (!s.checkin) return { id: 'checkin', to: '/check-in', tone: 'leaf', minutes: 1 }
+  if (s.followUpDue) return { id: 'followUp', to: `/care/${s.followUpDue.professionalId}`, tone: 'sky', minutes: 2 }
   if (s.fullCheck === 'due') return { id: 'retake', to: '/health-check', tone: 'ember', minutes: 5 }
   if (!s.planSeen) return { id: 'plan', to: '/plan', tone: 'ember', minutes: 2 }
   if (s.water < 8 && s.water < expectedWater(hour)) return { id: 'water', to: '/challenges/water', tone: 'sky', minutes: 1 }

@@ -1,6 +1,20 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, ArrowRight, BookOpen, ClipboardPlus, Clock, GlassWater, HeartPulse, RotateCcw, Target, Utensils, Video } from 'lucide-react'
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  ClipboardPlus,
+  CalendarClock,
+  ClipboardList,
+  Clock,
+  GlassWater,
+  HeartPulse,
+  RotateCcw,
+  Target,
+  Utensils,
+  Video,
+} from 'lucide-react'
 import clsx from 'clsx'
 import styles from './Home.module.css'
 
@@ -14,6 +28,8 @@ const ICONS = {
   water: GlassWater,
   logMeal: Utensils,
   goalUpdate: Target,
+  newPlan: ClipboardList,
+  followUp: CalendarClock,
   allDone: BookOpen,
 }
 

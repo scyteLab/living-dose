@@ -5,7 +5,7 @@ import { CalendarPlus, CircleCheck, Clock, Video } from 'lucide-react'
 import Avatar from '@/components/care/Avatar'
 import styles from '@/components/care/Care.module.css'
 import PageIntro from '@/components/page/PageIntro'
-import ConsultationSummary from '@/components/care/ConsultationSummary'
+import CarePlan from '@/components/care/CarePlan'
 import Button from '@/components/ui/Button'
 import Dialog from '@/components/ui/Dialog'
 import { care } from '@/config/care'
@@ -168,7 +168,7 @@ export default function AppointmentPage() {
               </button>
             </div>
           )}
-          {appt.summary && <ConsultationSummary summary={appt.summary} professional={p} />}
+          {appt.summary && <CarePlan appt={appt} professional={p} userId={user.id} />}
         </section>
 
         <aside className={styles.apptSide}>

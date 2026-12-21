@@ -8,6 +8,7 @@ import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import { unwrap } from '@/lib/serverError'
 import { appointmentsFor, findAppointment, loadNote, saveNote, saveSummary, setStatus, sharedCheckins, sharedResults, sharedScores } from './api'
 import { fromRow } from '@/lib/checkin/checkins'
+import { cleanPlan } from '@/lib/care/carePlan'
 import { loadSchedule, saveSchedule } from './schedule'
 
 const remote = isSupabaseConfigured
@@ -51,9 +52,22 @@ export async function proConsultation(proId, id) {
   }
 }
 
-export async function proSaveSummary(appt, { summary, nextSteps, followUp }) {
-  if (!remote) return saveSummary(local(), appt, { summary, nextSteps, followUp })
-  unwrap(await supabase.rpc('save_consultation_summary', { p_appointment_id: appt.id, p_summary: summary, p_next_steps: nextSteps, p_follow_up: followUp }))
+export async function proSaveSummary(appt, { summary, nextSteps, followUp, plan }) {
+  const clean = cleanPlan(plan)
+  if (!remote) return saveSummary(local(), appt, { summary, nextSteps, followUp, plan: clean })
+  const res = await supabase.rpc('save_care_plan', {
+    p_appointment_id: appt.id,
+    p_summary: summary,
+    p_next_steps: nextSteps,
+    p_follow_up: followUp,
+    p_plan: clean,
+  })
+  // Before migration 0019 runs, save the summary without the plan
+  if (res.error && /save_care_plan|PGRST202/i.test(`${res.error.code} ${res.error.message}`)) {
+    unwrap(await supabase.rpc('save_consultation_summary', { p_appointment_id: appt.id, p_summary: summary, p_next_steps: nextSteps, p_follow_up: followUp }))
+    return
+  }
+  unwrap(res)
 }
 
 export async function proMark(appt, status) {

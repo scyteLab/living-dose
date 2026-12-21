@@ -37,15 +37,33 @@ vi.mock('@/lib/supabase', () => {
 
 // Moderation reports still live in the browser (phase 2), so give the tests a stand-in
 const store = new Map()
-globalThis.window = { localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k), key: () => null, length: 0 } }
+globalThis.window = {
+  localStorage: {
+    getItem: (k) => store.get(k) ?? null,
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+    key: () => null,
+    length: 0,
+  },
+}
 
 const { placeOrder, listOrders } = await import('@/lib/shop/orders')
 const { bookAppointment, cancelAppointment, loadBookedSlots, appointmentFromRow } = await import('@/lib/care/appointments')
 const { staffSetOrderStatus, staffOverview } = await import('@/lib/staff/service')
 
 const ORDER_ROW = {
-  id: 'LD-ABC234', user_id: 'u1', created_at: '2026-10-01T09:00:00Z', status: 'placed', subtotal: 2400, delivery: 1500, total: 3900,
-  address: { name: 'Ada' }, slot: '2026-10-02|afternoon', payment: 'payOnDelivery', note: null, paid: false,
+  id: 'LD-ABC234',
+  user_id: 'u1',
+  created_at: '2026-10-01T09:00:00Z',
+  status: 'placed',
+  subtotal: 2400,
+  delivery: 1500,
+  total: 3900,
+  address: { name: 'Ada' },
+  slot: '2026-10-02|afternoon',
+  payment: 'payOnDelivery',
+  note: null,
+  paid: false,
   history: [{ status: 'placed', at: '2026-10-01T09:00:00Z' }],
   order_items: [{ product_id: 'ugu', name: 'Ugu leaves', unit: '250 g bunch', price: 800, qty: 3 }],
 }
@@ -83,9 +101,23 @@ describe('placing an order', () => {
 describe('booking', () => {
   it('sends the time and choices but not the fee', async () => {
     mock.replies['rpc:book_appointment'] = { data: { id: 'LC-XYZ789' }, error: null }
-    await bookAppointment('u1', { professionalId: 'funmi-adeyemi', type: 'video', start: '2026-10-05T09:00:00.000Z', topic: 'plan', note: 'Hi', shareResults: true, memberName: 'Ada' })
+    await bookAppointment('u1', {
+      professionalId: 'funmi-adeyemi',
+      type: 'video',
+      start: '2026-10-05T09:00:00.000Z',
+      topic: 'plan',
+      note: 'Hi',
+      shareResults: true,
+      memberName: 'Ada',
+    })
     const call = mock.calls.find((c) => c.rpc === 'book_appointment')
-    expect(call.args).toMatchObject({ p_professional_id: 'funmi-adeyemi', p_type: 'video', p_starts_at: '2026-10-05T09:00:00.000Z', p_share_results: true, p_member_name: 'Ada' })
+    expect(call.args).toMatchObject({
+      p_professional_id: 'funmi-adeyemi',
+      p_type: 'video',
+      p_starts_at: '2026-10-05T09:00:00.000Z',
+      p_share_results: true,
+      p_member_name: 'Ada',
+    })
     expect(JSON.stringify(call.args)).not.toMatch(/fee/)
   })
 
@@ -94,7 +126,7 @@ describe('booking', () => {
     await expect(bookAppointment('u1', { professionalId: 'p', type: 'video', start: 'x' })).rejects.toMatchObject({ kind: 'taken' })
   })
 
-  it('matches taken times from the server to the app\'s slots', async () => {
+  it("matches taken times from the server to the app's slots", async () => {
     mock.replies['rpc:booked_slots'] = { data: [{ professional_id: 'funmi-adeyemi', starts_at: '2026-10-05T09:00:00+00:00' }], error: null }
     const set = await loadBookedSlots(['funmi-adeyemi'])
     expect(set.has('funmi-adeyemi|2026-10-05T09:00:00.000Z')).toBe(true)
@@ -106,9 +138,17 @@ describe('booking', () => {
     expect(mock.calls.find((c) => c.rpc === 'cancel_appointment').args).toEqual({ p_id: 'LC-XYZ789' })
   })
 
-  it('reads the professional\'s summary with the appointment', () => {
-    const row = { id: 'LC-1', starts_at: '2026-10-05T09:00:00+00:00', share_results: true, consultation_summaries: { summary: 'Good start', next_steps: ['Walk'], follow_up: '4weeks', written_at: 'x' } }
-    expect(appointmentFromRow(row).summary).toEqual({ summary: 'Good start', nextSteps: ['Walk'], followUp: '4weeks', writtenAt: 'x' })
+  it("reads the professional's summary with the appointment", () => {
+    const row = {
+      id: 'LC-1',
+      starts_at: '2026-10-05T09:00:00+00:00',
+      share_results: true,
+      consultation_summaries: { summary: 'Good start', next_steps: ['Walk'], follow_up: '4weeks', written_at: 'x' },
+    }
+    expect(appointmentFromRow(row).summary).toEqual({ summary: 'Good start', nextSteps: ['Walk'], followUp: '4weeks', writtenAt: 'x', plan: {} })
+    expect(appointmentFromRow({ ...row, consultation_summaries: { ...row.consultation_summaries, plan: { nutrition: 'Less salt' } } }).summary.plan).toEqual({
+      nutrition: 'Less salt',
+    })
     expect(appointmentFromRow({ ...row, consultation_summaries: [] }).summary).toBeNull()
   })
 })
@@ -133,8 +173,26 @@ describe('phase 2: community, professionals, organisations', async () => {
   const org = await import('@/lib/org/service')
 
   it('reads the feed without author IDs and attaches replies', async () => {
-    mock.replies.community_feed = { data: [{ id: 'p1', group_id: 'heart-health', anonymous: true, author_name: null, mine: false, body: 'Hello there everyone', created_at: 'x', helpful_count: '3', helpful_by_me: true }], error: null }
-    mock.replies.community_feed_replies = { data: [{ id: 'r1', post_id: 'p1', author_name: 'Funmi', professional_id: 'funmi-adeyemi', mine: false, body: 'Well done', created_at: 'y' }], error: null }
+    mock.replies.community_feed = {
+      data: [
+        {
+          id: 'p1',
+          group_id: 'heart-health',
+          anonymous: true,
+          author_name: null,
+          mine: false,
+          body: 'Hello there everyone',
+          created_at: 'x',
+          helpful_count: '3',
+          helpful_by_me: true,
+        },
+      ],
+      error: null,
+    }
+    mock.replies.community_feed_replies = {
+      data: [{ id: 'r1', post_id: 'p1', author_name: 'Funmi', professional_id: 'funmi-adeyemi', mine: false, body: 'Well done', created_at: 'y' }],
+      error: null,
+    }
     const [p] = await community.fetchFeed()
     expect(p).toMatchObject({ id: 'p1', group: 'heart-health', author: null, helpfulCount: 3, helpfulByMe: true })
     expect(p.replies[0]).toMatchObject({ author: 'Funmi', professionalId: 'funmi-adeyemi' })
@@ -154,9 +212,24 @@ describe('phase 2: community, professionals, organisations', async () => {
     await expect(community.createPost({ group: 'heart-health', body: 'x' })).rejects.toThrow()
   })
 
-  it('saves a professional\'s summary through the checked function', async () => {
-    await pro.proSaveSummary({ id: 'LC-1' }, { summary: 'We reviewed your plan together.', nextSteps: ['Walk'], followUp: '4weeks' })
-    expect(mock.calls.find((c) => c.rpc === 'save_consultation_summary').args).toEqual({ p_appointment_id: 'LC-1', p_summary: 'We reviewed your plan together.', p_next_steps: ['Walk'], p_follow_up: '4weeks' })
+  it("saves a professional's summary and care plan through the checked function", async () => {
+    await pro.proSaveSummary(
+      { id: 'LC-1' },
+      { summary: 'We reviewed your plan together.', nextSteps: ['Walk'], followUp: '4weeks', plan: { nutrition: ' Less salt ', evil: 'x' } },
+    )
+    expect(mock.calls.find((c) => c.rpc === 'save_care_plan').args).toEqual({
+      p_appointment_id: 'LC-1',
+      p_summary: 'We reviewed your plan together.',
+      p_next_steps: ['Walk'],
+      p_follow_up: '4weeks',
+      p_plan: { nutrition: 'Less salt' },
+    })
+  })
+
+  it('still saves the summary before the care plan database change has run', async () => {
+    mock.replies['rpc:save_care_plan'] = { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.save_care_plan' } }
+    await pro.proSaveSummary({ id: 'LC-1' }, { summary: 'We reviewed your plan together.', nextSteps: ['Walk'], followUp: '4weeks', plan: {} })
+    expect(mock.calls.find((c) => c.rpc === 'save_consultation_summary').args).toMatchObject({ p_appointment_id: 'LC-1' })
   })
 
   it('joins an organisation with a code and reads server totals', async () => {

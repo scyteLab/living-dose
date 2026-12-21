@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Ambulance, CalendarDays, CircleAlert } from 'lucide-react'
+import { Ambulance, CalendarDays, CircleAlert, ClipboardList } from 'lucide-react'
 import clsx from 'clsx'
 import ProCard from '@/components/care/ProCard'
 import styles from '@/components/care/Care.module.css'
@@ -9,18 +9,22 @@ import { CONSULT_TYPES, LANGUAGES, PROFESSIONALS, SPECIALTIES } from '@/data/pro
 import useAuth from '@/hooks/useAuth'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
 import { bookedSlots, listAppointments, loadBookedSlots } from '@/lib/care/appointments'
+import { isNewPlan, loadProgress, plansFrom } from '@/lib/care/carePlan'
 import { availableDays, lagosDay } from '@/lib/care/availability'
 import { applySchedule } from '@/lib/pro/schedule'
 import { loadAllSchedules } from '@/lib/pro/service'
 
 export default function CarePage() {
   const { t } = useTranslation('care')
+  const tm = useTranslation('member').t
   useDocumentTitle(t('docTitle'), t('metaDescription'))
   const { user } = useAuth()
   const langId = useId()
   const sortId = useId()
   const [params, setParams] = useSearchParams()
   const [upcoming, setUpcoming] = useState(0)
+  const [plans, setPlans] = useState(0)
+  const [newPlans, setNewPlans] = useState(0)
 
   const specialty = SPECIALTIES.includes(params.get('s')) ? params.get('s') : 'all'
   const type = CONSULT_TYPES.includes(params.get('type')) ? params.get('type') : null
@@ -32,7 +36,12 @@ export default function CarePage() {
     if (!user) return
     let alive = true
     listAppointments(user.id).then((list) => {
-      if (alive) setUpcoming(list.filter((a) => a.status === 'booked' && new Date(a.start) > new Date()).length)
+      if (!alive) return
+      setUpcoming(list.filter((a) => a.status === 'booked' && new Date(a.start) > new Date()).length)
+      const withPlans = plansFrom(list)
+      const progress = loadProgress(user.id)
+      setPlans(withPlans.length)
+      setNewPlans(withPlans.filter((a) => isNewPlan(a, progress)).length)
     })
     return () => {
       alive = false
@@ -97,6 +106,13 @@ export default function CarePage() {
             <CalendarDays size={18} strokeWidth={2} aria-hidden="true" />
             {t('myAppointments')}
             {upcoming > 0 && <span className={styles.mineCount}>{t('upcomingCount', { count: upcoming })}</span>}
+          </Link>
+        )}
+        {user && plans > 0 && (
+          <Link to="/care/plans" className={styles.mine}>
+            <ClipboardList size={18} strokeWidth={2} aria-hidden="true" />
+            {tm('carePlan.listTitle')}
+            {newPlans > 0 && <span className={styles.mineCount}>{tm('carePlan.newCount', { count: newPlans })}</span>}
           </Link>
         )}
       </header>

@@ -126,5 +126,57 @@
     "steps": "Your next steps",
     "followUp": "Suggested follow-up: {{when}}",
     "book": "Book a follow-up"
+  },
+  "plan": {
+    "formTitle": "Care plan for the member",
+    "more": "Add more to the care plan (optional)",
+    "moreHint": "Anything you add here appears in the member's care plan, in plain sections they can follow.",
+    "mealFocus": "Meal focus",
+    "focus": {
+      "lowSalt": "Less salt",
+      "lowSugar": "Less sugar",
+      "highFibre": "More fibre",
+      "highProtein": "More protein",
+      "smallerPortions": "Smaller portions",
+      "moreVeg": "More vegetables"
+    },
+    "nutrition": "Nutrition advice",
+    "nutritionHint": "e.g. Swap white rice for ofada or beans 3 times a week. Use half the seasoning cubes.",
+    "activity": "Activity advice",
+    "activityHint": "e.g. Walk 20 minutes after dinner, 5 days a week.",
+    "medicines": "Medicines",
+    "medicinesHint": "Only medicines you prescribed or reviewed, with dose and timing.",
+    "tests": "Tests to do",
+    "testHint": "e.g. Fasting blood sugar",
+    "removeTest": "Remove test {{n}}",
+    "addTest": "Add a test",
+    "monitor": "Check at home",
+    "monitorItems": {
+      "bp": "Blood pressure",
+      "sugar": "Blood sugar",
+      "weight": "Weight",
+      "water": "Water"
+    },
+    "goals": "Suggested goals",
+    "goalsHint": "The member can add these to their health goals with one tap.",
+    "goalTypes": {
+      "weight": "Target weight",
+      "bp": "Blood pressure under",
+      "sugar": "Fasting sugar under",
+      "water": "Water",
+      "activity": "Active minutes"
+    },
+    "goalUnits": {
+      "weight": "kg",
+      "sugar": "mg/dL",
+      "water": "glasses a day",
+      "activity": "minutes a day"
+    },
+    "bpSys": "Top number",
+    "bpDia": "Bottom number",
+    "warning": "When to get help urgently",
+    "warningHint": "Warning signs that need urgent care.",
+    "warningDefault": "Go to the nearest hospital or call 112 if you have chest pain, sudden weakness on one side, trouble speaking, a very bad headache, fainting, or blood pressure of 180/110 or higher.",
+    "useStandardWarning": "Use the standard warning signs"
   }
 }

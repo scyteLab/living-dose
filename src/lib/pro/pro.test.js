@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { PROFESSIONALS_BY_ID } from '@/data/professionals'
 import { availableDays, lagosTime } from '@/lib/care/availability'
-import { appointmentsFor, loadNote, saveNote, saveSummary, sharedResults } from './api'
+import { appointmentsFor, loadNote, saveNote, saveSummary, sharedCheckins, sharedResults } from './api'
 import { validHours } from './schedule'
 
 function memoryStorage(initial = {}) {
   const map = new Map(Object.entries(initial).map(([k, v]) => [k, JSON.stringify(v)]))
-  return { get length() { return map.size }, key: (i) => [...map.keys()][i] ?? null, getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)) }
+  return {
+    get length() {
+      return map.size
+    },
+    key: (i) => [...map.keys()][i] ?? null,
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+  }
 }
 
 const seed = () =>
@@ -16,7 +23,9 @@ const seed = () =>
       { id: 'LC-2', professionalId: 'kemi-alade', start: '2026-10-02T10:00:00Z', minutes: 30, shareResults: true, status: 'booked' },
     ],
     'ld.appointments.u2': [{ id: 'LC-3', professionalId: 'funmi-adeyemi', start: '2026-10-01T15:00:00Z', minutes: 30, shareResults: false, status: 'booked' }],
-    'ld.hc.results.u1': [{ createdAt: '2026-09-29', answers: { secret: 'answers' }, results: { score: 69, band: 'good', pillars: {}, measures: { bmi: 27.1 }, priorities: [] } }],
+    'ld.hc.results.u1': [
+      { createdAt: '2026-09-29', answers: { secret: 'answers' }, results: { score: 69, band: 'good', pillars: {}, measures: { bmi: 27.1 }, priorities: [] } },
+    ],
     'ld.hc.results.u2': [{ createdAt: '2026-09-29', results: { score: 50 } }],
   })
 
@@ -35,7 +44,7 @@ describe('professional portal', () => {
     expect(JSON.stringify(r)).not.toContain('secret')
   })
 
-  it('saves the summary on the member\'s appointment and completes it', () => {
+  it("saves the summary on the member's appointment and completes it", () => {
     const s = seed()
     const appt = appointmentsFor(s, 'funmi-adeyemi')[1]
     saveSummary(s, appt, { summary: '  Good start.  ', nextSteps: ['Walk 20 minutes', '  ', 'Swap one drink'], followUp: '4weeks' })
@@ -45,7 +54,7 @@ describe('professional portal', () => {
     expect(saved.summary.nextSteps).toEqual(['Walk 20 minutes', 'Swap one drink'])
   })
 
-  it('keeps private notes out of the member\'s appointment', () => {
+  it("keeps private notes out of the member's appointment", () => {
     const s = seed()
     saveNote(s, 'funmi-adeyemi', 'LC-1', 'Private clinical note')
     expect(loadNote(s, 'funmi-adeyemi', 'LC-1')).toBe('Private clinical note')
@@ -68,5 +77,22 @@ describe('schedules', () => {
     expect(normal).toContain('2026-10-01')
     const off = availableDays({ ...funmi, daysOff: ['2026-10-01'] }, { now, days: 3 }).map((d) => d.date)
     expect(off).not.toContain('2026-10-01')
+  })
+})
+
+describe('shared check-ins (demo)', () => {
+  it('reads the 60 days before the consultation and keeps the care plan with the summary', () => {
+    const s = memoryStorage({
+      'ld.checkins.u1': [
+        { date: '2026-12-01', feeling: 'good' },
+        { date: '2026-08-01', feeling: 'good' },
+      ],
+    })
+    const appt = { id: 'LC-1', userId: 'u1', start: '2026-12-10T09:00:00.000Z', shareResults: true }
+    expect(sharedCheckins(s, appt).map((c) => c.date)).toEqual(['2026-12-01'])
+    s.setItem('ld.appointments.u1', JSON.stringify([appt]))
+    expect(saveSummary(s, appt, { summary: 'We talked about salt today.', nextSteps: [], followUp: null, plan: { nutrition: 'Less salt' } }).plan).toEqual({
+      nutrition: 'Less salt',
+    })
   })
 })

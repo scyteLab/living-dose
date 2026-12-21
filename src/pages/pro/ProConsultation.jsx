@@ -5,6 +5,7 @@ import { ArrowLeft, Lock, Plus, ShieldAlert, Trash2, Video } from 'lucide-react'
 import styles from '@/components/staff/Staff.module.css'
 import ProHistory from '@/components/checkin/ProHistory'
 import ProDocuments from '@/components/checkin/ProDocuments'
+import CarePlanFields from '@/components/pro/CarePlanFields'
 import Button from '@/components/ui/Button'
 import Field from '@/components/ui/Field'
 import Tag from '@/components/ui/Tag'
@@ -45,6 +46,7 @@ function ConsultationView({ pro, data, reload }) {
   const [summary, setSummary] = useState(appt?.summary?.summary ?? '')
   const [steps, setSteps] = useState(appt?.summary?.nextSteps?.length ? appt.summary.nextSteps : [''])
   const [followUp, setFollowUp] = useState(appt?.summary?.followUp ?? '4weeks')
+  const [plan, setPlan] = useState(appt?.summary?.plan ?? {})
   const [note, setNote] = useState(data.note)
   const [noteSaved, setNoteSaved] = useState(false)
   const [sent, setSent] = useState(false)
@@ -73,7 +75,7 @@ function ConsultationView({ pro, data, reload }) {
     }
     setError(false)
     try {
-      await proSaveSummary(appt, { summary, nextSteps: steps, followUp: followUp === 'none' ? null : followUp })
+      await proSaveSummary(appt, { summary, nextSteps: steps, followUp: followUp === 'none' ? null : followUp, plan })
       setFailed(false)
       setSent(true)
     } catch {
@@ -133,7 +135,7 @@ function ConsultationView({ pro, data, reload }) {
           </section>
 
           <form className={styles.panel} onSubmit={send} noValidate>
-            <h2 className={styles.dayTitle}>{t('consult.summaryTitle')}</h2>
+            <h2 className={styles.dayTitle}>{t('plan.formTitle')}</h2>
             <p className={styles.small}>{t('consult.summaryHint')}</p>
             <Field label={t('consult.summary')} error={error ? t('consult.summaryError') : null}>
               <textarea rows={5} value={summary} onChange={(e) => (setSummary(e.target.value), setSent(false))} placeholder={t('consult.summaryPlaceholder')} />
@@ -176,6 +178,13 @@ function ConsultationView({ pro, data, reload }) {
                 ))}
               </select>
             </Field>
+            <CarePlanFields
+              plan={plan}
+              onChange={(p) => {
+                setPlan(p)
+                setSent(false)
+              }}
+            />
             <div className={styles.rowActions}>
               <Button type="submit">{appt.summary ? t('consult.update') : t('consult.send')}</Button>
               {failed && (

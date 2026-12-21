@@ -17,6 +17,8 @@ export const SYNCED = [
   { kind: 'articleFeedback', key: () => 'ld.learn.feedback' },
   // Health goals (v0.40, needs 0017_health_goals_sync.sql). Kept last so nothing else waits on it
   { kind: 'healthGoals', key: (u) => `ld.goals.${u}` },
+  // Care plan steps ticked and goals added (v0.42, needs 0019_care_plans.sql)
+  { kind: 'carePlanProgress', key: (u) => `ld.careplan.${u}` },
 ]
 
 /** Meal photos stay on the device (they're large); entries sync without them. */

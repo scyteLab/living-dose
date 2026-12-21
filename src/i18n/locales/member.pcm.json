@@ -96,6 +96,16 @@
         "title": "Update your goal",
         "body": "One week don pass since your last reading. Add today own make you see your progress.",
         "cta": "Update goal"
+      },
+      "newPlan": {
+        "title": "Your care plan don ready",
+        "body": "Your expert don write plan for you after your meeting. Look am and tick the steps as you dey do dem.",
+        "cta": "Open my care plan"
+      },
+      "followUp": {
+        "title": "Time don reach to book your follow-up",
+        "body": "Your expert talk say make you come back around this time. Book time wey good for you.",
+        "cta": "Book follow-up"
       }
     },
     "snapshot": {
@@ -743,5 +753,51 @@
       "generic": "Something no work. Abeg try again.",
       "open": "We no fit open that document. Abeg try again."
     }
+  },
+  "carePlan": {
+    "title": "Your care plan",
+    "discussed": "Wetin we talk about",
+    "steps_one": "Your steps · {{done}} out of 1 don do",
+    "steps_other": "Your steps · {{done}} out of {{count}} don do",
+    "test": "Test",
+    "uploadResults": "Add your test results",
+    "nutrition": "Food",
+    "focus": {
+      "lowSalt": "Less salt",
+      "lowSugar": "Less sugar",
+      "highFibre": "More fibre",
+      "highProtein": "More protein",
+      "smallerPortions": "Smaller food",
+      "moreVeg": "More vegetable"
+    },
+    "openMealPlan": "See your meal plan",
+    "activity": "Exercise",
+    "medicines": "Medicine",
+    "medicinesNote": "Take medicine only the way your doctor or pharmacist talk. No stop am or change am without asking.",
+    "monitor": "Check for house",
+    "monitorItems": {
+      "bp": "Blood pressure",
+      "sugar": "Blood sugar",
+      "weight": "Weight",
+      "water": "Water"
+    },
+    "goals": "Goals to work on",
+    "goalAdded": "E don enter my goals",
+    "addGoal": "Add am to my goals",
+    "warning": "When to get help quick quick",
+    "emergency": "If na emergency, call 112 or go the hospital wey near you.",
+    "followBooked": "You don book your follow-up.",
+    "followOn": "Follow-up around {{date}}",
+    "listTitle": "My care plans",
+    "listIntro": "Plans from your experts after every meeting: steps to take, advice and when to come back.",
+    "noneTitle": "No care plan yet",
+    "noneBody": "After you meet expert, dem go write care plan for you. E go show here.",
+    "findExpert": "Find expert",
+    "fromName": "Care plan from {{name}}",
+    "new": "New",
+    "newCount_one": "1 new",
+    "newCount_other": "{{count}} new",
+    "stepsDone_one": "{{done}} out of 1 step don do",
+    "stepsDone_other": "{{done}} out of {{count}} steps don do"
   }
 }

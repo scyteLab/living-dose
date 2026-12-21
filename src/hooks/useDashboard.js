@@ -17,33 +17,30 @@ export default function useDashboard(user) {
 
   useEffect(() => {
     let alive = true
-    Promise.all([
-      loadLatestResult(userId).catch(() => null),
-      listAppointments(userId).catch(() => []),
-      listOrders(userId).catch(() => []),
-    ]).then(([record, appointments, orders]) => {
-      if (!alive) return
-      const now = new Date()
-      const nextAppt =
-        appointments
-          .filter((a) => a.status === 'booked' && joinState(a, now) !== 'ended')
-          .sort((a, b) => a.start.localeCompare(b.start))[0] ?? null
-      let planSeen = false
-      try {
-        planSeen = window.localStorage.getItem(`ld.plan.seen.${userId}`) === '1'
-      } catch {
-        /* storage blocked */
-      }
-      setData({
-        loading: false,
-        record,
-        nextAppt,
-        latestOrder: orders.find((o) => o.status !== 'delivered' && o.status !== 'cancelled') ?? null,
-        hasOrder: orders.length > 0,
-        hasAppointment: appointments.length > 0,
-        planSeen,
-      })
-    })
+    Promise.all([loadLatestResult(userId).catch(() => null), listAppointments(userId).catch(() => []), listOrders(userId).catch(() => [])]).then(
+      ([record, appointments, orders]) => {
+        if (!alive) return
+        const now = new Date()
+        const nextAppt =
+          appointments.filter((a) => a.status === 'booked' && joinState(a, now) !== 'ended').sort((a, b) => a.start.localeCompare(b.start))[0] ?? null
+        let planSeen = false
+        try {
+          planSeen = window.localStorage.getItem(`ld.plan.seen.${userId}`) === '1'
+        } catch {
+          /* storage blocked */
+        }
+        setData({
+          loading: false,
+          record,
+          nextAppt,
+          latestOrder: orders.find((o) => o.status !== 'delivered' && o.status !== 'cancelled') ?? null,
+          hasOrder: orders.length > 0,
+          hasAppointment: appointments.length > 0,
+          appointments,
+          planSeen,
+        })
+      },
+    )
     return () => {
       alive = false
     }
@@ -53,10 +50,7 @@ export default function useDashboard(user) {
     saveHabits(userId, habits)
   }, [userId, habits])
 
-  const updateToday = useCallback(
-    (patch) => setHabits((h) => ({ ...h, [today]: { ...dayOf(h, today), ...patch(dayOf(h, today)) } })),
-    [today],
-  )
+  const updateToday = useCallback((patch) => setHabits((h) => ({ ...h, [today]: { ...dayOf(h, today), ...patch(dayOf(h, today)) } })), [today])
 
   return {
     ...data,
