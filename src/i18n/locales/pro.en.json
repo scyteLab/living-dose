@@ -5,7 +5,9 @@
   "nav": {
     "label": "Portal sections",
     "schedule": "My schedule",
-    "availability": "Availability"
+    "availability": "Availability",
+    "clients": "My clients",
+    "earnings": "Earnings"
   },
   "gate": {
     "title": "For Living Dose professionals",
@@ -180,5 +182,52 @@
     "warningHint": "Warning signs that need urgent care.",
     "warningDefault": "Go to the nearest hospital or call 112 if you have chest pain, sudden weakness on one side, trouble speaking, a very bad headache, fainting, or blood pressure of 180/110 or higher.",
     "useStandardWarning": "Use the standard warning signs"
+  },
+  "clients": {
+    "title": "My clients",
+    "search": "Search by name or booking reference",
+    "back": "Back to my clients",
+    "notFound": "We couldn't find that client.",
+    "stats": {
+      "total": "Clients",
+      "booked": "With a booking ahead",
+      "followUp": "Follow-ups due",
+      "consultations": "Consultations with you",
+      "last": "Last seen",
+      "next": "Next consultation"
+    },
+    "count_one": "1 consultation",
+    "count_other": "{{count}} consultations",
+    "lastSeen": "last seen {{date}}",
+    "followUpDue": "Follow-up due",
+    "noMatch": "No clients match that search.",
+    "empty": "Your clients will appear here after their first booking with you.",
+    "privacy": "You only see members who booked you, and only the health information they chose to share for a consultation.",
+    "history": "Consultations",
+    "followUpOn": "follow-up {{date}}",
+    "notShared": "This client hasn't shared their health results with you. They can choose to share when they book."
+  },
+  "earnings": {
+    "title": "Earnings",
+    "download": "Download (CSV)",
+    "stats": {
+      "thisMonth": "Earned in {{month}}",
+      "completed": "Consultations completed this month",
+      "upcoming_one": "Booked ahead (1 consultation)",
+      "upcoming_other": "Booked ahead ({{count}} consultations)",
+      "sixMonths": "Last 6 months"
+    },
+    "byMonth": "Earned each month",
+    "byType": "By consultation type, {{month}}",
+    "cols": {
+      "month": "Month",
+      "completed": "Completed",
+      "earned": "Earned",
+      "noShows": "No-shows",
+      "cancelled": "Cancelled",
+      "upcoming": "Booked ahead",
+      "booked": "Booked value"
+    },
+    "note": "Amounts are consultation fees before any Living Dose service fee. Only completed consultations count: mark each one complete by sending the care plan. Payouts are arranged with the Living Dose team."
   }
 }

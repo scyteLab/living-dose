@@ -1,7 +1,7 @@
 import { Suspense, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, CalendarDays, Clock } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Clock, Users, Wallet } from 'lucide-react'
 import clsx from 'clsx'
 import Logo from '@/components/brand/Logo'
 import Avatar from '@/components/care/Avatar'
@@ -66,6 +66,14 @@ export default function ProLayout() {
           <NavLink to="/pro" end className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
             <CalendarDays size={19} strokeWidth={2} aria-hidden="true" />
             {t('nav.schedule')}
+          </NavLink>
+          <NavLink to="/pro/clients" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
+            <Users size={19} strokeWidth={2} aria-hidden="true" />
+            {t('nav.clients')}
+          </NavLink>
+          <NavLink to="/pro/earnings" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
+            <Wallet size={19} strokeWidth={2} aria-hidden="true" />
+            {t('nav.earnings')}
           </NavLink>
           <NavLink to="/pro/availability" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
             <Clock size={19} strokeWidth={2} aria-hidden="true" />

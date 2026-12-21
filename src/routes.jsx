@@ -45,6 +45,9 @@ const ProLayout = lazy(() => import('@/components/pro/ProLayout'))
 const ProSchedule = lazy(() => import('@/pages/pro/ProSchedule'))
 const ProConsultation = lazy(() => import('@/pages/pro/ProConsultation'))
 const ProRoom = lazy(() => import('@/pages/pro/ProRoom'))
+const ProClients = lazy(() => import('@/pages/pro/ProClients'))
+const ProClient = lazy(() => import('@/pages/pro/ProClient'))
+const ProEarnings = lazy(() => import('@/pages/pro/ProEarnings'))
 const ProAvailability = lazy(() => import('@/pages/pro/ProAvailability'))
 const OrgLayout = lazy(() => import('@/components/org/OrgLayout'))
 const OrgOverview = lazy(() => import('@/pages/org/OrgOverview'))
@@ -353,6 +356,9 @@ export const routes = [
           { index: true, element: <ProSchedule /> },
           { path: 'consultations/:appointmentId', element: <ProConsultation /> },
           { path: 'consultations/:appointmentId/room', element: <ProRoom /> },
+          { path: 'clients', element: <ProClients /> },
+          { path: 'clients/:userId', element: <ProClient /> },
+          { path: 'earnings', element: <ProEarnings /> },
           { path: 'availability', element: <ProAvailability /> },
         ],
       },
