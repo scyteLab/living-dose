@@ -6,10 +6,29 @@
   "myAppointments": "My appointments",
   "upcomingCount_one": "{{count}} dey come",
   "upcomingCount_other": "{{count}} dey come",
-  "specialties": { "all": "All experts", "dietitian": "Dietitians", "doctor": "Doctors", "psychologist": "Psychologists", "coach": "Fitness coaches" },
-  "specialtyOne": { "dietitian": "Dietitian", "doctor": "Doctor", "psychologist": "Psychologist", "coach": "Fitness coach" },
-  "types": { "video": "Video", "voice": "Voice", "chat": "Chat" },
-  "typesLong": { "video": "Video call", "voice": "Voice call", "chat": "Chat" },
+  "specialties": {
+    "all": "All experts",
+    "dietitian": "Dietitians",
+    "doctor": "Doctors",
+    "psychologist": "Psychologists",
+    "coach": "Fitness coaches"
+  },
+  "specialtyOne": {
+    "dietitian": "Dietitian",
+    "doctor": "Doctor",
+    "psychologist": "Psychologist",
+    "coach": "Fitness coach"
+  },
+  "types": {
+    "video": "Video",
+    "voice": "Voice",
+    "chat": "Chat"
+  },
+  "typesLong": {
+    "video": "Video call",
+    "voice": "Voice call",
+    "chat": "Chat"
+  },
   "filters": {
     "type": "How you want talk",
     "language": "Language",
@@ -160,12 +179,19 @@
     "emptyUpcoming": "You no get any appointment wey dey come.",
     "emptyPast": "Nothing dey here yet.",
     "find": "Find expert",
-    "status": { "booked": "Booked", "cancelled": "Cancelled", "ended": "E don finish" }
+    "status": {
+      "booked": "Booked",
+      "cancelled": "Cancelled",
+      "ended": "E don finish"
+    }
   },
   "metaDescription": "Book registered dietitians, doctors, psychologists and fitness coaches by video, voice or chat, for English, Yorùbá, Igbo, Hausa and Pidgin.",
   "shuttle": {
     "title": "Shuttle Meds:",
     "body": "ambulance and first aid, doctor call for village and far places, and mobile clinic.",
     "badge": "E dey come soon"
-  }
+  },
+  "joiningSoon": "Our first verified professionals dey join now. Abeg check back soon.",
+  "joinPro": "You be registered dietitian, doctor, psychologist or fitness coach?",
+  "joinProLink": "Join Living Dose"
 }

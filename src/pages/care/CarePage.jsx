@@ -89,7 +89,7 @@ export default function CarePage() {
       (specialty === 'all' || p.specialty === specialty) &&
       (!type || p.types.includes(type)) &&
       (!language || p.languages.includes(language)) &&
-      (!todayOnly || nextFor[p.id][0]?.date === todayIso),
+      (!todayOnly || nextFor[p.id]?.[0]?.date === todayIso),
   ).sort((a, b) => (sort === 'experience' ? b.years - a.years : (nextFor[a.id][0]?.slots[0] ?? '9999').localeCompare(nextFor[b.id][0]?.slots[0] ?? '9999')))
 
   const filtered = type || language || todayOnly
@@ -198,16 +198,20 @@ export default function CarePage() {
       </p>
 
       {results.length === 0 ? (
-        <p className={styles.empty}>{t('empty')}</p>
+        <p className={styles.empty}>{PROFESSIONALS.length === 0 ? t('joiningSoon') : t('empty')}</p>
       ) : (
         <ul className={styles.grid}>
           {results.map((p) => (
             <li key={p.id}>
-              <ProCard professional={p} next={nextFor[p.id][0]?.slots[0]} />
+              <ProCard professional={p} next={nextFor[p.id]?.[0]?.slots[0]} />
             </li>
           ))}
         </ul>
       )}
+
+      <p className={styles.joinPro}>
+        {t('joinPro')} <Link to="/professionals/apply">{t('joinProLink')}</Link>
+      </p>
     </div>
   )
 }

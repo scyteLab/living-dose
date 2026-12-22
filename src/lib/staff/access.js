@@ -13,12 +13,12 @@ export const ROLES = ['admin', 'health', 'nutrition', 'marketplace', 'finance', 
 
 /** What each role can open. 'staff' is the older all-areas role (everything but Team). */
 const AREAS = {
-  health: ['appointments', 'review', 'screening'],
+  health: ['appointments', 'review', 'screening', 'professionals'],
   nutrition: ['recipes', 'review'],
   marketplace: ['orders', 'orders.update', 'catalogue'],
   finance: ['orders', 'pitch'],
   content: ['recipes', 'moderation'],
-  support: ['orders', 'orders.update', 'appointments', 'moderation', 'waitlist', 'screening'],
+  support: ['orders', 'orders.update', 'appointments', 'moderation', 'waitlist', 'screening', 'users'],
 }
 
 export const STAFF_ROLES = ['staff', ...ROLES]

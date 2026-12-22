@@ -229,5 +229,105 @@
       "booked": "Booked value"
     },
     "note": "Amounts are consultation fees before any Living Dose service fee. Only completed consultations count: mark each one complete by sending the care plan. Payouts are arranged with the Living Dose team."
+  },
+  "apply": {
+    "title": "Join Living Dose as a professional",
+    "lead": "Help Nigerian families eat and live better. Apply in about 10 minutes; we check your registration before your profile goes live.",
+    "loading": "Loading",
+    "openPortal": "Open my professional portal",
+    "alreadyPro": "You’re already a verified professional on Living Dose ({{name}}).",
+    "steps": {
+      "form": "Tell us about you, your registration and when you’re available.",
+      "check": "Our team checks your registration with the relevant Nigerian council or body, usually within 3 working days.",
+      "live": "Once verified, your profile goes live and members can book you."
+    },
+    "sections": {
+      "about": "About you",
+      "registration": "Registration and licence",
+      "consultations": "Consultations, fees and hours"
+    },
+    "fields": {
+      "name": "Name as it should appear",
+      "title": "Professional title",
+      "specialty": "Specialty",
+      "years": "Years in practice",
+      "languages": "Languages you consult in",
+      "focus": "Areas you focus on (up to 6)",
+      "bio": "Short introduction for members",
+      "education": "Qualifications",
+      "registrationBody": "Registration body",
+      "registrationNumber": "Registration or licence number",
+      "document": "Licence or registration certificate",
+      "types": "How you consult",
+      "fee": "{{type}} fee (₦)",
+      "schedule": "When you’re available"
+    },
+    "hints": {
+      "name": "Include “Dr” if you use it.",
+      "titlePlaceholder": "e.g. Registered dietitian",
+      "focus": "Members use these to find the right professional.",
+      "bioPlaceholder": "Who you help and how, in plain words. Members read this before booking.",
+      "bio": "{{count}} of 40–600 characters",
+      "education": "One per line.",
+      "registration": "Your registration number is only seen by the Living Dose verification team, never by members.",
+      "bodyPlaceholder": "e.g. Medical and Dental Council of Nigeria",
+      "document": "PDF or photo, up to 5 MB. Make sure your name and number are readable.",
+      "documentDone": "Uploaded: {{name}}",
+      "fees": "Your price for one 30-minute consultation. Living Dose will confirm its service fee and payout terms with you before your first booking.",
+      "schedule": "Lagos time. You can change this any time in your portal."
+    },
+    "days": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "from": "{{day}} from",
+    "to": "{{day}} until",
+    "consent": "I confirm these details are true and that I hold a current registration to practise. I agree that Living Dose may verify them with my registration body, and that my profile (not my registration number) is shown to members once verified.",
+    "submit": "Submit application",
+    "whatNext": "We’ll notify you here and by email when we’ve checked your application.",
+    "errors": {
+      "name": "Enter your name (3 to 80 characters).",
+      "title": "Enter your professional title.",
+      "specialty": "Choose a specialty.",
+      "years": "Enter a whole number of years.",
+      "languages": "Choose at least one language.",
+      "focus": "Choose up to 6.",
+      "types": "Choose at least one way to consult.",
+      "fees": "Enter a fee between ₦1,000 and ₦200,000 for each way you consult.",
+      "schedule": "Choose at least one day.",
+      "hours": "Check the hours: the end must be after the start.",
+      "bio": "Write 40 to 600 characters.",
+      "registrationBody": "Enter your registration body.",
+      "registrationNumber": "Enter your registration number.",
+      "document": "Upload your licence or certificate.",
+      "docType": "Please upload a PDF, JPG, PNG or WebP file.",
+      "docSize": "The file is over 5 MB. Please upload a smaller one.",
+      "upload": "The upload didn’t work. Please try again.",
+      "consent": "Please confirm to continue."
+    },
+    "problems": {
+      "fix": "Please fix the highlighted parts above.",
+      "already-applied": "You’ve already applied. We’ll be in touch soon.",
+      "has-staff-role": "This account is a Living Dose team or organisation account. Please apply from your personal account.",
+      "invalid-offer": "Check your fees and hours.",
+      "invalid-document": "Please upload your licence again.",
+      "failed": "Couldn’t send your application. Please try again."
+    },
+    "status": {
+      "submittedTitle": "Thank you, your application is with our team",
+      "submittedBody": "We usually check registrations within 3 working days. You’ll get a notification as soon as we have.",
+      "approvedTitle": "You’re verified!",
+      "approvedBody": "Your profile is live. If you can’t see your portal yet, sign out and back in.",
+      "changesTitle": "We need a small change",
+      "rejectedTitle": "We couldn’t verify your application",
+      "note": "From our team: “{{note}}”"
+    },
+    "fixAndResend": "Fix and resend",
+    "applyAgain": "Apply again"
   }
 }

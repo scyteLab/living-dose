@@ -117,6 +117,12 @@ export function startCatalog() {
   refreshCatalog().catch(() => {})
 }
 
+/** Tell open pages that shared data changed (also used when the professionals directory loads). */
+export function catalogChanged() {
+  version++
+  for (const fn of listeners) fn()
+}
+
 const subscribe = (fn) => {
   listeners.add(fn)
   return () => listeners.delete(fn)

@@ -65,6 +65,9 @@ const ScreeningsPage = lazy(() => import('@/pages/screening/ScreeningsPage'))
 const MyScreeningsPage = lazy(() => import('@/pages/screening/MyScreeningsPage'))
 const StaffScreenings = lazy(() => import('@/pages/staff/StaffScreenings'))
 const StaffScreeningDay = lazy(() => import('@/pages/staff/StaffScreeningDay'))
+const StaffProfessionals = lazy(() => import('@/pages/staff/StaffProfessionals'))
+const StaffUsers = lazy(() => import('@/pages/staff/StaffUsers'))
+const ProApplyPage = lazy(() => import('@/pages/professionals/ProApplyPage'))
 const Care = lazy(() => import('@/pages/care/CarePage'))
 const Professional = lazy(() => import('@/pages/care/ProfessionalPage'))
 const Appointment = lazy(() => import('@/pages/care/AppointmentPage'))
@@ -323,6 +326,14 @@ export const routes = [
       { path: 'search', element: <SearchPage /> },
       { path: 'screenings', element: <ScreeningsPage /> },
       {
+        path: 'professionals/apply',
+        element: (
+          <RequireAuth>
+            <ProApplyPage />
+          </RequireAuth>
+        ),
+      },
+      {
         path: 'notifications',
         element: (
           <RequireAuth>
@@ -398,6 +409,8 @@ export const routes = [
           { path: 'organisations', element: <StaffOrganisations /> },
           { path: 'screenings', element: <StaffScreenings /> },
           { path: 'screenings/:eventId', element: <StaffScreeningDay /> },
+          { path: 'professionals', element: <StaffProfessionals /> },
+          { path: 'users', element: <StaffUsers /> },
         ],
       },
       {

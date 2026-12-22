@@ -17,7 +17,9 @@
     "team": "Team",
     "pitch": "Pitch numbers",
     "organisations": "Organisations",
-    "screenings": "Clinic days"
+    "screenings": "Clinic days",
+    "professionals": "Professionals",
+    "users": "Users"
   },
   "gate": {
     "title": "Staff only",
@@ -213,7 +215,13 @@
       "screening.event": "Clinic day saved",
       "screening.result": "Screening results recorded",
       "screening.request": "Screening request updated",
-      "screening.walkin": "Walk-in registered"
+      "screening.walkin": "Walk-in registered",
+      "pro.approve": "Professional verified",
+      "pro.changes": "Professional asked for changes",
+      "pro.reject": "Professional application declined",
+      "pro.active": "Professional paused or restored",
+      "user.suspend": "Account suspended",
+      "user.restore": "Account restored"
     }
   },
   "loadError": "This couldn't be loaded. Check your connection and refresh the page.",
@@ -327,12 +335,12 @@
   "roleAreas": {
     "admin": "Everything, and gives team access",
     "staff": "Every area except Team",
-    "health": "Consultations, clinical review and clinic days",
+    "health": "Consultations, clinical review, clinic days and professionals",
     "nutrition": "Recipes and clinical review",
     "marketplace": "Orders and the shop catalogue",
     "finance": "Orders and payments (view only), pitch numbers",
     "content": "Recipes and community moderation",
-    "support": "Orders, consultations, moderation, waitlist, messages and clinic days"
+    "support": "Orders, consultations, moderation, waitlist, messages, clinic days and users"
   },
   "previewAs": "Preview as (demo)",
   "noArea": {
@@ -590,5 +598,100 @@
     "update": "Update results",
     "resultsSaved": "Saved. The person has been notified.",
     "privacy": "These are personal health results. Only clinic staff see them here; the person sees their own, and sponsoring organisations only ever see totals."
+  },
+  "pros": {
+    "title": "Professionals",
+    "intro": "Verify people who apply to consult on Living Dose. Check their registration number with their council or body (for example the Medical and Dental Council of Nigeria for doctors) before approving.",
+    "waiting": "Waiting for review ({{count}})",
+    "noneWaiting": "No applications waiting.",
+    "showReviewed": "Show reviewed applications ({{count}})",
+    "hideReviewed": "Hide reviewed applications",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "submitted": "applied {{date}}",
+    "states": {
+      "submitted": "Waiting",
+      "changes": "Changes requested",
+      "approved": "Verified",
+      "rejected": "Declined"
+    },
+    "registration": "Registration",
+    "languages": "Languages",
+    "focus": "Focus",
+    "fees": "Fees",
+    "hours": "Hours",
+    "education": "Qualifications",
+    "viewDocument": "View licence",
+    "checkFirst": "Before approving: open the licence, check the name matches, and confirm the number with the registration body.",
+    "note": "Note to the applicant (needed to ask for changes or decline)",
+    "notePlaceholder": "e.g. Please upload a clearer copy of your licence.",
+    "approve": "Verify and publish",
+    "askChanges": "Ask for changes",
+    "reject": "Decline",
+    "approveConfirm": "Verify {{name}} and publish their profile? Members will be able to book them.",
+    "yourNote": "Note sent: “{{note}}”",
+    "results": {
+      "approve": "Verified. Their profile is live and they’ve been notified.",
+      "changes": "Sent. They’ve been asked to make changes.",
+      "reject": "Declined. They’ve been notified.",
+      "note-needed": "Write a note to the applicant first.",
+      "demoDoc": "In demo mode there’s no file to open.",
+      "error": "Couldn’t save. Please try again."
+    },
+    "listTitle": "On Living Dose",
+    "cols": {
+      "name": "Professional",
+      "registration": "Registration",
+      "consultations": "Consultations",
+      "status": "Status"
+    },
+    "sample": "Sample (demo only)",
+    "consultCounts": "{{done}} done · {{upcoming}} upcoming",
+    "active": "Active",
+    "paused": "Paused",
+    "pause": "Pause",
+    "restore": "Restore",
+    "pauseConfirm": "Pause {{name}}? They’ll be hidden from the directory and can’t take new bookings. Existing bookings stay."
+  },
+  "users": {
+    "title": "Users",
+    "intro": "Find a member to help them, and suspend an account if it breaks the rules. Health details aren’t shown here.",
+    "search": "Email or first name",
+    "searchPlaceholder": "At least 3 letters",
+    "find": "Find",
+    "none": "Nobody found.",
+    "cols": {
+      "person": "Person",
+      "joined": "Joined",
+      "activity": "Activity",
+      "status": "Status"
+    },
+    "lastSeen": "last seen {{date}}",
+    "counts": "{{orders}} orders · {{consultations}} consultations",
+    "roles": {
+      "professional": "professional",
+      "org_admin": "organisation admin",
+      "admin": "Super admin",
+      "staff": "staff"
+    },
+    "active": "Active",
+    "suspended": "Suspended",
+    "suspend": "Suspend",
+    "restore": "Restore",
+    "reasonPrompt": "Why are you suspending {{email}}? (Saved in the activity log.)",
+    "restoreConfirm": "Restore {{email}}? They’ll be able to sign in again.",
+    "done": {
+      "suspended": "Account suspended. They can no longer sign in.",
+      "restored": "Account restored."
+    },
+    "errors": {
+      "query-too-short": "Type at least 3 letters.",
+      "note-needed": "Give a reason for the suspension.",
+      "own-role": "You can’t suspend your own account.",
+      "has-staff-role": "Living Dose team accounts are managed on the Team page.",
+      "not-allowed": "Your role can’t manage users.",
+      "error": "Something went wrong. Please try again."
+    },
+    "note": "A suspended person can’t sign in. Their data is kept, and you can restore them at any time."
   }
 }

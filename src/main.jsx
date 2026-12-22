@@ -11,9 +11,11 @@ import '@/i18n'
 import '@/styles/global.css'
 import App from './App'
 import { startCatalog } from '@/lib/catalog/catalog'
+import { startProfessionals } from '@/lib/pro/directory'
 
 // Prices, stock and hidden recipes set by staff
 startCatalog()
+startProfessionals()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

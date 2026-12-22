@@ -190,5 +190,8 @@
     "title": "Shuttle Meds:",
     "body": "ambulance and first-aid response, doctor calls for remote areas and mobile clinics.",
     "badge": "Coming soon"
-  }
+  },
+  "joiningSoon": "Our first verified professionals are joining now. Please check back soon.",
+  "joinPro": "Are you a registered dietitian, doctor, psychologist or fitness coach?",
+  "joinProLink": "Join Living Dose"
 }
