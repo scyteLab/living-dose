@@ -860,5 +860,48 @@
       "chat": "Open the chat"
     },
     "history": "See the chat"
+  },
+  "assistant": {
+    "title": "Food assistant",
+    "intro": "Ask about food, get meal ideas and recipe, and plan meal wey fit your pocket.",
+    "disclaimer": "Na general food and nutrition information, no be doctor advice. E no dey diagnose. For anything about your health, talk to professional. Your chat dey stay for this phone only.",
+    "startersTitle": "Try ask:",
+    "starters": {
+      "breakfast": "Which breakfast go keep my sugar steady?",
+      "budget": "Healthy food for one week wey no pass ₦15,000",
+      "recipe": "Give me recipe wey get beans and plantain",
+      "garri": "Garri good for body?",
+      "kids": "Healthy school lunch for my pikin dem"
+    },
+    "logLabel": "Conversation",
+    "you": "You",
+    "name": "Assistant",
+    "thinking": "Assistant dey write",
+    "inputLabel": "Your question",
+    "placeholder": "Ask your food question…",
+    "send": "Send",
+    "useGoals": "Use my goals: {{goals}}",
+    "private": "Your chat dey stay for this phone only.",
+    "newChat": "Start new chat",
+    "recipesLabel": "Recipe wey you fit try",
+    "recipeMeta": "{{kcal}} kcal · {{minutes}} min",
+    "urgent": {
+      "title": "E fit be emergency",
+      "body": "Abeg find help now: call 112 or go the nearest hospital. No wait for answer here.",
+      "call": "Call 112",
+      "fallback": "Abeg find emergency help now."
+    },
+    "professional": {
+      "body": "E good make you talk this one with dietitian or doctor wey go look your matter well.",
+      "book": "Book consultation"
+    },
+    "errors": {
+      "unavailable": "Assistant never on yet. Abeg try again later.",
+      "offline": "E be like say network no dey. Check am and try again.",
+      "slow-down": "You don ask plenty question this hour. Abeg wait small and try again.",
+      "not-signed-in": "Abeg sign in again to use the assistant.",
+      "ai-unavailable": "Assistant no fit answer now. Abeg try again.",
+      "bad-request": "Assistant no fit answer now. Abeg try again."
+    }
   }
 }

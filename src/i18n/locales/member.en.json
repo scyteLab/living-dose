@@ -860,5 +860,48 @@
       "chat": "Open the chat"
     },
     "history": "See the chat"
+  },
+  "assistant": {
+    "title": "Nutrition assistant",
+    "intro": "Ask about food, get meal ideas and recipes, and plan meals that fit your budget.",
+    "disclaimer": "General food and nutrition information, not medical advice. It does not diagnose. For anything about your health, talk to a professional. Your chat stays on this device.",
+    "startersTitle": "Try asking:",
+    "starters": {
+      "breakfast": "What breakfast keeps my blood sugar steady?",
+      "budget": "Healthy meals for a week under ₦15,000",
+      "recipe": "Give me a recipe with beans and plantain",
+      "garri": "Is garri healthy?",
+      "kids": "Healthy school lunch ideas for my children"
+    },
+    "logLabel": "Conversation",
+    "you": "You",
+    "name": "Assistant",
+    "thinking": "The assistant is writing",
+    "inputLabel": "Your question",
+    "placeholder": "Ask a food question…",
+    "send": "Send",
+    "useGoals": "Use my goals: {{goals}}",
+    "private": "Your chat stays on this device.",
+    "newChat": "Start a new chat",
+    "recipesLabel": "Recipes to try",
+    "recipeMeta": "{{kcal}} kcal · {{minutes}} min",
+    "urgent": {
+      "title": "This could be an emergency",
+      "body": "Please get help now: call 112 or go to the nearest hospital. Don’t wait for an answer here.",
+      "call": "Call 112",
+      "fallback": "Please get emergency help now."
+    },
+    "professional": {
+      "body": "This is worth talking through with a dietitian or doctor who can look at your situation.",
+      "book": "Book a consultation"
+    },
+    "errors": {
+      "unavailable": "The assistant isn’t switched on yet. Please try again later.",
+      "offline": "You seem to be offline. Check your connection and try again.",
+      "slow-down": "You’ve asked a lot of questions this hour. Please try again a little later.",
+      "not-signed-in": "Please sign in again to use the assistant.",
+      "ai-unavailable": "The assistant couldn’t answer just now. Please try again.",
+      "bad-request": "The assistant couldn’t answer just now. Please try again."
+    }
   }
 }

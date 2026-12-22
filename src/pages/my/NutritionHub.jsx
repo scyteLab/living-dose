@@ -37,7 +37,14 @@ export default function NutritionHub() {
     },
     { key: 'list', to: '/plan', icon: ShoppingCart, tone: 'leaf', label: t('nutrition.tools.list.title'), body: t('nutrition.tools.list.body') },
     { key: 'packs', to: '/shop?c=packs', icon: Package, tone: 'leaf', label: t('nutrition.tools.packs.title'), body: t('nutrition.tools.packs.body') },
-    { key: 'assistant', icon: Bot, label: t('nutrition.tools.assistant.title'), body: t('nutrition.tools.assistant.body'), soon: true },
+    {
+      key: 'assistant',
+      to: '/nutrition/assistant',
+      icon: Bot,
+      tone: 'ember',
+      label: t('nutrition.tools.assistant.title'),
+      body: t('nutrition.tools.assistant.body'),
+    },
     { key: 'barcode', icon: Barcode, label: t('nutrition.tools.barcode.title'), body: t('nutrition.tools.barcode.body'), soon: true },
   ]
 
