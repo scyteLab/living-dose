@@ -44,6 +44,7 @@ const StaffWaitlist = lazy(() => import('@/pages/staff/StaffWaitlist'))
 const StaffCatalogue = lazy(() => import('@/pages/staff/StaffCatalogue'))
 const StaffRecipes = lazy(() => import('@/pages/staff/StaffRecipes'))
 const StaffTeam = lazy(() => import('@/pages/staff/StaffTeam'))
+const StaffPitch = lazy(() => import('@/pages/staff/StaffPitch'))
 const ProLayout = lazy(() => import('@/components/pro/ProLayout'))
 const ProSchedule = lazy(() => import('@/pages/pro/ProSchedule'))
 const ProConsultation = lazy(() => import('@/pages/pro/ProConsultation'))
@@ -348,6 +349,7 @@ export const routes = [
           { path: 'catalogue', element: <StaffCatalogue /> },
           { path: 'recipes', element: <StaffRecipes /> },
           { path: 'team', element: <StaffTeam /> },
+          { path: 'pitch', element: <StaffPitch /> },
         ],
       },
       {

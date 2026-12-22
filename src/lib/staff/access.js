@@ -16,7 +16,7 @@ const AREAS = {
   health: ['appointments', 'review'],
   nutrition: ['recipes', 'review'],
   marketplace: ['orders', 'orders.update', 'catalogue'],
-  finance: ['orders'],
+  finance: ['orders', 'pitch'],
   content: ['recipes', 'moderation'],
   support: ['orders', 'orders.update', 'appointments', 'moderation', 'waitlist'],
 }

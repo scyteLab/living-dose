@@ -19,6 +19,8 @@ describe('staff roles', () => {
     expect(roleCan('marketplace', 'recipes')).toBe(false)
     expect(roleCan('finance', 'orders')).toBe(true)
     expect(roleCan('finance', 'orders.update')).toBe(false)
+    expect(roleCan('finance', 'pitch')).toBe(true)
+    expect(roleCan('marketplace', 'pitch')).toBe(false)
     expect(roleCan('health', 'appointments')).toBe(true)
     expect(roleCan('health', 'orders')).toBe(false)
     expect(roleCan('nutrition', 'review')).toBe(true)

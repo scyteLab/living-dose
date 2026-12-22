@@ -1,7 +1,20 @@
 import { Suspense } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Ambulance, ArrowLeft, BookOpenText, ClipboardCheck, FileClock, Flag, LayoutDashboard, Package, Store, UsersRound, Video } from 'lucide-react'
+import {
+  Ambulance,
+  ArrowLeft,
+  BookOpenText,
+  ClipboardCheck,
+  FileClock,
+  Flag,
+  LayoutDashboard,
+  Package,
+  Presentation,
+  Store,
+  UsersRound,
+  Video,
+} from 'lucide-react'
 import clsx from 'clsx'
 import Logo from '@/components/brand/Logo'
 import Button from '@/components/ui/Button'
@@ -19,6 +32,7 @@ const NAV = [
   { to: '/staff/moderation', id: 'moderation', area: 'moderation', icon: Flag },
   { to: '/staff/content', id: 'content', area: 'review', icon: ClipboardCheck },
   { to: '/staff/waitlist', id: 'waitlist', area: 'waitlist', icon: Ambulance },
+  { to: '/staff/pitch', id: 'pitch', area: 'pitch', icon: Presentation },
   { to: '/staff/activity', id: 'activity', area: 'activity', icon: FileClock },
   { to: '/staff/team', id: 'team', area: 'team', icon: UsersRound },
 ]

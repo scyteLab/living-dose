@@ -14,7 +14,8 @@
     "waitlist": "Waitlist and messages",
     "catalogue": "Shop catalogue",
     "recipes": "Recipes",
-    "team": "Team"
+    "team": "Team",
+    "pitch": "Pitch numbers"
   },
   "gate": {
     "title": "Staff only",
@@ -319,7 +320,7 @@
     "health": "Consultations and clinical review",
     "nutrition": "Recipes and clinical review",
     "marketplace": "Orders and the shop catalogue",
-    "finance": "Orders and payments (view only)",
+    "finance": "Orders and payments (view only), pitch numbers",
     "content": "Recipes and community moderation",
     "support": "Orders, consultations, moderation, waitlist and messages"
   },
@@ -358,5 +359,53 @@
       "not-allowed": "Only a super admin can change the team.",
       "error": "Couldn't save. Check your connection and try again."
     }
+  },
+  "pitch": {
+    "title": "Pitch numbers",
+    "asOf": "Live totals as of {{date}}",
+    "copy": "Copy summary",
+    "copied": "Copied",
+    "print": "Print or save as PDF",
+    "demoNote": "Demo mode: these totals come from the demo orders and consultations in this browser. Member and engagement numbers appear on the live site.",
+    "members": "Members",
+    "membersTotal": "Members signed up",
+    "onboarded": "{{pct}}% finished setting up",
+    "new30": "New in the last 30 days",
+    "active30": "Active in the last 30 days",
+    "ofMembers": "{{pct}}% of members",
+    "families": "Family links",
+    "shop": "Shop",
+    "sales": "Delivered sales",
+    "salesHint": "Orders that reached the customer",
+    "orders": "Orders placed",
+    "deliveredCount": "{{count}} delivered",
+    "averageOrder": "Average order",
+    "repeat": "Repeat buyers",
+    "repeatHint": "{{repeat}} of {{buyers}} buyers ordered again",
+    "paidOnline": "Paid online (Paystack)",
+    "care": "Care",
+    "booked": "Consultations booked",
+    "completed": "Consultations completed",
+    "ofBooked": "{{pct}}% of bookings",
+    "fees": "Consultation fees",
+    "feesHint": "From completed consultations",
+    "professionals": "Professionals on the platform",
+    "engagement": "Engagement",
+    "healthChecks": "Health checks taken",
+    "checkins": "Daily check-ins",
+    "checkins30": "{{count}} in the last 30 days",
+    "posts": "Community posts",
+    "organisations": "Organisations",
+    "trend": "Last 6 months",
+    "trendLabel": "{{metric}} per month for the last 6 months",
+    "metrics": {
+      "members": "New members",
+      "orders": "Orders",
+      "sales": "Sales",
+      "consultations": "Consultations"
+    },
+    "goals": "What members want help with",
+    "rate": "{{pct}}%",
+    "note": "Counted straight from the live records. Cancelled orders and consultations are left out, and sales only count delivered orders. No names or health details are used."
   }
 }
