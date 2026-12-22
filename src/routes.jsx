@@ -69,6 +69,7 @@ const CommunityPost = lazy(() => import('@/pages/community/PostPage'))
 const CommunityGuidelines = lazy(() => import('@/pages/community/GuidelinesPage'))
 const Learn = lazy(() => import('@/pages/learn/LearnPage'))
 const SearchPage = lazy(() => import('@/pages/search/SearchPage'))
+const NotificationsPage = lazy(() => import('@/pages/NotificationsPage'))
 const Article = lazy(() => import('@/pages/learn/ArticlePage'))
 const Recipe = lazy(() => import('@/pages/learn/RecipePage'))
 const Saved = lazy(() => import('@/pages/learn/SavedPage'))
@@ -296,6 +297,14 @@ export const routes = [
       { path: 'community/groups/:groupId', element: <CommunityGroup /> },
       { path: 'community/posts/:postId', element: <CommunityPost /> },
       { path: 'search', element: <SearchPage /> },
+      {
+        path: 'notifications',
+        element: (
+          <RequireAuth>
+            <NotificationsPage />
+          </RequireAuth>
+        ),
+      },
       { path: 'learn', element: <Learn /> },
       { path: 'learn/saved', element: <Saved /> },
       { path: 'learn/recipes/:recipeId', element: <Recipe /> },

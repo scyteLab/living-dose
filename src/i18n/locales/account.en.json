@@ -107,7 +107,7 @@
     "water": "Water reminders",
     "waterHint": "A few gentle reminders through the day.",
     "consultations": "Consultation reminders",
-    "consultationsHint": "Always on, so you never miss a booked call.",
+    "consultationsHint": "Always on: the day before and an hour before, so you never miss a booked call.",
     "checkIn": "Daily check-in reminder",
     "orders": "Order and delivery updates",
     "news": "Healthy recipes and tips",
@@ -122,16 +122,20 @@
       "push": "App notifications",
       "sms": "Text message (SMS)",
       "whatsapp": "WhatsApp",
-      "email": "Email"
+      "email": "Email",
+      "inApp": "In-app inbox"
     },
     "channelError": "Please keep at least one way for us to reach you.",
     "quiet": "Quiet hours",
-    "quietHint": "No reminders between these times, except for consultations.",
+    "quietHint": "No reminders between these times, except for consultations. Anything else waits until the morning.",
     "from": "From",
     "to": "To",
-    "serverNote": "Daily check-in reminders and family alerts come as phone notifications (turn them on above). Text message, WhatsApp and email reminders are coming soon; your choices are saved now.",
+    "serverNote": "Order updates, consultation reminders and follow-ups come to your inbox, and as phone notifications and emails if those are on. Meal and water reminders work while the app is open on this device.",
     "checkInHint": "A reminder if you haven't done your daily check-in by this time.",
-    "checkInTime": "Remind me at"
+    "checkInTime": "Remind me at",
+    "inAppHint": "Always on: everything appears under the bell at the top.",
+    "emailHint": "Order updates, consultation reminders and follow-ups.",
+    "soon": "Coming soon"
   },
   "privacy": {
     "title": "Privacy and data",

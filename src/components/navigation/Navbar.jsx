@@ -10,6 +10,7 @@ import useAuth from '@/hooks/useAuth'
 import { siteNav } from '@/config/navigation'
 import BasketButton from '@/components/shop/BasketButton'
 import SearchButton from '@/components/search/SearchButton'
+import NotificationBell from '@/components/inbox/NotificationBell'
 import RegionMenu from './RegionMenu'
 import MobileMenu from './MobileMenu'
 import styles from './Navbar.module.css'
@@ -56,6 +57,7 @@ export default function Navbar() {
           <div className={styles.actions}>
             <RegionMenu className={styles.desktopOnly} />
             <SearchButton />
+            <NotificationBell />
             <BasketButton />
             {user ? (
               <>

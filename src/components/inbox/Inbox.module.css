@@ -1,0 +1,139 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100% - 2 * var(--space-4), 720px);
+  margin: 0 auto;
+  padding: var(--space-6) 0 var(--space-10, 80px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl, 1.75rem);
+  font-weight: 800;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--leaf-deep);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper, #fff);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.item:hover,
+.item:focus-visible {
+  border-color: var(--leaf);
+}
+
+.unread {
+  border-color: color-mix(in srgb, var(--leaf) 55%, var(--line));
+  background: color-mix(in srgb, var(--leaf-tint) 45%, var(--paper, #fff));
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.tone_order {
+  background: var(--leaf-tint);
+  color: var(--leaf-deep);
+}
+
+.tone_care {
+  background: var(--sky-tint);
+  color: var(--sky-deep, #1f6fb3);
+}
+
+.tone_other {
+  background: var(--ember-tint);
+  color: var(--ember-deep);
+}
+
+.body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.text {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.when {
+  font-size: var(--text-xs);
+  color: var(--moss);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 6px 0 0 auto;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding: var(--space-8, 48px) var(--space-4);
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  text-align: center;
+  color: var(--moss);
+}

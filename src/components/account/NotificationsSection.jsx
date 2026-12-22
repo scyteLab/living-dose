@@ -75,8 +75,18 @@ export default function NotificationsSection({ user }) {
 
       <fieldset className={styles.fieldset} aria-describedby={channelOk ? undefined : 'channel-error'}>
         <legend className={styles.label}>{t('notifications.how')}</legend>
-        {Object.keys(n.channels).map((c) => (
-          <Toggle key={c} label={t(`notifications.channels.${c}`)} checked={n.channels[c]} onChange={(v) => set({ channels: { ...n.channels, [c]: v } })} />
+        <Toggle label={t('notifications.channels.inApp')} hint={t('notifications.inAppHint')} checked disabled onChange={() => {}} />
+        {['push', 'email'].map((c) => (
+          <Toggle
+            key={c}
+            label={t(`notifications.channels.${c}`)}
+            hint={c === 'email' ? t('notifications.emailHint') : undefined}
+            checked={n.channels[c]}
+            onChange={(v) => set({ channels: { ...n.channels, [c]: v } })}
+          />
+        ))}
+        {['sms', 'whatsapp'].map((c) => (
+          <Toggle key={c} label={t(`notifications.channels.${c}`)} hint={t('notifications.soon')} checked={false} disabled onChange={() => {}} />
         ))}
         {!channelOk && (
           <p id="channel-error" className={styles.error} role="alert">

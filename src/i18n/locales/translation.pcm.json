@@ -631,5 +631,23 @@
         "body": "Profile, notification, language and privacy"
       }
     }
+  },
+  "inbox": {
+    "open": "Notifications",
+    "openCount_one": "Notifications, {{count}} new",
+    "openCount_other": "Notifications, {{count}} new",
+    "title": "Notifications",
+    "unread_one": "{{count}} new",
+    "unread_other": "{{count}} new",
+    "markAll": "Mark all as read",
+    "settings": "Settings",
+    "loading": "E dey load",
+    "empty": "Nothing dey here yet. Order update, consultation reminder and follow-up go show here.",
+    "new": "New",
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago"
   }
 }

@@ -5,7 +5,12 @@ import { DEFAULT_NOTIFICATIONS, hasChannel, validateMember } from './settings'
 /** A tiny in-memory stand-in for localStorage. */
 function memoryStorage(initial = {}) {
   const map = new Map(Object.entries(initial))
-  return { getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k), keys: () => [...map.keys()] }
+  return {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+    removeItem: (k) => map.delete(k),
+    keys: () => [...map.keys()],
+  }
 }
 
 describe('download my data', () => {
@@ -17,7 +22,7 @@ describe('download my data', () => {
     'ld.language': 'en',
   })
 
-  it('collects only this person\'s data, plus device data', () => {
+  it("collects only this person's data, plus device data", () => {
     const data = collectData('u1', store)
     expect(data.healthChecks).toEqual([{ id: 'hc1' }])
     expect(data.habits['2026-10-01'].water).toBe(5)
@@ -35,7 +40,7 @@ describe('download my data', () => {
 })
 
 describe('delete my data', () => {
-  it('removes this person\'s data and leaves others alone', () => {
+  it("removes this person's data and leaves others alone", () => {
     const store = memoryStorage({ 'ld.hc.results.u1': '[]', 'ld.diary.u1': '[]', 'ld.orders.u2': '[]', 'ld.basket': '{}' })
     const removed = deleteLocalData('u1', store)
     expect(removed).toBe(3)
@@ -53,6 +58,7 @@ describe('household and notifications', () => {
   it('keeps consultation reminders on and needs a channel', () => {
     expect(DEFAULT_NOTIFICATIONS.consultations).toBe(true)
     expect(hasChannel(DEFAULT_NOTIFICATIONS)).toBe(true)
-    expect(hasChannel({ channels: { push: false, sms: false } })).toBe(false)
+    expect(hasChannel({ channels: { push: false, email: false } })).toBe(true) // the in-app inbox is always on
+    expect(DEFAULT_NOTIFICATIONS.channels.email).toBe(true)
   })
 })

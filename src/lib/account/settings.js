@@ -39,7 +39,7 @@ export const DEFAULT_NOTIFICATIONS = {
   checkInTime: '18:00', // daily reminder if they haven't checked in by then
   orders: true,
   news: false,
-  channels: { push: true, sms: true, whatsapp: false, email: false },
+  channels: { push: true, email: true, sms: false, whatsapp: false }, // SMS and WhatsApp: coming soon
   quietStart: '21:30',
   quietEnd: '07:00',
 }
@@ -56,5 +56,5 @@ export function loadNotifications(userId) {
 }
 export const saveNotifications = (userId, value) => write(`ld.notify.${userId}`, { ...value, consultations: true })
 
-/** At least one way to reach the person must stay on. */
-export const hasChannel = (n) => Object.values(n.channels).some(Boolean)
+/** The in-app inbox is always on, so there's always a way to reach the person. */
+export const hasChannel = (n) => Boolean(n)

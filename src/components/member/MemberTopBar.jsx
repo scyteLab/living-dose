@@ -4,6 +4,7 @@ import { Menu } from 'lucide-react'
 import Logo from '@/components/brand/Logo'
 import BasketButton from '@/components/shop/BasketButton'
 import SearchButton from '@/components/search/SearchButton'
+import NotificationBell from '@/components/inbox/NotificationBell'
 import RegionMenu from '@/components/navigation/RegionMenu'
 import useAuth from '@/hooks/useAuth'
 import styles from './Member.module.css'
@@ -23,6 +24,7 @@ export default function MemberTopBar({ onMenu, menuOpen }) {
       <div className={styles.topActions}>
         <RegionMenu className={styles.wideOnly} />
         <SearchButton />
+        <NotificationBell />
         <BasketButton />
         <Link to="/account" className={styles.profile} aria-label={tm('nav.profile')}>
           <span className={styles.avatar} aria-hidden="true">

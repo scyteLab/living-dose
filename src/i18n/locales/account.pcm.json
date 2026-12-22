@@ -32,7 +32,10 @@
     "region": "Country",
     "regionHint": "E dey set your money, local food and experts.",
     "units": "Units",
-    "unitsOptions": { "metric": "Metric (kg, cm)", "imperial": "Imperial (lb, ft)" }
+    "unitsOptions": {
+      "metric": "Metric (kg, cm)",
+      "imperial": "Imperial (lb, ft)"
+    }
   },
   "household": {
     "title": "People for my house",
@@ -58,8 +61,16 @@
       "ageGroup": "Age group",
       "avoid": "Food wey e no dey chop",
       "lives": "Where e dey live",
-      "livesOptions": { "home": "With me", "nigeria": "Another place for Nigeria", "abroad": "Abroad" },
-      "errors": { "name": "Abeg put name (no pass 40 letters).", "relationship": "Abeg choose wetin e be to you.", "ageGroup": "Abeg choose age group." }
+      "livesOptions": {
+        "home": "With me",
+        "nigeria": "Another place for Nigeria",
+        "abroad": "Abroad"
+      },
+      "errors": {
+        "name": "Abeg put name (no pass 40 letters).",
+        "relationship": "Abeg choose wetin e be to you.",
+        "ageGroup": "Abeg choose age group."
+      }
     },
     "relationships": {
       "partner": "Husband or wife",
@@ -69,7 +80,12 @@
       "grandparent": "Grandpa or grandma",
       "other": "Other"
     },
-    "ageGroups": { "child": "Pikin (less than 12)", "teen": "Teenager (12 reach 17)", "adult": "Adult", "older": "Old person (65+)" },
+    "ageGroups": {
+      "child": "Pikin (less than 12)",
+      "teen": "Teenager (12 reach 17)",
+      "adult": "Adult",
+      "older": "Old person (65+)"
+    },
     "avoidOptions": {
       "pork": "Pork",
       "beef": "Beef",
@@ -91,22 +107,35 @@
     "water": "Water reminders",
     "waterHint": "Few small reminders for the day.",
     "consultations": "Doctor meeting reminders",
-    "consultationsHint": "E dey on always, so you no go miss any call wey you book.",
+    "consultationsHint": "E dey always on: the day before and one hour before, so you no go miss your call.",
     "checkIn": "Daily check-in reminder",
     "orders": "Order and delivery updates",
     "news": "Healthy recipes and tips",
     "times": "Food times",
-    "slots": { "breakfast": "Breakfast", "lunch": "Lunch", "dinner": "Dinner" },
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner"
+    },
     "how": "How we go reach you",
-    "channels": { "push": "App notifications", "sms": "Text message (SMS)", "whatsapp": "WhatsApp", "email": "Email" },
+    "channels": {
+      "push": "App notifications",
+      "sms": "Text message (SMS)",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "inApp": "Inbox for app"
+    },
     "channelError": "Abeg leave at least one way wey we fit take reach you.",
     "quiet": "Quiet time",
-    "quietHint": "No reminder between these times, except for doctor meetings.",
+    "quietHint": "No reminder between these times, except consultation. Other ones go wait till morning.",
     "from": "From",
     "to": "Reach",
-    "serverNote": "Daily check-in reminders and family alerts dey come as phone notifications (on am for up). Text message, WhatsApp and email reminders dey come soon; wetin you choose don save.",
+    "serverNote": "Order update, consultation reminder and follow-up go enter your inbox, and phone notification and email if you on dem. Meal and water reminder dey work when the app open for this phone.",
     "checkInHint": "Reminder if you never do your daily check-in by this time.",
-    "checkInTime": "Remind me by"
+    "checkInTime": "Remind me by",
+    "inAppHint": "E dey always on: everything go show under the bell for top.",
+    "emailHint": "Order update, consultation reminder and follow-up.",
+    "soon": "E dey come soon"
   },
   "privacy": {
     "title": "Privacy and data",
