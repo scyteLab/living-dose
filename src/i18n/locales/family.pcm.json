@@ -1,7 +1,7 @@
 {
-  "docTitle": "Family",
-  "title": "People wey you dey look after",
-  "lead": "See quick-quick how your people dey today: their check-in, water, and any danger sign.",
+  "docTitle": "My family",
+  "title": "My family",
+  "lead": "Take care of your family food and health: manage profile for your pikin dem or old relative, and see check-in from relative wey dey share am with you.",
   "empty": {
     "title": "Nobody yet",
     "body": "Tell your papa, mama or relative make dem open Living Dose for their phone, go Account → Family helpers, and send you their invite link.",
@@ -73,7 +73,134 @@
     "seeFamily": "Open",
     "error": "Something no work. Abeg try again."
   },
-  "dashboard": { "title": "Family", "more": "See all" },
+  "dashboard": {
+    "title": "Family",
+    "more": "See all"
+  },
   "stopConfirm": "Yes, stop am",
-  "keep": "Leave am"
+  "keep": "Leave am",
+  "person": {
+    "back": "Go back to family",
+    "notFound": "We no see this person. Dem fit don comot am.",
+    "edit": "Change details",
+    "today": "Today",
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Small chop"
+    },
+    "cups_one": "{{count}} cup of water",
+    "cups_other": "{{count}} cups of water",
+    "waterLess": "Remove one cup",
+    "waterMore": "Add one cup",
+    "weekTitle": "Food wey dem chop, last 7 days",
+    "weekDay": "{{date}}: {{meals}} meals, {{water}} cups of water",
+    "guideTitle": "Daily guide",
+    "energy": "Energy",
+    "protein": "Protein",
+    "proteinValue": "about {{g}} g",
+    "water": "Water",
+    "cupsRange": "{{range}} cups",
+    "bands": {
+      "baby": "Never reach 1 year",
+      "toddler": "1 to 3 years",
+      "child": "4 to 8 years",
+      "preteen": "9 to 12 years",
+      "teen": "Teenager (13 to 17)",
+      "adult": "Adult",
+      "older": "Old person (65+)"
+    },
+    "bandsShort": {
+      "baby": "baby",
+      "toddler": "small pikin",
+      "child": "pikin",
+      "preteen": "9–12 years",
+      "teen": "teenager",
+      "adult": "adult",
+      "older": "old person"
+    },
+    "focus": {
+      "breastfeeding": "Breast milk (or formula) na the main food till 6 months. From 6 months, add soft family food like pap with groundnut paste or mashed beans and fish.",
+      "healthWorker": "Ask health worker or dietitian about feeding and growth every time you go check-up.",
+      "iron": "Iron every day: beans, egg, fish, liver or meat, and green leaf like ugu.",
+      "vitaminA": "Vitamin A: orange and yellow food (carrot, sweet potato, pawpaw) and small red oil.",
+      "noSalt": "No add salt or Maggi for their own portion; their kidney still small.",
+      "noSugaryDrinks": "Give water and milk, no be mineral, malt or sweet juice.",
+      "choking": "No give whole groundnut or hard things wey fit hook for throat; mash am or cut am small.",
+      "calcium": "Calcium for strong bone: milk, yoghurt, small fish wey get bone (like sardine or crayfish) and beans.",
+      "vegFruit": "Vegetable or fruit for every meal.",
+      "breakfast": "Proper breakfast before school go help dem concentrate.",
+      "snacks": "Better small chop: fruit, groundnut, boiled corn, moi moi, instead of biscuit and sweet.",
+      "activity": "At least one hour of play or sport every day.",
+      "lessSalt": "Reduce salt and Maggi; use pepper, onion and leaves for taste.",
+      "wholeGrains": "More whole grain, beans and vegetable; less white rice and white bread.",
+      "protein": "Protein for every meal (beans, egg, fish, chicken) make body strong.",
+      "fibre": "Fibre for good belle: beans, oats, vegetable, fruit with the skin.",
+      "drinkOften": "Dey offer drink often: old people no dey feel thirst well, so water fit finish for body.",
+      "softFoods": "If to chew hard, choose soft food: pap, moi moi, soup, mashed yam or plantain."
+    },
+    "avoiding": "No dey chop: {{list}}.",
+    "avoid": {
+      "pork": "pork",
+      "beef": "beef",
+      "chicken": "chicken",
+      "fish": "fish",
+      "shellfish": "crayfish and shellfish",
+      "egg": "egg",
+      "dairy": "milk things",
+      "nuts": "groundnut and nuts"
+    },
+    "guideNote": "Na general guide, no be doctor plan. Wetin person need dey different; dietitian fit arrange am well for dem.",
+    "recipesTitle": "Recipe wey fit {{name}}",
+    "childPortions": "Give small pikin small portion: like one third of adult portion for toddler, and half for 4 to 8 years.",
+    "growthTitle": "Growth",
+    "weightTitle": "Weight",
+    "weight": "Weight",
+    "change": "Change",
+    "height": "Height",
+    "date": "Date",
+    "weightKg": "Weight (kg)",
+    "heightCm": "Height (cm)",
+    "addMeasurement": "Save measurement",
+    "history": "Old measurements",
+    "errors": {
+      "date": "Choose date wey never reach future.",
+      "empty": "Put weight or height.",
+      "weight": "Check the weight (for kg).",
+      "height": "Check the height (for cm)."
+    },
+    "warnings": {
+      "olderLoss": "Weight don drop by 5% or more for recent months. If old person dey lose weight without trying, e fit be warning sign. Abeg make dem see doctor.",
+      "childLoss": "Weight don go down since last time. Pikin suppose dey grow; if e continue, or dem no well, abeg see doctor."
+    },
+    "bookCare": "Book consultation",
+    "growthNote": "Measure every one or two months, same time of day. Doctor or nurse fit put am for proper growth chart.",
+    "weightNote": "Weigh same time of day, with light cloth, every few weeks.",
+    "notesTitle": "Notes",
+    "birthYear": "Year wey dem born (if you want)",
+    "birthYearHint": "E go make the guide fit pikin well well.",
+    "notes": "Allergy, wetin dem like, wetin dem no like, care notes",
+    "notesPlaceholder": "Example: groundnut dey worry am; e like plantain; e dey take medicine with breakfast.",
+    "save": "Save",
+    "saved": "E don save",
+    "privacyTitle": "Privacy",
+    "privacy": {
+      "own": "Na only you fit see {{name}} profile. E dey your account so e dey your phone and computer, no where else.",
+      "notShared": "We no dey show am for community and we no dey share am with professional or anybody.",
+      "teen": "Teenager need privacy too. Talk with {{name}} about wetin you dey write here; when dem ready, dem fit get their own Living Dose account.",
+      "adult": "If {{name}} dey use Living Dose for their own phone, na dem still control their health information. Dem fit invite you as family helper to share their daily check-in with you.",
+      "helperLink": "How family helper dey work"
+    },
+    "remove": "Remove {{name}} and delete everything wey you write",
+    "removeConfirm": "Remove {{name}} and delete their measurement, meals and notes forever?"
+  },
+  "profiles": {
+    "title": "Family profile wey you dey manage",
+    "add": "Add person",
+    "intro": "For pikin, old papa or mama, or anybody wey you dey look their food: their own guide, recipe and record.",
+    "empty": "Nobody yet. Add your pikin dem or the relative wey you dey care for under Account → Household.",
+    "todayMeals": "Today: {{count}} of {{total}} meals",
+    "helpersTitle": "Dem dey share their check-in with you"
+  }
 }

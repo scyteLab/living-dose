@@ -1,7 +1,7 @@
 {
-  "docTitle": "Family",
-  "title": "People you look after",
-  "lead": "See at a glance how your loved ones are doing today: their check-in, water and any warning signs.",
+  "docTitle": "My family",
+  "title": "My family",
+  "lead": "Look after your family’s food and health: manage profiles for your children or older relatives, and see check-ins from relatives who share them with you.",
   "empty": {
     "title": "No one yet",
     "body": "Ask your parent or relative to open Living Dose on their phone, go to Account → Family helpers, and send you their invite link.",
@@ -78,5 +78,129 @@
     "more": "See all"
   },
   "stopConfirm": "Yes, stop",
-  "keep": "Keep"
+  "keep": "Keep",
+  "person": {
+    "back": "Back to family",
+    "notFound": "We couldn’t find this person. They may have been removed.",
+    "edit": "Edit details",
+    "today": "Today",
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    },
+    "cups_one": "{{count}} cup of water",
+    "cups_other": "{{count}} cups of water",
+    "waterLess": "One cup less",
+    "waterMore": "One cup more",
+    "weekTitle": "Meals eaten, last 7 days",
+    "weekDay": "{{date}}: {{meals}} meals, {{water}} cups of water",
+    "guideTitle": "Daily guide",
+    "energy": "Energy",
+    "protein": "Protein",
+    "proteinValue": "about {{g}} g",
+    "water": "Water",
+    "cupsRange": "{{range}} cups",
+    "bands": {
+      "baby": "Under 1 year",
+      "toddler": "1 to 3 years",
+      "child": "4 to 8 years",
+      "preteen": "9 to 12 years",
+      "teen": "Teenager (13 to 17)",
+      "adult": "Adult",
+      "older": "Older adult (65+)"
+    },
+    "bandsShort": {
+      "baby": "baby",
+      "toddler": "toddler",
+      "child": "child",
+      "preteen": "9–12 years",
+      "teen": "teenager",
+      "adult": "adult",
+      "older": "older adult"
+    },
+    "focus": {
+      "breastfeeding": "Breast milk (or formula) is the main food until 6 months. From 6 months, add soft family foods like pap with groundnut paste or mashed beans and fish.",
+      "healthWorker": "Ask a health worker or dietitian about feeding and growth at every check-up.",
+      "iron": "Iron every day: beans, egg, fish, liver or meat, and dark leafy vegetables like ugu.",
+      "vitaminA": "Vitamin A: orange and yellow foods (carrot, sweet potato, pawpaw) and red palm oil in small amounts.",
+      "noSalt": "No added salt or seasoning cubes in their portion; their kidneys are still small.",
+      "noSugaryDrinks": "Water and milk to drink, not soft drinks, malt or sweet juice.",
+      "choking": "Avoid whole groundnuts and hard pieces that can cause choking; mash or cut small.",
+      "calcium": "Calcium for strong bones: milk, yoghurt, small fish with bones (like sardines or crayfish) and beans.",
+      "vegFruit": "Vegetables or fruit at every meal.",
+      "breakfast": "A proper breakfast before school helps them concentrate.",
+      "snacks": "Healthy snacks: fruit, groundnuts, boiled corn, moi moi, instead of biscuits and sweets.",
+      "activity": "At least an hour of active play or sport each day.",
+      "lessSalt": "Less salt and fewer seasoning cubes; flavour with pepper, onion and herbs.",
+      "wholeGrains": "More whole grains, beans and vegetables; less white rice and white bread.",
+      "protein": "Protein at every meal (beans, egg, fish, chicken) to keep muscles strong.",
+      "fibre": "Fibre to help digestion: beans, oats, vegetables, fruit with the skin on.",
+      "drinkOften": "Offer drinks often: older people feel thirst less, so dehydration creeps up.",
+      "softFoods": "If chewing is hard, choose soft foods: pap, moi moi, soups, mashed yam or plantain."
+    },
+    "avoiding": "Avoiding: {{list}}.",
+    "avoid": {
+      "pork": "pork",
+      "beef": "beef",
+      "chicken": "chicken",
+      "fish": "fish",
+      "shellfish": "shellfish",
+      "egg": "eggs",
+      "dairy": "dairy",
+      "nuts": "nuts"
+    },
+    "guideNote": "General guidance, not a medical plan. Needs differ with size, activity and health; a dietitian can tailor it.",
+    "recipesTitle": "Recipes that suit {{name}}",
+    "childPortions": "Serve a smaller portion for young children: about a third of an adult portion for toddlers and half for ages 4 to 8.",
+    "growthTitle": "Growth",
+    "weightTitle": "Weight",
+    "weight": "Weight",
+    "change": "Change",
+    "height": "Height",
+    "date": "Date",
+    "weightKg": "Weight (kg)",
+    "heightCm": "Height (cm)",
+    "addMeasurement": "Save measurement",
+    "history": "Earlier measurements",
+    "errors": {
+      "date": "Choose a date that isn’t in the future.",
+      "empty": "Enter a weight or a height.",
+      "weight": "Check the weight (in kg).",
+      "height": "Check the height (in cm)."
+    },
+    "warnings": {
+      "olderLoss": "Weight has dropped by 5% or more in recent months. Losing weight without trying can be a warning sign in older adults. Please see a doctor.",
+      "childLoss": "Weight went down since the last measurement. Children should keep growing; if this continues, or they seem unwell, please see a doctor."
+    },
+    "bookCare": "Book a consultation",
+    "growthNote": "Measure every month or two, at the same time of day. A doctor or nurse can plot growth on a proper growth chart.",
+    "weightNote": "Weigh at the same time of day, in light clothes, every few weeks.",
+    "notesTitle": "Notes",
+    "birthYear": "Year of birth (optional)",
+    "birthYearHint": "Gives more exact guidance for children.",
+    "notes": "Allergies, likes, dislikes, care notes",
+    "notesPlaceholder": "For example: allergic to groundnuts; loves plantain; takes medicine with breakfast.",
+    "save": "Save",
+    "saved": "Saved",
+    "privacyTitle": "Privacy",
+    "privacy": {
+      "own": "Only you can see {{name}}’s profile. It’s saved in your account so it’s on your phones and computers, and nowhere else.",
+      "notShared": "It is never shown in the community and never shared with professionals or anyone else.",
+      "teen": "Teenagers deserve privacy too. Talk with {{name}} about what you record here; when they’re ready, they can have their own Living Dose account.",
+      "adult": "If {{name}} uses Living Dose on their own phone, they stay in charge of their health information. They can invite you as a family helper to share their daily check-ins with you.",
+      "helperLink": "How family helpers work"
+    },
+    "remove": "Remove {{name}} and delete everything recorded",
+    "removeConfirm": "Remove {{name}} and permanently delete their measurements, meals and notes?"
+  },
+  "profiles": {
+    "title": "Family profiles you manage",
+    "add": "Add someone",
+    "intro": "For a child, an older parent or anyone whose meals you look after: their own guide, recipes and records.",
+    "empty": "No one yet. Add your children or the relatives you care for under Account → Household.",
+    "todayMeals": "Today: {{count}} of {{total}} meals",
+    "helpersTitle": "Sharing their check-ins with you"
+  }
 }

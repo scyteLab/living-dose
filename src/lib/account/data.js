@@ -15,6 +15,7 @@ const PER_USER = [
   ['appointments', (id) => `ld.appointments.${id}`],
   ['community', (id) => `ld.community.${id}`],
   ['household', (id) => `ld.household.${id}`],
+  ['familyCare', (id) => `ld.familycare.${id}`],
   ['notifications', (id) => `ld.notify.${id}`],
 ]
 const SHARED = [

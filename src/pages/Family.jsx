@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import LookAfter from '@/components/family/LookAfter'
 import PersonCard from '@/components/family/PersonCard'
 import styles from '@/components/family/Family.module.css'
 import PushCard from '@/components/push/PushCard'
@@ -43,6 +44,9 @@ export default function Family() {
         <p className={styles.lead}>{t('lead')}</p>
       </header>
 
+      <LookAfter userId={user.id} />
+
+      <h2 className={styles.name}>{t('profiles.helpersTitle')}</h2>
       {error && <p className={styles.error}>{t('loadError')}</p>}
       {people === null && !error && <div role="status" aria-label={t('title')} />}
 

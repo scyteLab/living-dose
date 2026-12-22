@@ -8,6 +8,7 @@ import Dialog from '@/components/ui/Dialog'
 import Field from '@/components/ui/Field'
 import { AGE_GROUPS, AVOIDS, RELATIONSHIPS, loadHousehold, saveHousehold, validateMember } from '@/lib/account/settings'
 import { loadPlanStore, savePlanStore } from '@/lib/mealPlan/storage'
+import { forget, loadCare, saveCare } from '@/lib/familyCare/familyCare'
 import styles from './Account.module.css'
 
 const EMPTY = { name: '', relationship: '', ageGroup: '', avoid: [], lives: 'home' }
@@ -59,7 +60,12 @@ function MemberForm({ initial, onSave, onCancel }) {
       {(m.ageGroup === 'child' || m.ageGroup === 'teen') && <p className={styles.note}>{t('household.childNote')}</p>}
       <div className={styles.block}>
         <p className={styles.label}>{t('household.form.lives')}</p>
-        <Segmented label={t('household.form.lives')} value={m.lives} onChange={(lives) => set({ lives })} options={['home', 'nigeria', 'abroad'].map((v) => ({ value: v, label: t(`household.form.livesOptions.${v}`) }))} />
+        <Segmented
+          label={t('household.form.lives')}
+          value={m.lives}
+          onChange={(lives) => set({ lives })}
+          options={['home', 'nigeria', 'abroad'].map((v) => ({ value: v, label: t(`household.form.livesOptions.${v}`) }))}
+        />
       </div>
       <MultiChoice
         legend={t('household.form.avoid')}
@@ -143,7 +149,10 @@ export default function HouseholdSection({ user }) {
               className={styles.iconButton}
               aria-label={`${t('household.remove')} ${m.name}`}
               onClick={() => {
-                if (window.confirm(t('household.removeConfirm', { name: m.name }))) commit(members.filter((x) => x.id !== m.id))
+                if (window.confirm(t('household.removeConfirm', { name: m.name }))) {
+                  commit(members.filter((x) => x.id !== m.id))
+                  saveCare(user.id, forget(loadCare(user.id), m.id))
+                }
               }}
             >
               <Trash2 size={17} strokeWidth={2} aria-hidden="true" />
@@ -182,7 +191,9 @@ export default function HouseholdSection({ user }) {
             initial={current ?? EMPTY}
             onCancel={() => setEditing(null)}
             onSave={(m) => {
-              commit(current ? members.map((x) => (x.id === current.id ? { ...m, id: current.id } : x)) : [...members, { ...m, id: `m-${Date.now().toString(36)}` }])
+              commit(
+                current ? members.map((x) => (x.id === current.id ? { ...m, id: current.id } : x)) : [...members, { ...m, id: `m-${Date.now().toString(36)}` }],
+              )
               setEditing(null)
             }}
           />

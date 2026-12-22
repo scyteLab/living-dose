@@ -24,6 +24,7 @@ const RecordsPage = lazy(() => import('@/pages/my/RecordsPage'))
 const Scan = lazy(() => import('@/pages/Scan'))
 const CheckIn = lazy(() => import('@/pages/CheckIn'))
 const Family = lazy(() => import('@/pages/Family'))
+const FamilyPerson = lazy(() => import('@/pages/FamilyPerson'))
 const FamilyJoin = lazy(() => import('@/pages/FamilyJoin'))
 const WaterChallenge = lazy(() => import('@/pages/WaterChallenge'))
 const ShuttleMeds = lazy(() => import('@/pages/ShuttleMeds'))
@@ -195,6 +196,14 @@ export const routes = [
         element: (
           <RequireAuth>
             <Family />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'family/people/:memberId',
+        element: (
+          <RequireAuth>
+            <FamilyPerson />
           </RequireAuth>
         ),
       },
