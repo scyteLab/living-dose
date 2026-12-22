@@ -1,5 +1,8 @@
 {
-  "brand": { "name": "Living Dose", "tagline": "Healthy life wey no cost too much" },
+  "brand": {
+    "name": "Living Dose",
+    "tagline": "Healthy life wey no cost too much"
+  },
   "nav": {
     "home": "Home",
     "plan": "Plan",
@@ -26,7 +29,14 @@
     "language": "Language",
     "later": "E dey come later"
   },
-  "regions": { "NG": "Nigeria", "GH": "Ghana", "KE": "Kenya", "GB": "United Kingdom", "US": "United States", "CA": "Canada" },
+  "regions": {
+    "NG": "Nigeria",
+    "GH": "Ghana",
+    "KE": "Kenya",
+    "GB": "United Kingdom",
+    "US": "United States",
+    "CA": "Canada"
+  },
   "landing": {
     "hero": {
       "badge": "Food, nutrition and care for one place",
@@ -76,12 +86,30 @@
     "loop": {
       "title": "One cycle. Better every week.",
       "intro": "Every part of Living Dose dey feed the next one, so small-small change go add up.",
-      "assess": { "title": "Check", "body": "Five-minute health check go show where you dey start from." },
-      "plan": { "title": "Plan", "body": "Meal plan for your body, wetin you like, and your pocket." },
-      "eat": { "title": "Chop", "body": "Buy the basket, order ready meal or cook the recipes." },
-      "track": { "title": "Track", "body": "Snap your food, record water and connect your watch." },
-      "support": { "title": "Get support", "body": "Experts and groups dey there when you need dem." },
-      "improve": { "title": "Improve", "body": "Monthly report go show wetin dey work." }
+      "assess": {
+        "title": "Check",
+        "body": "Five-minute health check go show where you dey start from."
+      },
+      "plan": {
+        "title": "Plan",
+        "body": "Meal plan for your body, wetin you like, and your pocket."
+      },
+      "eat": {
+        "title": "Chop",
+        "body": "Buy the basket, order ready meal or cook the recipes."
+      },
+      "track": {
+        "title": "Track",
+        "body": "Snap your food, record water and connect your watch."
+      },
+      "support": {
+        "title": "Get support",
+        "body": "Experts and groups dey there when you need dem."
+      },
+      "improve": {
+        "title": "Improve",
+        "body": "Monthly report go show wetin dey work."
+      }
     },
     "budget": {
       "eyebrow": "Nutrition for every pocket",
@@ -94,32 +122,93 @@
       "optional": "(if you want)",
       "budgetPlaceholder": "Any amount",
       "perWeek": "for one week",
-      "goals": { "bloodSugar": "Control blood sugar", "heart": "Heart health", "weight": "Lose weight", "pregnancy": "Healthy pregnancy" },
-      "households": { "one": "Only me", "two": "Two adults", "family": "Two adults and two pikin" },
+      "goals": {
+        "bloodSugar": "Control blood sugar",
+        "heart": "Heart health",
+        "weight": "Lose weight",
+        "pregnancy": "Healthy pregnancy"
+      },
+      "households": {
+        "one": "Only me",
+        "two": "Two adults",
+        "family": "Two adults and two pikin"
+      },
       "previewTitle": "Small taste of your week",
-      "days": { "mon": "Mon", "tue": "Tue", "wed": "Wed" },
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed"
+      },
       "sample": "Sample food. We go build your full plan for you after the free health check.",
       "cta": "Get my free plan",
       "menus": {
         "bloodSugar": {
-          "mon": { "breakfast": "Moi moi and pap", "lunch": "Ofada rice with vegetable stew", "dinner": "Fish pepper soup" },
-          "tue": { "breakfast": "Oats with garden egg", "lunch": "Beans with unripe plantain", "dinner": "Vegetable salad with boiled egg" },
-          "wed": { "breakfast": "Boiled yam with egg sauce", "lunch": "Efo riro with small wheat swallow", "dinner": "Grilled fish and vegetable" }
+          "mon": {
+            "breakfast": "Moi moi and pap",
+            "lunch": "Ofada rice with vegetable stew",
+            "dinner": "Fish pepper soup"
+          },
+          "tue": {
+            "breakfast": "Oats with garden egg",
+            "lunch": "Beans with unripe plantain",
+            "dinner": "Vegetable salad with boiled egg"
+          },
+          "wed": {
+            "breakfast": "Boiled yam with egg sauce",
+            "lunch": "Efo riro with small wheat swallow",
+            "dinner": "Grilled fish and vegetable"
+          }
         },
         "heart": {
-          "mon": { "breakfast": "Oat pap with groundnut", "lunch": "Brown rice with fish stew", "dinner": "Vegetable soup with fish" },
-          "tue": { "breakfast": "Boiled plantain and egg", "lunch": "Beans and vegetable stew", "dinner": "Grilled chicken salad" },
-          "wed": { "breakfast": "Fruit and plain yoghurt", "lunch": "Brown rice jollof with vegetable", "dinner": "Okro soup with fish" }
+          "mon": {
+            "breakfast": "Oat pap with groundnut",
+            "lunch": "Brown rice with fish stew",
+            "dinner": "Vegetable soup with fish"
+          },
+          "tue": {
+            "breakfast": "Boiled plantain and egg",
+            "lunch": "Beans and vegetable stew",
+            "dinner": "Grilled chicken salad"
+          },
+          "wed": {
+            "breakfast": "Fruit and plain yoghurt",
+            "lunch": "Brown rice jollof with vegetable",
+            "dinner": "Okro soup with fish"
+          }
         },
         "weight": {
-          "mon": { "breakfast": "Boiled egg and garden egg", "lunch": "Grilled chicken and vegetable salad", "dinner": "Fish pepper soup" },
-          "tue": { "breakfast": "Moi moi", "lunch": "Efo riro with fish", "dinner": "Stir-fry vegetable with prawns" },
-          "wed": { "breakfast": "Oats with fruit", "lunch": "Beans and vegetable", "dinner": "Chicken pepper soup" }
+          "mon": {
+            "breakfast": "Boiled egg and garden egg",
+            "lunch": "Grilled chicken and vegetable salad",
+            "dinner": "Fish pepper soup"
+          },
+          "tue": {
+            "breakfast": "Moi moi",
+            "lunch": "Efo riro with fish",
+            "dinner": "Stir-fry vegetable with prawns"
+          },
+          "wed": {
+            "breakfast": "Oats with fruit",
+            "lunch": "Beans and vegetable",
+            "dinner": "Chicken pepper soup"
+          }
         },
         "pregnancy": {
-          "mon": { "breakfast": "Pap with milk and akara", "lunch": "Rice and beans with ugu stew", "dinner": "Yam porridge with fish" },
-          "tue": { "breakfast": "Egg, wheat bread and fruit", "lunch": "Egusi soup with fish", "dinner": "Beans and plantain" },
-          "wed": { "breakfast": "Oats with milk and banana", "lunch": "Jollof rice with chicken and salad", "dinner": "Vegetable soup with fish" }
+          "mon": {
+            "breakfast": "Pap with milk and akara",
+            "lunch": "Rice and beans with ugu stew",
+            "dinner": "Yam porridge with fish"
+          },
+          "tue": {
+            "breakfast": "Egg, wheat bread and fruit",
+            "lunch": "Egusi soup with fish",
+            "dinner": "Beans and plantain"
+          },
+          "wed": {
+            "breakfast": "Oats with milk and banana",
+            "lunch": "Jollof rice with chicken and salad",
+            "dinner": "Vegetable soup with fish"
+          }
         }
       }
     },
@@ -128,16 +217,31 @@
       "title": "Care for home, from anywhere.",
       "intro": "Look after the food, check-ups and doctor meetings of your papa and mama from wherever you dey, and get monthly report of how dem dey.",
       "placesLabel": "For families wey dey",
-      "places": { "uk": "United Kingdom", "us": "United States", "canada": "Canada", "europe": "Europe", "gulf": "The Gulf" },
+      "places": {
+        "uk": "United Kingdom",
+        "us": "United States",
+        "canada": "Canada",
+        "europe": "Europe",
+        "gulf": "The Gulf"
+      },
       "cta": "Set up care for your person",
       "cardLabel": "Example: care for Mama for Ibadan",
       "person": "Mama",
       "where": "Ibadan, we dey care from London",
       "status": "Everything dey okay",
       "updates": {
-        "bp": { "title": "BP check", "when": "Done, Sat" },
-        "meals": { "title": "Meal pack wey good for heart", "when": "E don reach, Mon" },
-        "call": { "title": "Call with dietitian", "when": "Thu, 11:00 AM" }
+        "bp": {
+          "title": "BP check",
+          "when": "Done, Sat"
+        },
+        "meals": {
+          "title": "Meal pack wey good for heart",
+          "when": "E don reach, Mon"
+        },
+        "call": {
+          "title": "Call with dietitian",
+          "when": "Thu, 11:00 AM"
+        }
       },
       "report": "Next monthly report: 1 October"
     },
@@ -149,9 +253,18 @@
       "product": "Ugu leaf, 250 g",
       "batch": "Dem harvest am yesterday",
       "steps": {
-        "harvested": { "title": "Harvest", "where": "Partner farm, Ogun State" },
-        "checked": { "title": "Check and pack", "where": "Living Dose hub, Lagos" },
-        "delivered": { "title": "Delivered", "where": "Reach your door" }
+        "harvested": {
+          "title": "Harvest",
+          "where": "Partner farm, Ogun State"
+        },
+        "checked": {
+          "title": "Check and pack",
+          "where": "Living Dose hub, Lagos"
+        },
+        "delivered": {
+          "title": "Delivered",
+          "where": "Reach your door"
+        }
       },
       "points": {
         "fresh": "Food wey fresh pass, because e no dey spend long time for road.",
@@ -167,21 +280,51 @@
         "title": "Staff wellness",
         "body": "Health checks, doctor meetings and team challenges, with private wellness reports wey no show anybody name."
       },
-      "schools": { "title": "School feeding", "body": "Balanced menu, supply wey you fit trust, and tracking of how pikin dey grow." },
+      "schools": {
+        "title": "School feeding",
+        "body": "Balanced menu, supply wey you fit trust, and tracking of how pikin dey grow."
+      },
       "community": {
         "title": "Community programmes",
         "body": "Sponsor food for children, old people and patients for hospital, with clear report for every food."
       }
     }
   },
-  "plan": { "title": "Your meal plan", "empty": "Your plan go show here after the health check. E go take about five minutes." },
-  "scan": { "title": "Snap your plate", "empty": "Point your camera to food make you see estimate of the calories and nutrients." },
-  "shop": { "title": "Healthy food shop", "empty": "Fresh food, meal packs and food for special diet go show here." },
-  "care": { "title": "Talk to expert", "empty": "Book dietitian, doctor or psychologist by video, voice or chat." },
-  "community": { "title": "Community", "empty": "Groups for weight loss, sugar (diabetes), BP, pregnancy and fitness, with challenges wey go keep you going." },
-  "learn": { "title": "Learn", "empty": "Articles, videos, podcasts and recipes about nutrition, exercise, mind health and how to prevent sickness." },
-  "notFound": { "title": "This page no dey", "body": "The link fit don old or dem type am wrong.", "cta": "Go home" },
-  "common": { "loading": "E dey load", "joinFree": "Join free", "signIn": "Sign in", "clear": "Clear search" },
+  "plan": {
+    "title": "Your meal plan",
+    "empty": "Your plan go show here after the health check. E go take about five minutes."
+  },
+  "scan": {
+    "title": "Snap your plate",
+    "empty": "Point your camera to food make you see estimate of the calories and nutrients."
+  },
+  "shop": {
+    "title": "Healthy food shop",
+    "empty": "Fresh food, meal packs and food for special diet go show here."
+  },
+  "care": {
+    "title": "Talk to expert",
+    "empty": "Book dietitian, doctor or psychologist by video, voice or chat."
+  },
+  "community": {
+    "title": "Community",
+    "empty": "Groups for weight loss, sugar (diabetes), BP, pregnancy and fitness, with challenges wey go keep you going."
+  },
+  "learn": {
+    "title": "Learn",
+    "empty": "Articles, videos, podcasts and recipes about nutrition, exercise, mind health and how to prevent sickness."
+  },
+  "notFound": {
+    "title": "This page no dey",
+    "body": "The link fit don old or dem type am wrong.",
+    "cta": "Go home"
+  },
+  "common": {
+    "loading": "E dey load",
+    "joinFree": "Join free",
+    "signIn": "Sign in",
+    "clear": "Clear search"
+  },
   "footer": {
     "label": "Footer",
     "mission": "Healthy food, your own nutrition plan and care from experts, for one place for the whole family.",
@@ -196,8 +339,18 @@
     },
     "copyright": "© {{year}} Living Dose. All rights reserved.",
     "made": "Dem make am for Lagos, for families everywhere.",
-    "help": { "title": "Help", "faq": "Questions people dey ask", "terms": "Terms of use", "privacy": "Privacy policy" },
-    "company": { "title": "Company", "about": "About us", "partners": "Partner with us", "contact": "Contact" }
+    "help": {
+      "title": "Help",
+      "faq": "Questions people dey ask",
+      "terms": "Terms of use",
+      "privacy": "Privacy policy"
+    },
+    "company": {
+      "title": "Company",
+      "about": "About us",
+      "partners": "Partner with us",
+      "contact": "Contact"
+    }
   },
   "legalPage": {
     "updated": "Last update: {{date}}",
@@ -220,10 +373,22 @@
     "vision": "World where every family, no matter how much dem dey earn or where dem dey live, fit chop well, understand their health and get care before sickness start.",
     "valuesTitle": "Wetin we stand for",
     "values": {
-      "food": { "title": "Food first", "body": "We dey start from wetin dey your plate, with local food wey you don like before." },
-      "honest": { "title": "Health wey no get lie", "body": "We dey label estimate as estimate, and registered dietitian dey check every plan for sickness." },
-      "affordable": { "title": "We build am make e no cost too much", "body": "Free to start, no card needed, and no surprise cost." },
-      "local": { "title": "Local roots, we dey reach everywhere", "body": "We build am for Lagos with local farmers, for families for home and abroad." }
+      "food": {
+        "title": "Food first",
+        "body": "We dey start from wetin dey your plate, with local food wey you don like before."
+      },
+      "honest": {
+        "title": "Health wey no get lie",
+        "body": "We dey label estimate as estimate, and registered dietitian dey check every plan for sickness."
+      },
+      "affordable": {
+        "title": "We build am make e no cost too much",
+        "body": "Free to start, no card needed, and no surprise cost."
+      },
+      "local": {
+        "title": "Local roots, we dey reach everywhere",
+        "body": "We build am for Lagos with local farmers, for families for home and abroad."
+      }
     },
     "ctaTitle": "Start with free health check.",
     "ctaBody": "Five minutes to your Living Score and meal plan wey dem build for you.",
@@ -329,9 +494,18 @@
     },
     "stepsTitle": "How partnership dey work",
     "steps": {
-      "tell": { "title": "Tell us about yourself", "body": "Send short message about wetin you dey do and where you dey." },
-      "meet": { "title": "We go check and meet", "body": "We go confirm your registration or quality standard and agree how we go work together." },
-      "start": { "title": "Make we start together", "body": "We go set you up for Living Dose and support you as you dey grow." }
+      "tell": {
+        "title": "Tell us about yourself",
+        "body": "Send short message about wetin you dey do and where you dey."
+      },
+      "meet": {
+        "title": "We go check and meet",
+        "body": "We go confirm your registration or quality standard and agree how we go work together."
+      },
+      "start": {
+        "title": "Make we start together",
+        "body": "We go set you up for Living Dose and support you as you dey grow."
+      }
     }
   },
   "system": {
@@ -344,5 +518,118 @@
     "retry": "Try again",
     "home": "Go to home page",
     "orTry": "Or try one of these:"
+  },
+  "search": {
+    "open": "Search",
+    "title": "Search",
+    "label": "Search Living Dose",
+    "placeholder": "Search food, recipe, article, expert…",
+    "clear": "Clear search",
+    "intro": "Find recipe, article, shop item, professional and tools for one place. Try:",
+    "filter": "Show result from",
+    "count_one": "{{count}} result",
+    "count_other": "{{count}} results",
+    "seeAll": "See all {{count}}",
+    "none": "We no see anything for “{{query}}”. Try simple word, like food name.",
+    "askBody": "You get food or nutrition question?",
+    "ask": "Ask the food assistant",
+    "outOfStock": "E don finish",
+    "recipeMeta": "{{meal}} · {{kcal}} kcal · {{minutes}} min",
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Small chop"
+    },
+    "groups": {
+      "all": "All",
+      "services": "Tools and services",
+      "recipes": "Recipe",
+      "articles": "Article",
+      "products": "Shop",
+      "professionals": "Professionals"
+    },
+    "services": {
+      "healthCheck": {
+        "title": "Health check",
+        "body": "5-minute check of your risk, with your own score"
+      },
+      "checkin": {
+        "title": "Daily check-in",
+        "body": "Write how you feel, BP, sugar and sleep"
+      },
+      "care": {
+        "title": "Talk to professional",
+        "body": "Book dietitian or doctor for video, voice or chat"
+      },
+      "plan": {
+        "title": "Meal plan",
+        "body": "Your food for the week and market list"
+      },
+      "scan": {
+        "title": "Snap your plate",
+        "body": "Snap your food make e enter your diary"
+      },
+      "diary": {
+        "title": "Food diary",
+        "body": "Write everything wey you chop and drink"
+      },
+      "assistant": {
+        "title": "Food assistant",
+        "body": "Ask question about food, meal and budget"
+      },
+      "shop": {
+        "title": "Food shop",
+        "body": "Fresh food, foodstuff and meal pack, we go deliver"
+      },
+      "orders": {
+        "title": "My orders",
+        "body": "Follow your delivery"
+      },
+      "calculators": {
+        "title": "Health calculators",
+        "body": "BMI, calories, water and body fat"
+      },
+      "goals": {
+        "title": "Health goals",
+        "body": "Set target and follow am"
+      },
+      "records": {
+        "title": "Health records",
+        "body": "Keep lab result and document for one place"
+      },
+      "carePlans": {
+        "title": "Care plans",
+        "body": "Advice and work from your professional"
+      },
+      "progress": {
+        "title": "My progress",
+        "body": "Your result and streak over time"
+      },
+      "water": {
+        "title": "Water challenge",
+        "body": "Drink more water with selfie every day"
+      },
+      "family": {
+        "title": "Family",
+        "body": "Help your papa, mama, pikin or relative with their health"
+      },
+      "community": {
+        "title": "Community",
+        "body": "Group to share and get support"
+      },
+      "learn": {
+        "title": "Learn",
+        "body": "Article and recipe for healthy living"
+      },
+      "shuttle": {
+        "title": "Shuttle Meds",
+        "body": "Emergency help, doctor for far and mobile clinic"
+      },
+      "account": {
+        "title": "Account and settings",
+        "body": "Profile, notification, language and privacy"
+      }
+    }
   }
 }

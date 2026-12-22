@@ -510,5 +510,118 @@
     "retry": "Try again",
     "home": "Go to the home page",
     "orTry": "Or try one of these:"
+  },
+  "search": {
+    "open": "Search",
+    "title": "Search",
+    "label": "Search Living Dose",
+    "placeholder": "Search foods, recipes, articles, experts…",
+    "clear": "Clear search",
+    "intro": "Find recipes, articles, shop items, professionals and tools in one place. Try:",
+    "filter": "Show results from",
+    "count_one": "{{count}} result",
+    "count_other": "{{count}} results",
+    "seeAll": "See all {{count}}",
+    "none": "Nothing found for “{{query}}”. Try a simpler word, like a food name.",
+    "askBody": "Have a food or nutrition question instead?",
+    "ask": "Ask the nutrition assistant",
+    "outOfStock": "Out of stock",
+    "recipeMeta": "{{meal}} · {{kcal}} kcal · {{minutes}} min",
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    },
+    "groups": {
+      "all": "All",
+      "services": "Tools and services",
+      "recipes": "Recipes",
+      "articles": "Articles",
+      "products": "Shop",
+      "professionals": "Professionals"
+    },
+    "services": {
+      "healthCheck": {
+        "title": "Health check",
+        "body": "A 5-minute check of your risks, with a personal score"
+      },
+      "checkin": {
+        "title": "Daily check-in",
+        "body": "Log how you feel, blood pressure, sugar and sleep"
+      },
+      "care": {
+        "title": "Talk to a professional",
+        "body": "Book a dietitian or doctor by video, voice or chat"
+      },
+      "plan": {
+        "title": "Meal plan",
+        "body": "Your week of meals and a shopping list"
+      },
+      "scan": {
+        "title": "Snap your plate",
+        "body": "Take a photo of your food to log it"
+      },
+      "diary": {
+        "title": "Food diary",
+        "body": "Log everything you eat and drink"
+      },
+      "assistant": {
+        "title": "Nutrition assistant",
+        "body": "Ask questions about food, meals and budgets"
+      },
+      "shop": {
+        "title": "Food shop",
+        "body": "Fresh food, staples and meal packs, delivered"
+      },
+      "orders": {
+        "title": "My orders",
+        "body": "Track your deliveries"
+      },
+      "calculators": {
+        "title": "Health calculators",
+        "body": "BMI, calories, water and body fat"
+      },
+      "goals": {
+        "title": "Health goals",
+        "body": "Set targets and track them"
+      },
+      "records": {
+        "title": "Health records",
+        "body": "Keep lab results and documents in one place"
+      },
+      "carePlans": {
+        "title": "Care plans",
+        "body": "Advice and tasks from your professional"
+      },
+      "progress": {
+        "title": "My progress",
+        "body": "Your results and streaks over time"
+      },
+      "water": {
+        "title": "Water challenge",
+        "body": "Drink more water with a daily selfie"
+      },
+      "family": {
+        "title": "Family",
+        "body": "Help a parent, child or relative with their health"
+      },
+      "community": {
+        "title": "Community",
+        "body": "Groups to share and get support"
+      },
+      "learn": {
+        "title": "Learn",
+        "body": "Articles and recipes for healthy living"
+      },
+      "shuttle": {
+        "title": "Shuttle Meds",
+        "body": "Emergency help, remote doctors and mobile clinics"
+      },
+      "account": {
+        "title": "Account and settings",
+        "body": "Profile, notifications, language and privacy"
+      }
+    }
   }
 }

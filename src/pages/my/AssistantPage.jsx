@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Bot, ChefHat, Info, Phone, SendHorizontal, Stethoscope } from 'lucide-react'
 import clsx from 'clsx'
@@ -91,7 +91,8 @@ export default function AssistantPage() {
   const userId = user?.id
   const goals = user?.user_metadata?.goals ?? []
   const [messages, setMessages] = useState(() => loadChat(window.localStorage, userId))
-  const [draft, setDraft] = useState('')
+  const [params] = useSearchParams()
+  const [draft, setDraft] = useState(() => (params.get('q') ?? '').slice(0, 1000))
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState(null)
   const [useGoals, setUseGoals] = useState(true)

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Menu } from 'lucide-react'
 import Logo from '@/components/brand/Logo'
 import BasketButton from '@/components/shop/BasketButton'
+import SearchButton from '@/components/search/SearchButton'
 import RegionMenu from '@/components/navigation/RegionMenu'
 import useAuth from '@/hooks/useAuth'
 import styles from './Member.module.css'
@@ -21,6 +22,7 @@ export default function MemberTopBar({ onMenu, menuOpen }) {
       </Link>
       <div className={styles.topActions}>
         <RegionMenu className={styles.wideOnly} />
+        <SearchButton />
         <BasketButton />
         <Link to="/account" className={styles.profile} aria-label={tm('nav.profile')}>
           <span className={styles.avatar} aria-hidden="true">

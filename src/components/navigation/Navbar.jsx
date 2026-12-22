@@ -9,6 +9,7 @@ import useScrolled from '@/hooks/useScrolled'
 import useAuth from '@/hooks/useAuth'
 import { siteNav } from '@/config/navigation'
 import BasketButton from '@/components/shop/BasketButton'
+import SearchButton from '@/components/search/SearchButton'
 import RegionMenu from './RegionMenu'
 import MobileMenu from './MobileMenu'
 import styles from './Navbar.module.css'
@@ -44,11 +45,7 @@ export default function Navbar() {
             <ul className={styles.list}>
               {siteNav.map(({ key, path, tone }) => (
                 <li key={key}>
-                  <NavLink
-                    to={path}
-                    end={path === '/'}
-                    className={({ isActive }) => clsx(styles.link, isActive && styles[`active_${tone}`])}
-                  >
+                  <NavLink to={path} end={path === '/'} className={({ isActive }) => clsx(styles.link, isActive && styles[`active_${tone}`])}>
                     {t(`nav.${key}`)}
                   </NavLink>
                 </li>
@@ -58,6 +55,7 @@ export default function Navbar() {
 
           <div className={styles.actions}>
             <RegionMenu className={styles.desktopOnly} />
+            <SearchButton />
             <BasketButton />
             {user ? (
               <>
