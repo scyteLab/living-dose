@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Calculator, ChevronRight, ClipboardList, ClipboardPlus, FileHeart, Flame, HeartHandshake, HeartPulse, Target, Upload } from 'lucide-react'
+import { Calculator, Stethoscope, ChevronRight, ClipboardList, ClipboardPlus, FileHeart, Flame, HeartHandshake, HeartPulse, Target, Upload } from 'lucide-react'
 import { FeatureGrid, HubCard, HubHeader, Stat } from '@/components/member/Hub'
 import styles from '@/components/member/Hub.module.css'
 import ScoreRing from '@/components/ui/ScoreRing'
@@ -85,6 +85,14 @@ export default function HealthHub() {
       badge: goals.length ? t('health.goalsCount', { count: goals.length }) : null,
     },
     { key: 'family', to: '/family', icon: HeartHandshake, tone: 'sky', label: t('health.tools.family.title'), body: t('health.tools.family.body') },
+    {
+      key: 'screenings',
+      to: '/health/screenings',
+      icon: Stethoscope,
+      tone: 'sky',
+      label: t('health.tools.screenings.title'),
+      body: t('health.tools.screenings.body'),
+    },
     { key: 'records', to: '/health/records', icon: Upload, tone: 'sky', label: t('health.tools.records.title'), body: t('health.tools.records.body') },
   ]
 

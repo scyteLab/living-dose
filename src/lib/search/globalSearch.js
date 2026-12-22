@@ -36,6 +36,7 @@ export const SERVICES = [
   { key: 'family', to: '/family', words: 'family helper parent child caregiver share invite' },
   { key: 'community', to: '/community', words: 'community group forum post support people talk' },
   { key: 'learn', to: '/learn', words: 'learn articles library read education tips recipes' },
+  { key: 'screenings', to: '/screenings', words: 'screening mobile clinic health day free check blood pressure sugar test community outreach' },
   { key: 'shuttle', to: '/shuttle-meds', words: 'shuttle meds emergency ambulance mobile clinic medicine delivery' },
   { key: 'account', to: '/account', words: 'account profile settings notifications language password email phone privacy' },
 ]

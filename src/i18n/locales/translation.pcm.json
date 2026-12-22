@@ -629,6 +629,10 @@
       "account": {
         "title": "Account and settings",
         "body": "Profile, notification, language and privacy"
+      },
+      "screenings": {
+        "title": "Mobile clinic and screening",
+        "body": "Free check-up days near you"
       }
     }
   },

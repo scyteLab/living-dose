@@ -105,6 +105,11 @@ export default function ShuttleMeds() {
               </span>
               <h3>{t(`services.${sid}.title`)}</h3>
               <p>{t(`services.${sid}.body`)}</p>
+              {sid === 'mobileClinic' && (
+                <Link to="/screenings" className={styles.liveLink}>
+                  {t('clinicsLive')}
+                </Link>
+              )}
             </li>
           ))}
         </ul>

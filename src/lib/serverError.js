@@ -30,6 +30,8 @@ const KNOWN = [
   'already-started',
   'not-allowed',
   'has-staff-role',
+  'not-open',
+  'event-full',
   'invalid-name',
   'invalid-dates',
   'invalid-sector',

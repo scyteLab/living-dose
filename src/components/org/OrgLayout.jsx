@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BarChart3, Building2, Trophy, UserPlus } from 'lucide-react'
+import { ArrowLeft, BarChart3, Building2, Stethoscope, Trophy, UserPlus } from 'lucide-react'
 import clsx from 'clsx'
 import Logo from '@/components/brand/Logo'
 import styles from '@/components/staff/Staff.module.css'
@@ -95,6 +95,10 @@ export default function OrgLayout() {
           <NavLink to="/org/challenges" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
             <Trophy size={19} strokeWidth={2} aria-hidden="true" />
             {t('nav.challenges')}
+          </NavLink>
+          <NavLink to="/org/screenings" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
+            <Stethoscope size={19} strokeWidth={2} aria-hidden="true" />
+            {t('nav.screenings')}
           </NavLink>
         </nav>
         <div className={styles.sideFoot}>

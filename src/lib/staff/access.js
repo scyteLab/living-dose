@@ -13,12 +13,12 @@ export const ROLES = ['admin', 'health', 'nutrition', 'marketplace', 'finance', 
 
 /** What each role can open. 'staff' is the older all-areas role (everything but Team). */
 const AREAS = {
-  health: ['appointments', 'review'],
+  health: ['appointments', 'review', 'screening'],
   nutrition: ['recipes', 'review'],
   marketplace: ['orders', 'orders.update', 'catalogue'],
   finance: ['orders', 'pitch'],
   content: ['recipes', 'moderation'],
-  support: ['orders', 'orders.update', 'appointments', 'moderation', 'waitlist'],
+  support: ['orders', 'orders.update', 'appointments', 'moderation', 'waitlist', 'screening'],
 }
 
 export const STAFF_ROLES = ['staff', ...ROLES]
@@ -51,5 +51,6 @@ export const canStaff = (user, area) => roleCan(staffRole(user), area)
 export function areaForPath(pathname) {
   const part = pathname.replace(/^\/staff\/?/, '').split('/')[0]
   if (!part) return 'overview'
+  if (part === 'screenings') return 'screening'
   return part === 'content' ? 'review' : part
 }

@@ -144,5 +144,6 @@
     "sending": "Sending…",
     "thanks": "Thank you. We've noted {{org}} and will contact you as soon as Shuttle Meds is ready in your area.",
     "failed": "That didn't go through. Please check your connection and try again."
-  }
+  },
+  "clinicsLive": "Mobile clinic days are starting: see dates →"
 }

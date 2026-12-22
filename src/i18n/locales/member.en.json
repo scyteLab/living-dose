@@ -216,6 +216,10 @@
       "records": {
         "title": "Lab results and prescriptions",
         "body": "Upload and keep your medical documents safe."
+      },
+      "screenings": {
+        "title": "Screenings and clinic days",
+        "body": "Free check-ups at mobile clinics near you, and your results."
       }
     },
     "disclaimer": "Assessments on Living Dose are for screening and education. They don't replace a diagnosis from a qualified health professional.",
@@ -929,5 +933,70 @@
     "join": "Join challenge",
     "leave": "Leave",
     "privacy": "{{org}} only sees totals, never who joined or how you did."
+  },
+  "screening": {
+    "listTitle": "Mobile clinic and screening days",
+    "listLead": "Free health checks near you: blood pressure, blood sugar and weight, done by trained health workers. Your results go straight into your Living Dose account, with a dietitian or doctor if you need one.",
+    "myLink": "My screenings and results",
+    "loading": "Loading",
+    "none": "No clinic days are planned near you yet. Check back soon.",
+    "placesLeft_one": "{{count}} place left",
+    "placesLeft_other": "{{count}} places left",
+    "sponsored": "Sponsored by {{org}}",
+    "forStaff": "For {{org}} staff",
+    "whatHappens": "Takes about 15 minutes. Come with your phone; if you can, don’t eat for 8 hours before for a fasting sugar test.",
+    "signInToRegister": "Sign in to register",
+    "youreIn": "You’re registered",
+    "cancel": "Cancel my place",
+    "register": "Register",
+    "full": "Registration is closed or full.",
+    "errors": {
+      "event-full": "Sorry, this day is now full.",
+      "not-open": "Registration for this day has closed.",
+      "not-allowed": "This day is only for staff of the sponsoring organisation.",
+      "failed": "Couldn’t register. Please try again."
+    },
+    "myTitle": "My screenings",
+    "myLead": "Your mobile clinic and screening results, what they mean, and what to do next.",
+    "upcoming": "Coming up",
+    "prepare": "Bring your phone. For a fasting sugar test, don’t eat for 8 hours before (water is fine).",
+    "results": "Results",
+    "resultsNote": "These are screening results, not a diagnosis. A single reading can be high because of stress, rushing or a recent meal; a professional can confirm and advise you.",
+    "myEmpty": "No screenings yet. When you attend a clinic day, your results will appear here.",
+    "seeUpcoming": "See upcoming clinic days",
+    "bp": "Blood pressure",
+    "sugar": {
+      "random": "Blood sugar (random)",
+      "fasting": "Blood sugar (fasting)"
+    },
+    "weight": "Weight",
+    "waist": "Waist",
+    "clinicNote": "Note from the clinic: {{note}}",
+    "allGood": "All your readings were in the healthy range. Keep up the good habits, and get checked again in a year.",
+    "flags": {
+      "bpSevere": "Your blood pressure was very high. This needs a doctor today.",
+      "bpHigh": "Your blood pressure was high. If it stays high it can harm your heart, kidneys and brain, so a doctor should check it again soon.",
+      "bpRaised": "Your blood pressure was a little raised. Less salt and seasoning cubes, more vegetables and daily walking can bring it down.",
+      "bpLow": "Your blood pressure was low. If you feel dizzy or faint, talk to a doctor.",
+      "sugarVeryHigh": "Your blood sugar was very high. This needs a doctor today.",
+      "sugarHigh": "Your blood sugar was high, in the range seen with diabetes. A doctor should do a proper test to confirm.",
+      "sugarRaised": "Your fasting blood sugar was a little raised (sometimes called prediabetes). Food changes and activity can bring it back to normal.",
+      "sugarLow": "Your blood sugar was low. Eat something now, and talk to a doctor if it happens again.",
+      "bmiUnder": "Your weight is below the healthy range for your height. A dietitian can help you gain healthily.",
+      "bmiOver": "Your weight is above the healthy range for your height. Small, steady changes help.",
+      "bmiObese": "Your weight is well above the healthy range for your height, which raises the risk of diabetes and high blood pressure. A dietitian can help."
+    },
+    "referral": {
+      "urgentTitle": "Please get medical help today",
+      "urgentBody": "One of your readings was very high. Go to the nearest hospital or clinic today, or call 112 if you feel unwell (chest pain, severe headache, confusion, weakness).",
+      "call": "Call 112",
+      "doctorTitle": "The clinic recommends seeing a doctor",
+      "doctorBody": "Book a consultation in the next week or two so a doctor can check your readings again and advise you.",
+      "doctorBook": "Book a doctor",
+      "dietitianTitle": "The clinic recommends seeing a dietitian",
+      "dietitianBody": "A dietitian can help you with food and habits that improve these readings, using Nigerian food you already eat.",
+      "dietitianBook": "Book a dietitian",
+      "note": "From the clinic: {{note}}"
+    }
   }
 }

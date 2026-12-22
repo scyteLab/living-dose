@@ -16,7 +16,8 @@
     "recipes": "Recipes",
     "team": "Team",
     "pitch": "Pitch numbers",
-    "organisations": "Organisations"
+    "organisations": "Organisations",
+    "screenings": "Clinic days"
   },
   "gate": {
     "title": "Staff only",
@@ -208,7 +209,11 @@
       "org.create": "Organisation added",
       "org.update": "Organisation changed",
       "org.code": "Organisation code changed",
-      "org.admin": "Organisation administrator changed"
+      "org.admin": "Organisation administrator changed",
+      "screening.event": "Clinic day saved",
+      "screening.result": "Screening results recorded",
+      "screening.request": "Screening request updated",
+      "screening.walkin": "Walk-in registered"
     }
   },
   "loadError": "This couldn't be loaded. Check your connection and refresh the page.",
@@ -322,12 +327,12 @@
   "roleAreas": {
     "admin": "Everything, and gives team access",
     "staff": "Every area except Team",
-    "health": "Consultations and clinical review",
+    "health": "Consultations, clinical review and clinic days",
     "nutrition": "Recipes and clinical review",
     "marketplace": "Orders and the shop catalogue",
     "finance": "Orders and payments (view only), pitch numbers",
     "content": "Recipes and community moderation",
-    "support": "Orders, consultations, moderation, waitlist and messages"
+    "support": "Orders, consultations, moderation, waitlist, messages and clinic days"
   },
   "previewAs": "Preview as (demo)",
   "noArea": {
@@ -446,5 +451,144 @@
       "not-allowed": "Only a super admin can manage organisations.",
       "error": "Couldn’t save. Please try again."
     }
+  },
+  "screening": {
+    "title": "Clinic days",
+    "intro": "Mobile clinic and screening days. Members register in the app; on the day, add walk-ins and record each person’s results. They’re told straight away, with a referral if they need one.",
+    "new": "Plan a clinic day",
+    "create": "Save clinic day",
+    "saved": "Saved",
+    "empty": "No clinic days yet.",
+    "fields": {
+      "title": "Name",
+      "titlePlaceholder": "e.g. Imeko community health day",
+      "place": "Address",
+      "area": "Town or LGA",
+      "date": "Date",
+      "starts": "Starts",
+      "ends": "Ends",
+      "capacity": "Places (optional)",
+      "sponsor": "Sponsoring organisation",
+      "noSponsor": "None (open to everyone)",
+      "private": "Only for this organisation’s members",
+      "systolic": "Systolic",
+      "diastolic": "Diastolic",
+      "sugar": "Blood sugar",
+      "weightKg": "Weight",
+      "heightCm": "Height",
+      "waistCm": "Waist",
+      "sugarType": "Sugar test",
+      "notes": "Clinic note (the person will see this)",
+      "referral": "Referral",
+      "referralNote": "Referral note (optional)",
+      "referralNotePlaceholder": "e.g. Repeat BP in 2 weeks",
+      "firstName": "First name",
+      "email": "Email"
+    },
+    "errors": {
+      "title": "Enter a name.",
+      "place": "Enter the address.",
+      "date": "Choose today or a later date.",
+      "time": "The end time must be after the start.",
+      "capacity": "Places must be between 1 and 5,000.",
+      "invalid": "Check the highlighted readings.",
+      "name": "Enter their first name.",
+      "email": "Enter a valid email address.",
+      "not-allowed": "Your role can’t run clinic days.",
+      "not-configured": "Walk-in accounts aren’t switched on yet (the server key is missing).",
+      "offline": "You seem to be offline.",
+      "error": "Couldn’t save. Please try again."
+    },
+    "requestsTitle": "Requests from organisations",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "tests": {
+      "bp": "BP",
+      "sugar": "sugar",
+      "bmi": "BMI",
+      "eyes": "eyes",
+      "dental": "dental"
+    },
+    "requestStates": {
+      "new": "new",
+      "scheduled": "scheduled",
+      "declined": "declined"
+    },
+    "schedule": "Schedule it",
+    "decline": "Decline",
+    "declineConfirm": "Decline the request from {{org}}?",
+    "sponsoredTitle": "{{org}} health day",
+    "cols": {
+      "day": "Clinic day",
+      "where": "Where",
+      "registered": "Registered",
+      "screened": "Screened",
+      "open": "Open"
+    },
+    "states": {
+      "open": "open",
+      "closed": "registration closed",
+      "cancelled": "cancelled"
+    },
+    "privateFor": "Private: {{org}} staff",
+    "sponsoredBy": "Sponsored by {{org}}",
+    "openDay": "Open",
+    "back": "All clinic days",
+    "progress": "{{done}} of {{total}} screened",
+    "setStatus": {
+      "open": "Reopen registration",
+      "closed": "Close registration"
+    },
+    "cancelDay": "Cancel this day",
+    "cancelConfirm": "Cancel this clinic day? Registered people will no longer see it.",
+    "walkInTitle": "Walk-in",
+    "walkInIntro": "For someone who isn’t registered. If they don’t have a Living Dose account, one is made for their email and they’re emailed how to sign in and see their results.",
+    "addWalkIn": "Add walk-in",
+    "walkInStates": {
+      "created": "Added, with a new account.",
+      "createdEmailed": "Added. A new account was made and they’ve been emailed.",
+      "existing": "Added (they already had an account).",
+      "name": "Enter their first name.",
+      "email": "Enter a valid email address.",
+      "not-allowed": "Your role can’t add walk-ins.",
+      "not-configured": "Walk-in accounts aren’t switched on yet.",
+      "failed": "Couldn’t add them. Please try again."
+    },
+    "find": "Find a person",
+    "nobody": "Nobody registered yet. Add walk-ins above.",
+    "walkIn": "walk-in",
+    "record": "Record results",
+    "edit": "Edit results",
+    "close": "Close",
+    "sugarTypes": {
+      "random": "Random",
+      "fasting": "Fasting"
+    },
+    "noFlags": "All in the healthy range",
+    "suggested": "(suggested)",
+    "referrals": {
+      "none": "No referral",
+      "dietitian": "See a dietitian",
+      "doctor": "See a doctor",
+      "urgent": "Urgent: hospital today"
+    },
+    "flagNames": {
+      "bpSevere": "BP severe",
+      "bpHigh": "BP high",
+      "bpRaised": "BP raised",
+      "bpLow": "BP low",
+      "sugarVeryHigh": "Sugar very high",
+      "sugarHigh": "Sugar high",
+      "sugarRaised": "Sugar raised",
+      "sugarLow": "Sugar low",
+      "bmiUnder": "Underweight",
+      "bmiOver": "Overweight",
+      "bmiObese": "Obesity"
+    },
+    "urgentNote": "Very high reading: tell the person to go to a hospital today. The referral is set to urgent.",
+    "saveResults": "Save results",
+    "update": "Update results",
+    "resultsSaved": "Saved. The person has been notified.",
+    "privacy": "These are personal health results. Only clinic staff see them here; the person sees their own, and sponsoring organisations only ever see totals."
   }
 }

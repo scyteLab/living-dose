@@ -30,10 +30,22 @@
   },
   "howTitle": "How e go work",
   "steps": [
-    { "t": "Ask for help", "b": "One press for the app, or call our line if you no get data." },
-    { "t": "Doctor go join", "b": "For few minutes, doctor go check you by video or voice and decide wetin you need." },
-    { "t": "Help go come meet you", "b": "We go send first-aid person, ambulance or mobile clinic, or we go deliver medicine." },
-    { "t": "Follow-up", "b": "Your Living Dose care team go check on you after, and everything go save for your records." }
+    {
+      "t": "Ask for help",
+      "b": "One press for the app, or call our line if you no get data."
+    },
+    {
+      "t": "Doctor go join",
+      "b": "For few minutes, doctor go check you by video or voice and decide wetin you need."
+    },
+    {
+      "t": "Help go come meet you",
+      "b": "We go send first-aid person, ambulance or mobile clinic, or we go deliver medicine."
+    },
+    {
+      "t": "Follow-up",
+      "b": "Your Living Dose care team go check on you after, and everything go save for your records."
+    }
   ],
   "waitlistTitle": "Be the first to know",
   "waitlistBody": "We dey start with pilot communities for South-West Nigeria. Tell us where you dey, and we go let you know when Shuttle Meds reach you.",
@@ -50,7 +62,12 @@
     "communityPlaceholder": "e.g. Imeko, Ogun",
     "interests": "Wetin go help you pass?",
     "who": "Who e be for?",
-    "whoOptions": { "self": "Me", "family": "My family", "community": "My community", "organisation": "My organisation" },
+    "whoOptions": {
+      "self": "Me",
+      "family": "My family",
+      "community": "My community",
+      "organisation": "My organisation"
+    },
     "sending": "E dey join…",
     "failed": "E no go. Abeg check your network and try again.",
     "privacy": "We go use these details only to tell you about Shuttle Meds.",
@@ -64,13 +81,22 @@
       "title": "Workplaces",
       "body": "Clinic days for the place, health check for staff, and first aid with ambulance wey dey ready for accident."
     },
-    "education": { "title": "Schools and young people", "body": "School health days, first aid for games and competitions, and doctor for call for students." },
-    "community": { "title": "Communities", "body": "Mobile clinic for set days, free test, and doctor by phone for places wey far." },
+    "education": {
+      "title": "Schools and young people",
+      "body": "School health days, first aid for games and competitions, and doctor for call for students."
+    },
+    "community": {
+      "title": "Communities",
+      "body": "Mobile clinic for set days, free test, and doctor by phone for places wey far."
+    },
     "residential": {
       "title": "Homes and people wey need extra care",
       "body": "Regular visit for old people, check-up where e hard to reach clinic, and medicine delivery."
     },
-    "events": { "title": "Big events", "body": "Ambulance and first-aid team for the place for the whole event." }
+    "events": {
+      "title": "Big events",
+      "body": "Ambulance and first-aid team for the place for the whole event."
+    }
   },
   "settings": {
     "offices": "Offices and company campuses",
@@ -105,7 +131,12 @@
     "town": "Town or area",
     "townPlaceholder": "e.g. Ikeja, or Imeko",
     "size": "About how many people?",
-    "sizes": { "under50": "Less than 50", "50to200": "50 reach 200", "200to1000": "200 reach 1,000", "over1000": "Pass 1,000" },
+    "sizes": {
+      "under50": "Less than 50",
+      "50to200": "50 reach 200",
+      "200to1000": "200 reach 1,000",
+      "over1000": "Pass 1,000"
+    },
     "needs": "Wetin you go need?",
     "message": "Anything else wey we suppose know?",
     "messagePlaceholder": "e.g. the event dates, how many staff for each shift, how far the nearest clinic be",
@@ -113,5 +144,6 @@
     "sending": "E dey send…",
     "thanks": "Thank you. We don note {{org}} and we go contact you as soon as Shuttle Meds ready for your area.",
     "failed": "E no go. Abeg check your network and try again."
-  }
+  },
+  "clinicsLive": "Mobile clinic days don start: see the dates →"
 }

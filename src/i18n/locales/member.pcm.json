@@ -216,6 +216,10 @@
       "records": {
         "title": "Lab result and prescription",
         "body": "Upload and keep your hospital papers safe."
+      },
+      "screenings": {
+        "title": "Screening and clinic days",
+        "body": "Free check-up for mobile clinic near you, and your result."
       }
     },
     "disclaimer": "The checks for Living Dose na for screening and to teach you. E no fit replace wetin correct health worker go tell you.",
@@ -929,5 +933,70 @@
     "join": "Join challenge",
     "leave": "Comot",
     "privacy": "{{org}} go only see total, dem no go know who join or how you do."
+  },
+  "screening": {
+    "listTitle": "Mobile clinic and screening days",
+    "listLead": "Free health check near you: blood pressure, sugar and weight, health workers go do am. Your result go enter your Living Dose account, with dietitian or doctor if you need am.",
+    "myLink": "My screening and result",
+    "loading": "E dey load",
+    "none": "No clinic day near you yet. Check back soon.",
+    "placesLeft_one": "{{count}} space remain",
+    "placesLeft_other": "{{count}} spaces remain",
+    "sponsored": "{{org}} sponsor am",
+    "forStaff": "Na for {{org}} staff",
+    "whatHappens": "E go take like 15 minutes. Come with your phone; if you fit, no chop for 8 hours before for fasting sugar test.",
+    "signInToRegister": "Sign in to register",
+    "youreIn": "You don register",
+    "cancel": "Cancel my space",
+    "register": "Register",
+    "full": "Registration don close or e don full.",
+    "errors": {
+      "event-full": "Sorry, this day don full.",
+      "not-open": "Registration for this day don close.",
+      "not-allowed": "This day na only for the staff of the company wey sponsor am.",
+      "failed": "We no fit register you. Abeg try again."
+    },
+    "myTitle": "My screenings",
+    "myLead": "Your mobile clinic and screening result, wetin dem mean, and wetin to do next.",
+    "upcoming": "E dey come",
+    "prepare": "Bring your phone. For fasting sugar test, no chop for 8 hours before (water dey okay).",
+    "results": "Results",
+    "resultsNote": "Na screening result, no be diagnosis. One reading fit high because of stress, rushing or food wey you just chop; professional fit confirm am and advise you.",
+    "myEmpty": "No screening yet. When you go clinic day, your result go show here.",
+    "seeUpcoming": "See clinic days wey dey come",
+    "bp": "Blood pressure",
+    "sugar": {
+      "random": "Blood sugar (random)",
+      "fasting": "Blood sugar (fasting)"
+    },
+    "weight": "Weight",
+    "waist": "Waist",
+    "clinicNote": "Note from the clinic: {{note}}",
+    "allGood": "All your reading dey for healthy range. Continue the good habit, and check again after one year.",
+    "flags": {
+      "bpSevere": "Your blood pressure high well well. You need doctor today.",
+      "bpHigh": "Your blood pressure high. If e continue to high, e fit damage your heart, kidney and brain, so make doctor check am again soon.",
+      "bpRaised": "Your blood pressure high small. Reduce salt and Maggi, chop more vegetable and waka every day fit bring am down.",
+      "bpLow": "Your blood pressure low. If your head dey turn or you wan faint, talk to doctor.",
+      "sugarVeryHigh": "Your blood sugar high well well. You need doctor today.",
+      "sugarHigh": "Your blood sugar high, like the range wey dem dey see for diabetes. Make doctor do proper test to confirm.",
+      "sugarRaised": "Your fasting sugar high small (dem dey call am prediabetes). Change food and exercise fit bring am back to normal.",
+      "sugarLow": "Your blood sugar low. Chop something now, and talk to doctor if e happen again.",
+      "bmiUnder": "Your weight dey below healthy range for your height. Dietitian fit help you add weight well.",
+      "bmiOver": "Your weight pass healthy range for your height. Small small change dey help.",
+      "bmiObese": "Your weight pass healthy range well well for your height, and e fit bring diabetes and high BP. Dietitian fit help."
+    },
+    "referral": {
+      "urgentTitle": "Abeg find doctor today",
+      "urgentBody": "One of your reading high well well. Go the nearest hospital or clinic today, or call 112 if you no feel well (chest pain, strong headache, confusion, body weakness).",
+      "call": "Call 112",
+      "doctorTitle": "The clinic say make you see doctor",
+      "doctorBody": "Book consultation for the next one or two weeks make doctor check your reading again and advise you.",
+      "doctorBook": "Book doctor",
+      "dietitianTitle": "The clinic say make you see dietitian",
+      "dietitianBody": "Dietitian fit help you with food and habit wey go improve these readings, with Nigerian food wey you dey chop already.",
+      "dietitianBook": "Book dietitian",
+      "note": "From the clinic: {{note}}"
+    }
   }
 }

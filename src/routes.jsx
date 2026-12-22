@@ -60,6 +60,11 @@ const OrgLayout = lazy(() => import('@/components/org/OrgLayout'))
 const OrgOverview = lazy(() => import('@/pages/org/OrgOverview'))
 const OrgInvite = lazy(() => import('@/pages/org/OrgInvite'))
 const OrgChallenges = lazy(() => import('@/pages/org/OrgChallenges'))
+const OrgScreenings = lazy(() => import('@/pages/org/OrgScreenings'))
+const ScreeningsPage = lazy(() => import('@/pages/screening/ScreeningsPage'))
+const MyScreeningsPage = lazy(() => import('@/pages/screening/MyScreeningsPage'))
+const StaffScreenings = lazy(() => import('@/pages/staff/StaffScreenings'))
+const StaffScreeningDay = lazy(() => import('@/pages/staff/StaffScreeningDay'))
 const Care = lazy(() => import('@/pages/care/CarePage'))
 const Professional = lazy(() => import('@/pages/care/ProfessionalPage'))
 const Appointment = lazy(() => import('@/pages/care/AppointmentPage'))
@@ -124,6 +129,14 @@ export const routes = [
         element: (
           <RequireAuth>
             <GoalsPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'health/screenings',
+        element: (
+          <RequireAuth>
+            <MyScreeningsPage />
           </RequireAuth>
         ),
       },
@@ -308,6 +321,7 @@ export const routes = [
       { path: 'community/groups/:groupId', element: <CommunityGroup /> },
       { path: 'community/posts/:postId', element: <CommunityPost /> },
       { path: 'search', element: <SearchPage /> },
+      { path: 'screenings', element: <ScreeningsPage /> },
       {
         path: 'notifications',
         element: (
@@ -382,6 +396,8 @@ export const routes = [
           { path: 'team', element: <StaffTeam /> },
           { path: 'pitch', element: <StaffPitch /> },
           { path: 'organisations', element: <StaffOrganisations /> },
+          { path: 'screenings', element: <StaffScreenings /> },
+          { path: 'screenings/:eventId', element: <StaffScreeningDay /> },
         ],
       },
       {
@@ -414,6 +430,7 @@ export const routes = [
           { index: true, element: <OrgOverview /> },
           { path: 'invite', element: <OrgInvite /> },
           { path: 'challenges', element: <OrgChallenges /> },
+          { path: 'screenings', element: <OrgScreenings /> },
         ],
       },
       {

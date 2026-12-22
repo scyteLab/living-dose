@@ -6,7 +6,8 @@
     "label": "Portal sections",
     "overview": "Wellbeing overview",
     "invite": "Invite your people",
-    "challenges": "Wellness challenges"
+    "challenges": "Wellness challenges",
+    "screenings": "Health screenings"
   },
   "sectors": {
     "manufacturing": "Manufacturing",
@@ -183,5 +184,54 @@
       "not-allowed": "Only your organisation’s administrators can start challenges.",
       "failed": "Couldn’t save. Please try again."
     }
+  },
+  "screenings": {
+    "title": "Health screenings",
+    "intro": "Ask Living Dose to bring a screening day to your workplace: blood pressure, blood sugar and weight checks by trained health workers. Each person gets their own results privately; you see only totals for the group.",
+    "request": "Request a screening day",
+    "date": "Preferred date (at least a week away)",
+    "place": "Where",
+    "placePlaceholder": "e.g. Head office canteen, Ikeja",
+    "headcount": "About how many people",
+    "tests": "Checks you’d like",
+    "notes": "Anything we should know (optional)",
+    "testNames": {
+      "bp": "Blood pressure",
+      "sugar": "Blood sugar",
+      "bmi": "Weight and BMI",
+      "eyes": "Eye check",
+      "dental": "Dental check"
+    },
+    "send": "Send request",
+    "sent": "Request sent. The Living Dose team will contact you to confirm.",
+    "errors": {
+      "date": "Choose a date at least a week from today.",
+      "place": "Tell us where.",
+      "headcount": "At least 5 people.",
+      "tests": "Choose at least one check.",
+      "too-soon": "Choose a date at least a week from today.",
+      "too-many-bookings": "You have 5 requests waiting already. We’ll be in touch soon.",
+      "not-allowed": "Only your organisation’s administrators can request screenings.",
+      "failed": "Couldn’t send. Please try again."
+    },
+    "cols": {
+      "day": "Screening day",
+      "screened": "Screened",
+      "bp": "Raised blood pressure",
+      "sugar": "Raised blood sugar",
+      "weight": "Above healthy weight",
+      "referred": "Referred to a professional"
+    },
+    "screenedOf": "{{screened}} of {{registered}} registered",
+    "hidden": "Not shown",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "yourRequests": "Your requests",
+    "states": {
+      "new": "Waiting for Living Dose",
+      "scheduled": "Scheduled",
+      "declined": "Not possible this time"
+    },
+    "privacy": "Totals appear only once 10 or more people have been screened, and any number from 1 to 4 is “Not shown”. You never see anyone’s results."
   }
 }
