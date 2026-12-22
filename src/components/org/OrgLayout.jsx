@@ -1,7 +1,7 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BarChart3, Building2, UserPlus } from 'lucide-react'
+import { ArrowLeft, BarChart3, Building2, Trophy, UserPlus } from 'lucide-react'
 import clsx from 'clsx'
 import Logo from '@/components/brand/Logo'
 import styles from '@/components/staff/Staff.module.css'
@@ -10,14 +10,29 @@ import { ORGANISATIONS } from '@/data/organisations'
 import useAuth from '@/hooks/useAuth'
 import { isDemo, updateProfile } from '@/lib/auth'
 import { organisationFor } from '@/lib/org/access'
+import { loadAdminOrg } from '@/lib/org/wellness'
 
 /** Shell for /org: only an organisation's administrators get past the gate. */
 export default function OrgLayout() {
   const { t } = useTranslation('org')
   const { user } = useAuth()
-  const org = organisationFor(user)
+  const demoOrg = isDemo ? organisationFor(user) : null
+  const [org, setOrg] = useState(undefined) // undefined while loading
+  const [version, setVersion] = useState(0)
   const [pick, setPick] = useState(ORGANISATIONS[0].id)
   const [sample, setSample] = useState(isDemo)
+
+  useEffect(() => {
+    let live = true
+    loadAdminOrg(user, demoOrg)
+      .then((o) => live && setOrg(o ?? null))
+      .catch(() => live && setOrg(null))
+    return () => {
+      live = false
+    }
+  }, [user, demoOrg?.id, version]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (org === undefined) return <div className={styles.loading} role="status" />
 
   if (!org) {
     return (
@@ -65,7 +80,7 @@ export default function OrgLayout() {
           </span>
           <div>
             <p className={styles.proName}>{org.name}</p>
-            <p className={styles.small}>{t(`sectors.${org.sector}`)}</p>
+            <p className={styles.small}>{t(`sectors.${org.sector}`, org.sector ?? '')}</p>
           </div>
         </div>
         <nav aria-label={t('nav.label')} className={styles.nav}>
@@ -76,6 +91,10 @@ export default function OrgLayout() {
           <NavLink to="/org/invite" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
             <UserPlus size={19} strokeWidth={2} aria-hidden="true" />
             {t('nav.invite')}
+          </NavLink>
+          <NavLink to="/org/challenges" className={({ isActive }) => clsx(styles.navLink, isActive && styles.navOn)}>
+            <Trophy size={19} strokeWidth={2} aria-hidden="true" />
+            {t('nav.challenges')}
           </NavLink>
         </nav>
         <div className={styles.sideFoot}>
@@ -96,7 +115,7 @@ export default function OrgLayout() {
           </div>
         )}
         <Suspense fallback={<div className={styles.loading} role="status" />}>
-          <Outlet context={{ org, sample: isDemo && sample }} />
+          <Outlet context={{ org, sample: isDemo && sample, refreshOrg: () => setVersion((v) => v + 1) }} />
         </Suspense>
       </main>
     </div>

@@ -13,7 +13,7 @@ export default function OrganisationSection({ user }) {
   const id = useId()
   const [membership, setMembership] = useState(undefined) // undefined while loading
   const [version, setVersion] = useState(0)
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(() => (new URLSearchParams(window.location.search).get('code') ?? '').slice(0, 20))
   const [consent, setConsent] = useState(false)
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)

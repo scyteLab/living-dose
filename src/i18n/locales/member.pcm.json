@@ -903,5 +903,31 @@
       "ai-unavailable": "Assistant no fit answer now. Abeg try again.",
       "bad-request": "Assistant no fit answer now. Abeg try again."
     }
+  },
+  "work": {
+    "title": "{{org}} wellness challenge",
+    "goal": {
+      "checkin_one": "Check in for {{count}} day",
+      "checkin_other": "Check in for {{count}} days",
+      "healthCheck_one": "Do the health check",
+      "healthCheck_other": "Do the health check"
+    },
+    "state": {
+      "upcoming": "e go start {{start}}",
+      "running": "till {{end}}",
+      "ended": "e don end {{end}}"
+    },
+    "progress": {
+      "checkin": "{{count}} of {{target}} days don do",
+      "healthCheck": "You never do am yet"
+    },
+    "done": "You don reach the goal. Well done!",
+    "do": {
+      "checkin": "Check in now",
+      "healthCheck": "Do the health check"
+    },
+    "join": "Join challenge",
+    "leave": "Comot",
+    "privacy": "{{org}} go only see total, dem no go know who join or how you do."
   }
 }

@@ -74,7 +74,8 @@ export function toCsv(org, stats, labels) {
     rows.push(['Average Living Score', stats.averageScore])
     for (const [b, v] of Object.entries(stats.bands)) rows.push([`Score band: ${labels.bands[b]} (%)`, v.hidden ? 'fewer than 5 people' : v.pct])
     for (const [p, v] of Object.entries(stats.pillars)) rows.push([`Average ${labels.pillars[p]} score`, v])
-    for (const [k, v] of Object.entries(stats.risks)) rows.push([`${labels.risks[k]} (%)`, v.suppressed ? 'not enough data' : v.hidden ? 'fewer than 5 people' : v.pct])
+    for (const [k, v] of Object.entries(stats.risks))
+      rows.push([`${labels.risks[k]} (%)`, v.suppressed ? 'not enough data' : v.hidden ? 'fewer than 5 people' : v.pct])
     for (const p of stats.priorities) rows.push([`Priority: ${labels.priorities[p.id]} (%)`, p.pct])
   }
   return rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')
@@ -103,16 +104,41 @@ export function sampleCohort(size = 140, checkedShare = 0.7, seed = 42) {
     const pillars = { eating: around(-8), activity: around(-12), body: around(2), sleep: around(6), mind: around(5), habits: around(12) }
     const score = Math.round(Object.values(pillars).reduce((a, b) => a + b, 0) / 6)
     const band = score >= 80 ? 'strong' : score >= 60 ? 'good' : score >= 40 ? 'grow' : 'attention'
-    const priorities = ['moveMore', 'vegetables', 'sugaryDrinks', 'lessSalt', 'sleep', 'weight', 'wholeGrains', 'lessFried'].filter(() => rand() < 0.35).slice(0, 3).map((id) => ({ id }))
+    const priorities = ['moveMore', 'vegetables', 'sugaryDrinks', 'lessSalt', 'sleep', 'weight', 'wholeGrains', 'lessFried']
+      .filter(() => rand() < 0.35)
+      .slice(0, 3)
+      .map((id) => ({ id }))
     return {
       score,
       band,
       pillars,
       priorities,
       measures: {
-        bmiCategory: pick([['healthy', 0.42], ['overweight', 0.33], ['obesity', 0.2], ['underweight', 0.05]]),
-        bpCategory: rand() < 0.75 ? pick([['normal', 0.62], ['highNormal', 0.18], ['grade1', 0.15], ['grade2', 0.05]]) : null,
-        findrisc: { applicable: true, band: pick([['low', 0.38], ['slight', 0.32], ['moderate', 0.17], ['high', 0.11], ['veryHigh', 0.02]]) },
+        bmiCategory: pick([
+          ['healthy', 0.42],
+          ['overweight', 0.33],
+          ['obesity', 0.2],
+          ['underweight', 0.05],
+        ]),
+        bpCategory:
+          rand() < 0.75
+            ? pick([
+                ['normal', 0.62],
+                ['highNormal', 0.18],
+                ['grade1', 0.15],
+                ['grade2', 0.05],
+              ])
+            : null,
+        findrisc: {
+          applicable: true,
+          band: pick([
+            ['low', 0.38],
+            ['slight', 0.32],
+            ['moderate', 0.17],
+            ['high', 0.11],
+            ['veryHigh', 0.02],
+          ]),
+        },
       },
     }
   })
@@ -134,7 +160,9 @@ export function fromServerSummary(r) {
     averageScore: r.average_score,
     bands: Object.fromEntries(Object.entries(r.bands ?? {}).map(([b, n]) => [b, cell(n, r.checked)])),
     pillars: r.pillars ?? {},
-    risks: Object.fromEntries(Object.entries(r.risks ?? {}).map(([k, v]) => [k, v?.suppressed ? { suppressed: true } : { ...cell(v.count, v.base), base: v.base }])),
+    risks: Object.fromEntries(
+      Object.entries(r.risks ?? {}).map(([k, v]) => [k, v?.suppressed ? { suppressed: true } : { ...cell(v.count, v.base), base: v.base }]),
+    ),
     priorities: (r.priorities ?? []).map((p) => ({ id: p.id, pct: pct(p.count, r.checked) })),
   }
 }

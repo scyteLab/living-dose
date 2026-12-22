@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Activity, Brain, Dumbbell, Footprints, GlassWater, Moon, Plus, Trophy, Watch } from 'lucide-react'
 import { FeatureGrid, HubCard, HubHeader, Stat } from '@/components/member/Hub'
 import styles from '@/components/member/Hub.module.css'
+import WorkChallenges from '@/components/org/WorkChallenges'
 import Button from '@/components/ui/Button'
 import useAuth from '@/hooks/useAuth'
 import useCheckins from '@/hooks/useCheckins'
@@ -51,6 +52,8 @@ export default function WellnessHub() {
   return (
     <div className={styles.page}>
       <HubHeader icon={Activity} tone="plum" title={t('nav.wellness')} intro={t('wellness.intro')} />
+
+      <WorkChallenges userId={user.id} />
 
       <div className={styles.row}>
         <HubCard title={t('wellness.todayTitle')}>

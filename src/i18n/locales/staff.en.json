@@ -15,7 +15,8 @@
     "catalogue": "Shop catalogue",
     "recipes": "Recipes",
     "team": "Team",
-    "pitch": "Pitch numbers"
+    "pitch": "Pitch numbers",
+    "organisations": "Organisations"
   },
   "gate": {
     "title": "Staff only",
@@ -203,7 +204,11 @@
       "appointment.status": "Consultation",
       "moderation.remove": "Removed post",
       "moderation.keep": "Kept post",
-      "team.role": "Team role changed"
+      "team.role": "Team role changed",
+      "org.create": "Organisation added",
+      "org.update": "Organisation changed",
+      "org.code": "Organisation code changed",
+      "org.admin": "Organisation administrator changed"
     }
   },
   "loadError": "This couldn't be loaded. Check your connection and refresh the page.",
@@ -407,5 +412,39 @@
     "goals": "What members want help with",
     "rate": "{{pct}}%",
     "note": "Counted straight from the live records. Cancelled orders and consultations are left out, and sales only count delivered orders. No names or health details are used."
+  },
+  "orgs": {
+    "title": "Organisations",
+    "intro": "Companies, schools and groups that sponsor their people on Living Dose. Add one, share its join code, and make someone its administrator: they then open livingdose.com.ng/org to invite people, run challenges and see anonymous totals.",
+    "add": "Add an organisation",
+    "name": "Name",
+    "sector": "Sector",
+    "seats": "Seats (optional)",
+    "active": "Active (people can join)",
+    "create": "Add organisation",
+    "save": "Save",
+    "saved": "Saved",
+    "paused": "paused",
+    "summary": "{{enrolled}} joined · {{seats}} seats · {{admins}} administrators",
+    "manage": "Manage",
+    "close": "Close",
+    "newCode": "New code",
+    "newCodeConfirm": "Give {{org}} a new join code? The old code stops working; people who already joined stay joined.",
+    "adminEmail": "Administrator’s sign-up email",
+    "makeAdmin": "Make administrator",
+    "removeAdmin": "Remove",
+    "removeAdminConfirm": "Remove {{email}} as administrator of {{org}}?",
+    "adminNote": "The person must sign up on Living Dose first. They see the organisation portal the next time they sign in (or within an hour).",
+    "errors": {
+      "name": "Enter a name (2 to 80 characters).",
+      "sector": "Choose a sector.",
+      "seats": "Seats must be a whole number.",
+      "email": "Enter a valid email address.",
+      "no-account": "No Living Dose account uses that email. Ask them to sign up first.",
+      "has-staff-role": "That person is on the Living Dose team. Use a different account for the organisation.",
+      "not-found": "Organisation not found.",
+      "not-allowed": "Only a super admin can manage organisations.",
+      "error": "Couldn’t save. Please try again."
+    }
   }
 }

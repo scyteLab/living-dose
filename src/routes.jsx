@@ -47,6 +47,7 @@ const StaffCatalogue = lazy(() => import('@/pages/staff/StaffCatalogue'))
 const StaffRecipes = lazy(() => import('@/pages/staff/StaffRecipes'))
 const StaffTeam = lazy(() => import('@/pages/staff/StaffTeam'))
 const StaffPitch = lazy(() => import('@/pages/staff/StaffPitch'))
+const StaffOrganisations = lazy(() => import('@/pages/staff/StaffOrganisations'))
 const ProLayout = lazy(() => import('@/components/pro/ProLayout'))
 const ProSchedule = lazy(() => import('@/pages/pro/ProSchedule'))
 const ProConsultation = lazy(() => import('@/pages/pro/ProConsultation'))
@@ -58,6 +59,7 @@ const ProAvailability = lazy(() => import('@/pages/pro/ProAvailability'))
 const OrgLayout = lazy(() => import('@/components/org/OrgLayout'))
 const OrgOverview = lazy(() => import('@/pages/org/OrgOverview'))
 const OrgInvite = lazy(() => import('@/pages/org/OrgInvite'))
+const OrgChallenges = lazy(() => import('@/pages/org/OrgChallenges'))
 const Care = lazy(() => import('@/pages/care/CarePage'))
 const Professional = lazy(() => import('@/pages/care/ProfessionalPage'))
 const Appointment = lazy(() => import('@/pages/care/AppointmentPage'))
@@ -379,6 +381,7 @@ export const routes = [
           { path: 'recipes', element: <StaffRecipes /> },
           { path: 'team', element: <StaffTeam /> },
           { path: 'pitch', element: <StaffPitch /> },
+          { path: 'organisations', element: <StaffOrganisations /> },
         ],
       },
       {
@@ -410,6 +413,7 @@ export const routes = [
         children: [
           { index: true, element: <OrgOverview /> },
           { path: 'invite', element: <OrgInvite /> },
+          { path: 'challenges', element: <OrgChallenges /> },
         ],
       },
       {

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   Ambulance,
+  Building2,
   ArrowLeft,
   BookOpenText,
   ClipboardCheck,
@@ -32,6 +33,7 @@ const NAV = [
   { to: '/staff/moderation', id: 'moderation', area: 'moderation', icon: Flag },
   { to: '/staff/content', id: 'content', area: 'review', icon: ClipboardCheck },
   { to: '/staff/waitlist', id: 'waitlist', area: 'waitlist', icon: Ambulance },
+  { to: '/staff/organisations', id: 'organisations', area: 'organisations', icon: Building2 },
   { to: '/staff/pitch', id: 'pitch', area: 'pitch', icon: Presentation },
   { to: '/staff/activity', id: 'activity', area: 'activity', icon: FileClock },
   { to: '/staff/team', id: 'team', area: 'team', icon: UsersRound },

@@ -903,5 +903,31 @@
       "ai-unavailable": "The assistant couldn’t answer just now. Please try again.",
       "bad-request": "The assistant couldn’t answer just now. Please try again."
     }
+  },
+  "work": {
+    "title": "{{org}} wellness challenges",
+    "goal": {
+      "checkin_one": "Check in on {{count}} day",
+      "checkin_other": "Check in on {{count}} days",
+      "healthCheck_one": "Take the health check",
+      "healthCheck_other": "Take the health check"
+    },
+    "state": {
+      "upcoming": "starts {{start}}",
+      "running": "until {{end}}",
+      "ended": "ended {{end}}"
+    },
+    "progress": {
+      "checkin": "{{count}} of {{target}} days done",
+      "healthCheck": "Not taken yet"
+    },
+    "done": "Goal reached. Well done!",
+    "do": {
+      "checkin": "Check in now",
+      "healthCheck": "Take the health check"
+    },
+    "join": "Join challenge",
+    "leave": "Leave",
+    "privacy": "{{org}} only sees totals, never who joined or how you did."
   }
 }

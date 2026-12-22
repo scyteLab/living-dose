@@ -5,12 +5,19 @@
   "nav": {
     "label": "Portal sections",
     "overview": "Wellbeing overview",
-    "invite": "Invite your people"
+    "invite": "Invite your people",
+    "challenges": "Wellness challenges"
   },
   "sectors": {
     "manufacturing": "Manufacturing",
     "education": "Education",
-    "insurance": "Insurance"
+    "insurance": "Insurance",
+    "finance": "Banking and finance",
+    "health": "Health care",
+    "technology": "Technology",
+    "government": "Government",
+    "retail": "Retail and trade",
+    "other": "Other"
   },
   "gate": {
     "title": "For sponsoring organisations",
@@ -77,7 +84,28 @@
       "They enter your code in My account → Organisation and agree to be counted.",
       "They get meal plans, the shop, experts and community, like every member.",
       "They can leave your organisation at any time."
-    ]
+    ],
+    "emailTitle": "Invite by email",
+    "emailIntro": "Paste your people’s work emails, one per line or separated by commas (up to 100 at a time). Living Dose emails each person an invitation with your code. Anyone invited in the last 7 days is skipped.",
+    "send": "Send invitations",
+    "sent_one": "{{count}} invitation sent.",
+    "sent_other": "{{count}} invitations sent.",
+    "skipped_one": "{{count}} skipped (invited recently).",
+    "skipped_other": "{{count}} skipped (invited recently).",
+    "failed_one": "{{count}} could not be sent.",
+    "failed_other": "{{count}} could not be sent.",
+    "invalid_one": "{{count}} address doesn’t look right and was left in the box.",
+    "invalid_other": "{{count}} addresses don’t look right and were left in the box.",
+    "counts": "So far: {{invited}} invited by email, {{enrolled}} joined.",
+    "errors": {
+      "no-emails": "No valid email addresses found.",
+      "too-many": "Please send at most 100 at a time.",
+      "daily-limit": "That would pass today’s limit of 500 invitations. Please send the rest tomorrow.",
+      "not-configured": "Email invitations aren’t switched on yet. Share the code below instead.",
+      "not-allowed": "Only your organisation’s administrators can send invitations.",
+      "offline": "You seem to be offline.",
+      "failed": "Couldn’t send. Please try again."
+    }
   },
   "member": {
     "title": "Organisation",
@@ -98,5 +126,62 @@
     "leave": "Leave this organisation",
     "leaveConfirm": "Leave {{name}}? Your results will no longer be counted in their totals.",
     "left": "You've left the organisation."
+  },
+  "challenges": {
+    "title": "Wellness challenges",
+    "intro": "Start a challenge for your people. Joining is their choice, and you only ever see totals: how many joined and how many reached the goal, never who.",
+    "new": "Start a new challenge",
+    "kind": "Type",
+    "kinds": {
+      "checkin": "Daily check-in challenge",
+      "healthCheck": "Health check challenge"
+    },
+    "defaultTitle": "Check in on {{count}} days",
+    "defaultCheckTitle": "Everyone takes the health check",
+    "name": "Name your people will see",
+    "target": "Days to reach",
+    "starts": "Starts",
+    "ends": "Ends",
+    "start": "Start challenge",
+    "explain": {
+      "checkin": "People reach the goal by doing the 2-minute daily check-in on that many days between the start and end dates.",
+      "healthCheck": "People reach the goal by taking the 5-minute health check between the start and end dates."
+    },
+    "goal": {
+      "checkin_one": "Check in on {{count}} day",
+      "checkin_other": "Check in on {{count}} days",
+      "healthCheck_one": "Take the health check",
+      "healthCheck_other": "Take the health check"
+    },
+    "states": {
+      "upcoming": "Not started yet",
+      "running": "Running now",
+      "ended": "Ended"
+    },
+    "cols": {
+      "challenge": "Challenge",
+      "dates": "Dates",
+      "joined": "Joined",
+      "reached": "Reached the goal",
+      "actions": "Actions"
+    },
+    "ofEnrolled": "{{pct}}% of {{enrolled}} enrolled",
+    "hidden": "Fewer than 5",
+    "end": "End now",
+    "delete": "Delete",
+    "endConfirm": "End “{{title}}” now? It will finish today.",
+    "deleteConfirm": "Delete “{{title}}”? It hasn’t started yet.",
+    "empty": "No challenges yet. Start one above: a monthly check-in challenge is a good first step.",
+    "loadError": "Couldn’t load challenges. Please try again.",
+    "privacy": "To protect privacy, any number from 1 to 4 is shown as “Fewer than 5”, and nothing is shown about individuals.",
+    "errors": {
+      "kind": "Choose a type.",
+      "title": "Give the challenge a name (3 to 80 characters).",
+      "dates": "Check the dates: the end can’t be before the start or in the past.",
+      "tooLong": "A challenge can last up to 3 months.",
+      "target": "Days to reach must be between 1 and the number of days in the challenge.",
+      "not-allowed": "Only your organisation’s administrators can start challenges.",
+      "failed": "Couldn’t save. Please try again."
+    }
   }
 }

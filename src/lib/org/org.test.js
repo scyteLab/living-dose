@@ -5,13 +5,31 @@ import { joinOrganisation, leaveOrganisation, loadMembership, orgRecords } from 
 
 function memoryStorage(initial = {}) {
   const map = new Map(Object.entries(initial).map(([k, v]) => [k, JSON.stringify(v)]))
-  return { get length() { return map.size }, key: (i) => [...map.keys()][i] ?? null, getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) }
+  return {
+    get length() {
+      return map.size
+    },
+    key: (i) => [...map.keys()][i] ?? null,
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+    removeItem: (k) => map.delete(k),
+  }
 }
-const rec = (score, extra = {}) => ({ score, band: score >= 80 ? 'strong' : score >= 60 ? 'good' : 'grow', pillars: { eating: score, activity: score }, measures: { bmiCategory: 'healthy', bpCategory: 'normal', findrisc: { applicable: true, band: 'low' } }, priorities: [{ id: 'moveMore' }], ...extra })
+const rec = (score, extra = {}) => ({
+  score,
+  band: score >= 80 ? 'strong' : score >= 60 ? 'good' : 'grow',
+  pillars: { eating: score, activity: score },
+  measures: { bmiCategory: 'healthy', bpCategory: 'normal', findrisc: { applicable: true, band: 'low' } },
+  priorities: [{ id: 'moveMore' }],
+  ...extra,
+})
 
 describe('privacy rules', () => {
   it('shows nothing until there are enough health checks', () => {
-    const s = aggregate(Array.from({ length: MIN_GROUP - 1 }, () => rec(70)), 30)
+    const s = aggregate(
+      Array.from({ length: MIN_GROUP - 1 }, () => rec(70)),
+      30,
+    )
     expect(s.suppressed).toBe(true)
     expect(s.needed).toBe(1)
     expect(s.averageScore).toBeUndefined()
@@ -32,7 +50,9 @@ describe('privacy rules', () => {
   })
 
   it('suppresses a risk measure with too few people measured', () => {
-    const records = Array.from({ length: 12 }, (_, i) => rec(70, { measures: { bmiCategory: 'healthy', bpCategory: i < 3 ? 'grade1' : null, findrisc: { applicable: false } } }))
+    const records = Array.from({ length: 12 }, (_, i) =>
+      rec(70, { measures: { bmiCategory: 'healthy', bpCategory: i < 3 ? 'grade1' : null, findrisc: { applicable: false } } }),
+    )
     const s = aggregate(records, 12)
     expect(s.risks.bloodPressure.suppressed).toBe(true)
     expect(s.risks.diabetes.suppressed).toBe(true)
@@ -41,8 +61,16 @@ describe('privacy rules', () => {
 })
 
 describe('statistics', () => {
-  it('counts weight and blood pressure risks using the health check\'s categories', () => {
-    const records = Array.from({ length: 20 }, (_, i) => rec(70, { measures: { bmiCategory: i < 5 ? 'obesity' : i < 10 ? 'overweight' : 'healthy', bpCategory: i < 6 ? 'grade1' : 'normal', findrisc: { applicable: true, band: i < 5 ? 'high' : 'low' } } }))
+  it("counts weight and blood pressure risks using the health check's categories", () => {
+    const records = Array.from({ length: 20 }, (_, i) =>
+      rec(70, {
+        measures: {
+          bmiCategory: i < 5 ? 'obesity' : i < 10 ? 'overweight' : 'healthy',
+          bpCategory: i < 6 ? 'grade1' : 'normal',
+          findrisc: { applicable: true, band: i < 5 ? 'high' : 'low' },
+        },
+      }),
+    )
     const s = aggregate(records, 20)
     expect(s.risks.weight.pct).toBe(50)
     expect(s.risks.bloodPressure.pct).toBe(30)
@@ -60,7 +88,12 @@ describe('statistics', () => {
 
   it('exports a CSV with only anonymised figures', () => {
     const s = aggregate(sampleCohort().records, 140)
-    const labels = { bands: { strong: 'Strong', good: 'Good', grow: 'Room to grow', attention: 'Needs attention' }, pillars: { eating: 'Eating', activity: 'Activity', body: 'Body', sleep: 'Sleep', mind: 'Mind', habits: 'Habits' }, risks: { weight: 'Weight', bloodPressure: 'BP', diabetes: 'Diabetes' }, priorities: new Proxy({}, { get: (_, k) => k }) }
+    const labels = {
+      bands: { strong: 'Strong', good: 'Good', grow: 'Room to grow', attention: 'Needs attention' },
+      pillars: { eating: 'Eating', activity: 'Activity', body: 'Body', sleep: 'Sleep', mind: 'Mind', habits: 'Habits' },
+      risks: { weight: 'Weight', bloodPressure: 'BP', diabetes: 'Diabetes' },
+      priorities: new Proxy({}, { get: (_, k) => k }),
+    }
     const csv = toCsv({ name: 'Lagos Foods Ltd' }, s, labels)
     expect(csv).toContain('"Average Living Score"')
     expect(csv.split('\n').length).toBeGreaterThan(15)
@@ -101,10 +134,13 @@ describe('membership', () => {
 })
 
 describe('server totals', () => {
-  it('shows the server\'s hidden counts as hidden', async () => {
+  it("shows the server's hidden counts as hidden", async () => {
     const { fromServerSummary } = await import('./aggregate')
     const s = fromServerSummary({
-      enrolled: 13, checked: 12, suppressed: false, average_score: 75,
+      enrolled: 13,
+      checked: 12,
+      suppressed: false,
+      average_score: 75,
       bands: { strong: null, good: 8, grow: 0, attention: 0 },
       pillars: { eating: 60 },
       risks: { weight: { base: 12, count: 6 }, bloodPressure: { base: 12, count: null }, diabetes: { suppressed: true } },
