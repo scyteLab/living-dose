@@ -116,7 +116,7 @@ export default function HealthCheckResults() {
 
       <main className={styles.main}>
         <ResultsHero results={results} answers={answers} firstName={firstName} dateText={dateText} nextDateText={nextDateText} />
-        <KeyNumbers measures={results.measures} />
+        <KeyNumbers measures={results.measures} userId={user.id} at={record.createdAt} sex={answers?.about?.sex} />
         <Priorities priorities={results.priorities} />
         <Guidance results={results} answers={answers} />
         <NextSteps remind={record.remind !== false} onRemindChange={onRemindChange} nextDateText={nextDateText} />

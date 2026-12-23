@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CircleAlert, ClipboardCheck, PhoneCall, PartyPopper } from 'lucide-react'
 import clsx from 'clsx'
@@ -9,6 +10,8 @@ import Button from '@/components/ui/Button'
 import useAuth from '@/hooks/useAuth'
 import useCheckins from '@/hooks/useCheckins'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
+import { ExplainFold } from '@/components/readings/ReadingExplainer'
+import { RED_FLAGS } from '@/lib/readings/explain'
 import { bpDriver } from '@/lib/healthCheck/scoring'
 import { FEELINGS, SLEEP, SYMPTOMS, fullCheckStatus, isUrgent, unwellStreak, weekDots, OTHER_MAX } from '@/lib/checkin/checkins'
 import { loadLatestResult, loadScoreHistory } from '@/lib/healthCheck/storage'
@@ -305,6 +308,29 @@ export default function CheckIn() {
       </section>
 
       <PushCard userId={user.id} why="checkin" compact />
+
+      {(todays.bp || todays.sugar != null) && (
+        <section className={styles.panel} aria-labelledby="explained-h">
+          <h2 id="explained-h" className={styles.panelTitle}>
+            {t('explained.title')}
+          </h2>
+          {todays.bp && (
+            <ExplainFold
+              kind="bp"
+              input={todays.bp}
+              context={{ symptoms: (todays.symptoms ?? []).filter((x) => RED_FLAGS.includes(x)) }}
+              userId={user.id}
+              at={todays.at ?? `${todays.date}T12:00:00`}
+            />
+          )}
+          {todays.sugar != null && (
+            <ExplainFold kind="sugar" input={{ sugar: todays.sugar, context: 'random' }} userId={user.id} at={todays.at ?? `${todays.date}T12:00:00`} />
+          )}
+          <Link to="/health/numbers" className={styles.small}>
+            {t('explained.more')}
+          </Link>
+        </section>
+      )}
 
       {advice.length > 0 && (
         <section className={styles.panel}>

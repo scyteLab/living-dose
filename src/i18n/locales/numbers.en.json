@@ -1,0 +1,432 @@
+{
+  "title": "Understand my numbers",
+  "intro": "Type in any reading, from a pharmacy, a home machine, a clinic or our screenings, and we'll explain what it means in plain words, how worried to be (usually not very), and what to do next.",
+  "cardAria": "What your {{kind}} reading means",
+  "gaugeAria": "{{label}}: {{value}}, shown on a scale from low to high",
+  "fold": "What does this {{kind}} reading mean?",
+  "disclaimer": "This explains your numbers in general terms. It is not a diagnosis. Living Dose health professionals can look at your readings with you.",
+  "levels": {
+    "healthy": {
+      "title": "Looks good",
+      "short": "In the healthy range. Keep doing what you're doing."
+    },
+    "watch": {
+      "title": "Worth watching",
+      "short": "No need to panic. Measure again and make a few small changes."
+    },
+    "soon": {
+      "title": "See a professional soon",
+      "short": "Not an emergency, but book a check in the coming days or weeks."
+    },
+    "now": {
+      "title": "Get help now",
+      "short": "Please get medical help today. Don't wait."
+    }
+  },
+  "sections": {
+    "meaning": "What this means",
+    "worry": "Should I worry?",
+    "todo": "What to do",
+    "urgent": "Get help straight away if",
+    "tips": "Good to know"
+  },
+  "pattern": {
+    "oneOff_one": "Your earlier reading was in the healthy range, so this could be a one-off. Measuring again will tell you.",
+    "oneOff_other": "Your last {{count}} readings were in the healthy range, so this could be a one-off. Measuring again will tell you.",
+    "repeated_one": "Your earlier reading was also out of the healthy range, so this looks like a pattern, not a one-off.",
+    "repeated_other": "Your last {{count}} readings were also out of the healthy range, so this looks like a pattern, not a one-off.",
+    "steady_one": "Your earlier reading was healthy too. Nice and steady.",
+    "steady_other": "Your last {{count}} readings were healthy too. Nice and steady.",
+    "improving_one": "Better than your last reading. Whatever you're doing is helping.",
+    "improving_other": "Better than your last reading. Whatever you're doing is helping.",
+    "worsening_one": "This is higher than your last reading. Keep an eye on it.",
+    "worsening_other": "This is higher than your last reading. Keep an eye on it.",
+    "mixed_one": "About the same as your last reading.",
+    "mixed_other": "Your recent readings have gone up and down. A few more will show the real picture."
+  },
+  "kinds": {
+    "bp": {
+      "name": "Blood pressure",
+      "help": "Type both numbers from the machine: the top (bigger) one and the bottom (smaller) one. 120/80 means top 120, bottom 80.",
+      "whatIsTitle": "What are the two numbers?"
+    },
+    "sugar": {
+      "name": "Blood sugar",
+      "help": "Type the number from the meter and choose the unit on its screen. Tell us when you took it: it changes what counts as normal.",
+      "whatIsTitle": "What does this test measure?"
+    },
+    "bmi": {
+      "name": "BMI",
+      "help": "Your weight and height give your body mass index (BMI), a quick check of weight for your height.",
+      "whatIsTitle": "What is BMI?"
+    },
+    "waist": {
+      "name": "Waist",
+      "help": "Measure round your middle at the level of your belly button. With your height we can give a better answer.",
+      "whatIsTitle": "Why does waist size matter?"
+    },
+    "weight": {
+      "name": "Weight",
+      "help": "We compare this with your earlier weights to show how it's changing.",
+      "whatIsTitle": "Why track weight over time?"
+    },
+    "pulse": {
+      "name": "Pulse",
+      "help": "Your heartbeats per minute while resting. Most blood pressure machines show it too.",
+      "whatIsTitle": "What is a resting pulse?"
+    }
+  },
+  "fields": {
+    "systolic": "Top number",
+    "diastolic": "Bottom number",
+    "sugar": "Reading",
+    "unit": "Unit on your meter",
+    "context": "When did you take it?",
+    "weightKg": "Weight",
+    "heightCm": "Height",
+    "waistCm": "Waist",
+    "pulse": "Pulse",
+    "sex": "Sex",
+    "date": "Date taken",
+    "optional": "(optional)"
+  },
+  "units": {
+    "mgdl": "mg/dL",
+    "mmol": "mmol/L"
+  },
+  "sex": {
+    "female": "Female",
+    "male": "Male"
+  },
+  "symptoms": {
+    "question": "Do you feel any of these right now?",
+    "help": "Leave them all off if you feel fine. They help us tell you if this needs help today.",
+    "chestPain": "Chest pain or tightness",
+    "severeHeadache": "Very bad headache",
+    "vision": "Blurred or lost vision",
+    "weakness": "Weakness or numbness on one side",
+    "breathless": "Hard to breathe",
+    "confused": "Confused or very drowsy",
+    "fainting": "Fainting or nearly fainting"
+  },
+  "errors": {
+    "bpRange": "Please check both numbers. Top numbers are usually 70–250 and bottom numbers 40–150.",
+    "bpOrder": "The top number should be bigger than the bottom number. Could they be the wrong way round?",
+    "sugarRange": "Please check the reading and the unit. In mg/dL most readings are 40–600; in mmol/L, 2–33.",
+    "bmiRange": "Please enter your weight in kg and your height in cm.",
+    "waistRange": "Please enter your waist in cm (most are 50–150 cm).",
+    "heightRange": "Please check your height in cm, or leave it empty.",
+    "waistNeeds": "Add your height, or choose female or male, so we know which healthy range to use.",
+    "weightRange": "Please enter your weight in kg.",
+    "pulseRange": "Please check your pulse. Most resting pulses are 40–150.",
+    "save": "We couldn't save this just now. Please check your connection and try again.",
+    "kind": "Please choose a type of reading."
+  },
+  "latest": {
+    "title": "My latest numbers"
+  },
+  "entry": {
+    "title": "Explain a reading",
+    "pick": "Type of reading",
+    "explain": "Explain this reading"
+  },
+  "result": {
+    "title": "What your reading means",
+    "save": "Save to my records",
+    "saveHelp": "Saved readings help us spot patterns over time. Only you can see them.",
+    "saved": "Saved to your records."
+  },
+  "history": {
+    "title": "My past {{kind}} readings",
+    "loading": "Loading your readings",
+    "empty": "No readings yet. Explain one above and save it, or do a check-in or health check.",
+    "explain": "Explain",
+    "delete": "Delete reading from {{date}}",
+    "confirmDelete": "Delete this reading from your records?",
+    "note": "This list includes readings from your check-ins, health checks and screenings. Only readings you typed in here can be deleted."
+  },
+  "sources": {
+    "mine": "Typed in by you",
+    "checkin": "Daily check-in",
+    "healthCheck": "Health check",
+    "screening": "Living Dose screening"
+  },
+  "bp": {
+    "top": "Top number",
+    "bottom": "Bottom number",
+    "bands": {
+      "low": "Low",
+      "healthy": "Healthy",
+      "raised": "A bit raised",
+      "high": "High",
+      "veryHigh": "Very high",
+      "severe": "Severe"
+    },
+    "whatAreTheNumbers": "Your heart pushes blood round your body. The top number (systolic) is the pressure when your heart beats. The bottom number (diastolic) is the pressure when it rests between beats. Healthy is below 130 on top and below 85 at the bottom. Either number on its own can be high.",
+    "meaning": {
+      "healthy": "{{sys}}/{{dia}} is in the healthy range. Both your top and bottom numbers are where they should be.",
+      "raised": {
+        "top": "{{sys}}/{{dia}} is a little above ideal. Your top number ({{sys}}) is slightly raised; your bottom number ({{dia}}) is fine.",
+        "bottom": "{{sys}}/{{dia}} is a little above ideal. Your bottom number ({{dia}}) is slightly raised; your top number ({{sys}}) is fine.",
+        "both": "{{sys}}/{{dia}} is a little above ideal. Both numbers are slightly raised, but not high."
+      },
+      "high": {
+        "top": "{{sys}}/{{dia}} is in the high range because of your top number ({{sys}}). Your bottom number ({{dia}}) is fine.",
+        "bottom": "{{sys}}/{{dia}} is in the high range because of your bottom number ({{dia}}), even though your top number ({{sys}}) is fine. This is common, especially in younger adults, and one reading is not a diagnosis.",
+        "both": "{{sys}}/{{dia}} is in the high range: both your top and bottom numbers are above the healthy level."
+      },
+      "veryHigh": {
+        "top": "{{sys}}/{{dia}} is very high, mainly because of your top number ({{sys}}).",
+        "bottom": "{{sys}}/{{dia}} is very high, mainly because of your bottom number ({{dia}}).",
+        "both": "{{sys}}/{{dia}} is very high: both numbers are well above the healthy level."
+      },
+      "severe": "{{sys}}/{{dia}} is severely high. A reading this high needs checking by a doctor today.",
+      "low": {
+        "top": "{{sys}}/{{dia}} is on the low side because your top number ({{sys}}) is below 90.",
+        "bottom": "{{sys}}/{{dia}} is on the low side because your bottom number ({{dia}}) is below 60.",
+        "both": "{{sys}}/{{dia}} is on the low side: both numbers are below the usual range."
+      }
+    },
+    "worry": {
+      "healthy": "No. This is a good reading.",
+      "raised": "No need to worry. This isn't high blood pressure. It's an early nudge to look after your heart with small changes.",
+      "low": "Usually not. Many healthy people, especially slim and active ones, run low. It only matters if you feel dizzy, faint or very tired.",
+      "high": "Not yet. One high reading doesn't mean you have high blood pressure. Stress, rushing, coffee, a full bladder, talking or a wrong-sized cuff can all push it up. What matters is whether it stays high when you measure again, calmly, on different days.",
+      "highRepeated": "There's no need to panic, but it's time to act. Your readings have been high more than once, so a doctor or nurse should check it. High blood pressure is very common and treatable, and catching it early protects your heart, brain and kidneys.",
+      "veryHigh": "Take it seriously, but stay calm. Sit quietly for 5 minutes and measure again. If it's still this high, see a doctor within the next few days.",
+      "severe": "Yes, this needs attention today. Sit quietly and measure again after 5 minutes. If it's still 180/120 or more, go to a hospital or clinic today, even if you feel fine.",
+      "redFlag": "Yes. A high reading together with how you're feeling right now needs a doctor today. Please go to the nearest hospital or call for help."
+    },
+    "todo": {
+      "keep": "Keep eating well, moving and keeping salt low.",
+      "yearly": "Check your blood pressure at least once a year.",
+      "remeasure": "Sit quietly for 5 minutes, feet flat, arm resting at heart level, and measure again. Take 2 readings a minute apart and use the second one.",
+      "remeasureNow": "Sit down, breathe slowly and measure again after 5 minutes.",
+      "recheckDays": "Measure again on 3 different days this week, at the same time of day, and save each reading here.",
+      "lessSalt": "Use less salt and stock cubes, and cut back on salty snacks and processed food.",
+      "move": "Move for 30 minutes on most days: brisk walking counts.",
+      "monthly": "Check again in a month to see if it's come down.",
+      "doctorIfStill": "If it's still 140/90 or more on most days, book a check with a doctor or nurse.",
+      "bookDoctorWeeks": "Book a check with a doctor or nurse in the next 2–4 weeks. Bring your saved readings.",
+      "bookDoctorDays": "If it's still this high after resting, see a doctor within a few days.",
+      "keepLog": "Keep measuring a few times a week and save each reading, so the doctor can see the pattern.",
+      "noStopMeds": "If you take blood pressure medicine, keep taking it as prescribed. Don't stop or change it on your own.",
+      "hospitalToday": "If it's still 180/120 or more, go to a hospital or clinic today.",
+      "lowDrink": "Drink water through the day and don't skip meals.",
+      "lowStand": "Stand up slowly, especially after sitting or lying down.",
+      "lowDoctor": "If you often feel dizzy or faint, tell a doctor. Some medicines can cause low blood pressure."
+    },
+    "urgent": "You have chest pain, a very bad headache, blurred vision, weakness or numbness on one side of the body, trouble speaking, or difficulty breathing. Go to the nearest hospital or call for help.",
+    "tips": {
+      "howToMeasure": "For an accurate reading: no coffee, smoking or exercise for 30 minutes before. Empty your bladder, sit with your back supported and don't talk. Use a cuff that fits your arm."
+    }
+  },
+  "sugar": {
+    "contexts": {
+      "fasting": "Fasting (8+ hours without food)",
+      "random": "Any time",
+      "afterMeal": "2 hours after eating"
+    },
+    "bands": {
+      "veryLow": "Very low",
+      "low": "Low",
+      "healthy": "Healthy",
+      "raised": "Raised",
+      "high": "High",
+      "veryHigh": "Very high"
+    },
+    "whatIs": {
+      "fasting": "A fasting test is taken after at least 8 hours without food, usually first thing in the morning. It shows how well your body manages sugar without a recent meal. Healthy is 70–99 mg/dL (3.9–5.5 mmol/L).",
+      "random": "A random test can be taken at any time, after food or not, so normal goes up to 140 mg/dL (7.8 mmol/L). For a clearer picture, a fasting test is better.",
+      "afterMeal": "Two hours after you start eating, your sugar should be coming back down. Healthy is below 140 mg/dL (7.8 mmol/L)."
+    },
+    "meaning": {
+      "veryLow": "{{value}} mg/dL ({{mmol}} mmol/L) is very low. Your body needs sugar now.",
+      "low": "{{value}} mg/dL ({{mmol}} mmol/L) is a little low.",
+      "healthy": "{{value}} mg/dL ({{mmol}} mmol/L) is in the healthy range for this kind of test.",
+      "raised": "{{value}} mg/dL ({{mmol}} mmol/L) is a bit above the healthy range for this kind of test.",
+      "high": "{{value}} mg/dL ({{mmol}} mmol/L) is high for this kind of test.",
+      "veryHigh": "{{value}} mg/dL ({{mmol}} mmol/L) is very high."
+    },
+    "worry": {
+      "veryLow": "Yes: act now. Eat or drink something sugary straight away. Very low sugar can make you faint.",
+      "low": "Not if you treat it. Have something sugary now and you should feel better within 15 minutes.",
+      "healthy": "No. This is a good reading.",
+      "raised": "No need to panic. A raised reading can come from a recent meal, stress or illness. If a fasting test is also raised, it can be an early warning sign (often called prediabetes) that food and activity can turn around.",
+      "raisedRepeated": "No need to panic, but take it as a sign. Your readings have been raised more than once. This is often an early stage that food and activity can turn around, so it's worth a check with a doctor.",
+      "high": "Not yet. One high reading isn't a diagnosis. A fasting test, or a test called HbA1c at a lab or clinic, will tell you more.",
+      "highRepeated": "Stay calm, but please act. Your readings have been high more than once, which can be a sign of diabetes. It's very manageable, and starting early makes a big difference.",
+      "veryHigh": "This needs attention today. Drink water and see a doctor today, especially if you feel very thirsty, tired or unwell."
+    },
+    "todo": {
+      "eatNow": "Have something sugary now: half a glass of juice or soft drink (not diet), 3 sugar cubes or a spoon of honey.",
+      "recheck15": "Check again after 15 minutes. If it's still below 70, have more sugar, then a proper meal.",
+      "helpIfNotBetter": "If you don't feel better, or feel confused or drowsy, get help straight away.",
+      "lowDoctor": "If this keeps happening, tell your doctor, especially if you take diabetes medicine.",
+      "keep": "Keep eating balanced meals with vegetables, beans and whole grains.",
+      "yearly": "Check your sugar once a year, or more often if diabetes runs in your family.",
+      "fastingTest": "Do a fasting test: nothing to eat for 8 hours (overnight), then test first thing in the morning.",
+      "food": "Swap sugary drinks for water, have smaller portions of swallow and rice, and add vegetables and beans to each meal.",
+      "move": "Walk for 10–15 minutes after meals. It helps bring sugar down.",
+      "dietitian": "A Living Dose dietitian can help you plan meals that keep your sugar steady.",
+      "doctorIfStill": "If your fasting reading is 126 or more, or it stays high, book a check with a doctor.",
+      "bookDoctorWeeks": "Book a check with a doctor in the next 2–4 weeks and ask about an HbA1c test. Bring your saved readings.",
+      "keepLog": "Keep testing a few times a week (fasting and after meals) and save each reading.",
+      "drinkWater": "Drink water now. Avoid sugary drinks.",
+      "doctorToday": "See a doctor today.",
+      "noStopMeds": "If you take diabetes medicine, keep taking it as prescribed and tell your doctor about this reading."
+    },
+    "urgent": "Your sugar is very low and doesn't improve after sugar, or you feel confused, very drowsy or faint, are vomiting, breathing fast, or very thirsty and passing a lot of urine with a very high reading.",
+    "tips": {
+      "units": "Meters show mg/dL or mmol/L. To change mmol/L to mg/dL, multiply by 18 (so 5.5 mmol/L is 99 mg/dL). Wash and dry your hands before testing: sugar on your fingers can give a false high reading."
+    }
+  },
+  "bmi": {
+    "label": "BMI",
+    "bands": {
+      "under": "Under",
+      "healthy": "Healthy",
+      "over": "Over",
+      "obese": "Obese",
+      "severe": "Severe"
+    },
+    "whatIs": "BMI is your weight (kg) divided by your height (m) squared. It's a quick guide for adults, not a perfect measure: it can't tell muscle from fat, and it doesn't apply during pregnancy or to children.",
+    "meaning": {
+      "under": "A BMI of {{value}} is below the healthy range (18.5–24.9). For your height, a healthy weight is about {{min}}–{{max}} kg.",
+      "healthy": "A BMI of {{value}} is in the healthy range (18.5–24.9). For your height, a healthy weight is about {{min}}–{{max}} kg.",
+      "over": "A BMI of {{value}} is above the healthy range (18.5–24.9). For your height, a healthy weight is about {{min}}–{{max}} kg.",
+      "obese": "A BMI of {{value}} is in the obese range (30 or more). For your height, a healthy weight is about {{min}}–{{max}} kg.",
+      "severe": "A BMI of {{value}} is well above the healthy range. For your height, a healthy weight is about {{min}}–{{max}} kg.",
+      "pregnant": "BMI doesn't apply during pregnancy: your weight changes for good reasons. Your midwife or doctor will guide you."
+    },
+    "worry": {
+      "under": "Not necessarily: some people are naturally slim. But if you're losing weight without trying, or often feel weak, it's worth a check.",
+      "healthy": "No. You're at a healthy weight for your height.",
+      "over": "No need to worry, but it's worth acting on. Even losing 5% of your weight lowers your risk of high blood pressure and diabetes.",
+      "obese": "No need for shame or panic: this is very common and you can change it. It does raise the risk of high blood pressure, diabetes and joint pain, so it's worth getting support.",
+      "severe": "It's worth acting now, with support. Weight at this level puts strain on your heart and joints, and a doctor and dietitian can help you make a safe plan."
+    },
+    "todo": {
+      "eatMore": "Eat 3 meals and 2 snacks a day, with protein at each meal (beans, eggs, fish, meat, groundnuts).",
+      "dietitian": "A Living Dose dietitian can make a plan that suits your food and budget.",
+      "doctorIfLosing": "If you're losing weight without trying, see a doctor.",
+      "keep": "Keep up your healthy habits and check again every few months.",
+      "smallSteps": "Aim to lose about half a kilo a week: smaller portions, fewer sugary drinks and fried snacks, more vegetables.",
+      "waist": "Measure your waist too: it shows more about health risk than weight alone.",
+      "move": "Build up to 30 minutes of activity on most days.",
+      "checkBpSugar": "Check your blood pressure and sugar, since weight affects both.",
+      "doctor": "See a doctor for a full check and a safe weight-loss plan.",
+      "pregnant": "Follow your antenatal care plan and ask your midwife about healthy weight gain."
+    },
+    "tips": {
+      "limits": "Very muscular people can have a high BMI without extra fat. Your waist size is a good second check."
+    }
+  },
+  "waist": {
+    "ratioLabel": "Waist ÷ height",
+    "cmLabel": "Waist",
+    "bands": {
+      "healthy": "Healthy",
+      "raised": "Raised",
+      "high": "High"
+    },
+    "whatIs": "Fat around the middle (belly fat) is more linked to heart disease and diabetes than fat elsewhere. A simple rule: keep your waist to less than half your height.",
+    "meaning": {
+      "healthy": {
+        "height": "Your waist ({{waist}} cm) is {{pct}}% of your height. Under 50% is healthy, so you're in a good place.",
+        "cm": "Your waist ({{waist}} cm) is in the healthy range."
+      },
+      "raised": {
+        "height": "Your waist ({{waist}} cm) is {{pct}}% of your height. Under 50% is healthy, so you're a little above. Aim for under {{aim}} cm.",
+        "cm": "Your waist ({{waist}} cm) is a little above the healthy range (under {{aim}} cm)."
+      },
+      "high": {
+        "height": "Your waist ({{waist}} cm) is {{pct}}% of your height. That's well above the healthy 50%. Aim for under {{aim}} cm.",
+        "cm": "Your waist ({{waist}} cm) is well above the healthy range (under {{aim}} cm)."
+      }
+    },
+    "worry": {
+      "healthy": "No. That's a healthy waist size.",
+      "raised": "No need to worry, but it's a good thing to work on. Bringing it down even a few cm helps your heart and blood sugar.",
+      "high": "It's not an emergency, but it's worth acting on. Belly fat at this level raises the risk of high blood pressure and diabetes, so check those too."
+    },
+    "todo": {
+      "keep": "Keep it up. Measure again every few months.",
+      "food": "Cut back on sugary drinks, alcohol and fried food. These add most to belly fat.",
+      "move": "Walk briskly for 30 minutes on most days. Your waist often shrinks before the scale moves.",
+      "checkBpSugar": "Check your blood pressure and blood sugar."
+    },
+    "tips": {
+      "howToMeasure": "Stand up, breathe out normally and measure round your middle at belly-button level. Keep the tape snug but not tight."
+    }
+  },
+  "weight": {
+    "whatIs": "Your weight on one day isn't as useful as how it changes. A slow, steady change you planned is fine. A big change you didn't plan can be a sign to check.",
+    "meaning": {
+      "first": "{{value}} kg is your first saved weight. Next time, we'll show how it's changing.",
+      "steady": "{{value}} kg: about the same as {{months}} month(s) ago ({{from}} kg).",
+      "loss": "{{value}} kg: down {{change}} kg ({{pct}}%) in {{months}} month(s).",
+      "bigLoss": "{{value}} kg: down {{change}} kg ({{pct}}%) in {{months}} month(s). That's a big change.",
+      "gain": "{{value}} kg: up {{change}} kg ({{pct}}%) in {{months}} month(s).",
+      "bigGain": "{{value}} kg: up {{change}} kg ({{pct}}%) in {{months}} month(s). That's a big change."
+    },
+    "worry": {
+      "first": "Nothing to worry about. We just need a few more readings to see a trend.",
+      "steady": "No. A steady weight is good.",
+      "loss": "No, especially if you meant to lose weight. Slow and steady is healthy.",
+      "bigLoss": "Losing this much without trying is worth a check with a doctor, just to be sure there's no hidden cause.",
+      "bigLossGoal": "Well done on your progress. Just make sure you're not losing too fast: about half to 1 kg a week is safest.",
+      "gain": "No need to worry. Small gains are easy to turn around.",
+      "bigGain": "No need to panic, but it's worth a look. If the gain came quickly with swollen feet or breathlessness, see a doctor."
+    },
+    "todo": {
+      "sameTime": "Weigh yourself at the same time of day, ideally in the morning before eating.",
+      "bmi": "Check your BMI to see what a healthy weight is for your height.",
+      "slowDown": "Aim for about half to 1 kg a week. Faster loss is harder to keep off.",
+      "protein": "Make sure every meal has protein and vegetables so you keep your strength.",
+      "doctorLoss": "Book a check with a doctor in the next few weeks.",
+      "eatWell": "Keep eating regular meals while you wait.",
+      "keepGoing": "Keep going, and weigh yourself every week or two.",
+      "portions": "Watch portion sizes, especially swallow, rice and drinks.",
+      "move": "Add 30 minutes of walking most days.",
+      "dietitian": "A Living Dose dietitian can help you get back on track.",
+      "swelling": "If your feet or legs are swollen or you're breathless, see a doctor soon."
+    }
+  },
+  "pulse": {
+    "label": "Pulse",
+    "bands": {
+      "veryLow": "Very slow",
+      "low": "Slow",
+      "healthy": "Healthy",
+      "fast": "Fast",
+      "veryFast": "Very fast"
+    },
+    "whatIs": "Your pulse is how many times your heart beats in a minute. At rest, 60–100 is normal for adults. Fit people often have slower pulses, and fear, coffee, fever or exercise speed it up.",
+    "meaning": {
+      "veryLow": "{{value}} beats a minute is very slow for a resting pulse.",
+      "low": "{{value}} beats a minute is a little slow. That's often normal for active people.",
+      "healthy": "{{value}} beats a minute is a healthy resting pulse.",
+      "fast": "{{value}} beats a minute is a little fast for a resting pulse.",
+      "veryFast": "{{value}} beats a minute is fast for a resting pulse."
+    },
+    "worry": {
+      "veryLow": "If you feel fine and are very fit, it may be normal for you. If you feel dizzy, tired or faint, it needs checking soon.",
+      "low": "Usually not, especially if you exercise a lot and feel well.",
+      "healthy": "No. That's a healthy pulse.",
+      "fast": "Usually not. Rushing, stress, coffee, a fever or not drinking enough can all speed it up. Rest and check again.",
+      "veryFast": "Rest first, then check again. If it stays this fast at rest, see a doctor soon."
+    },
+    "todo": {
+      "keep": "Nothing to do. Regular activity keeps your heart strong.",
+      "rest": "Sit quietly for 5 minutes, then measure again.",
+      "remeasure": "Measure at the same time on a few days and save each reading.",
+      "doctorIfStill": "If it stays outside 60–100 at rest, mention it to a doctor.",
+      "doctorSoon": "If it's still this slow or fast after resting, see a doctor within a few days."
+    },
+    "urgent": "Your fast or slow pulse comes with chest pain, fainting, trouble breathing or confusion.",
+    "tips": {
+      "howToMeasure": "Rest for 5 minutes first. Press two fingers on the inside of your wrist below the thumb, count the beats for 30 seconds and double it."
+    }
+  }
+}

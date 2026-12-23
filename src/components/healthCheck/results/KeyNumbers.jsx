@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Tag from '@/components/ui/Tag'
+import { ExplainFold } from '@/components/readings/ReadingExplainer'
 import { bpDriver } from '@/lib/healthCheck/scoring'
 import { GuidelineScale } from '@/components/healthCheck/Controls'
 import {
@@ -18,7 +19,7 @@ import {
 } from '@/lib/healthCheck/display'
 import styles from './Results.module.css'
 
-function NumberCard({ label, value, unit, tag, scale, note, source }) {
+function NumberCard({ label, value, unit, tag, scale, note, source, explain }) {
   return (
     <article className={styles.number}>
       <div className={styles.numberHead}>
@@ -32,12 +33,13 @@ function NumberCard({ label, value, unit, tag, scale, note, source }) {
       {scale}
       <p className={styles.numberNote}>{note}</p>
       <p className={styles.numberSource}>{source}</p>
+      {explain}
     </article>
   )
 }
 
 /** BMI, waist-to-height, blood pressure and diabetes risk, each on its guideline scale. */
-export default function KeyNumbers({ measures: m }) {
+export default function KeyNumbers({ measures: m, userId, at, sex }) {
   const { t } = useTranslation('healthCheck')
   const f = m.findrisc
   const lossKg = m.weightKg ? Math.max(2, Math.round(m.weightKg * 0.05)) : null
@@ -59,6 +61,19 @@ export default function KeyNumbers({ measures: m }) {
           scale={!m.pregnant && m.bmi && <GuidelineScale segments={bmiSegments(t)} markerPct={bmiPct(m.bmi)} />}
           note={m.pregnant ? t('results.numbers.bmi.pregnant') : t(`results.numbers.bmi.notes.${m.bmiCategory}`, { kg: lossKg })}
           source={t('results.numbers.bmi.source')}
+          explain={
+            m.bmi &&
+            m.weightKg &&
+            m.heightCm && (
+              <ExplainFold
+                kind="bmi"
+                input={{ weightKg: m.weightKg, heightCm: m.heightCm }}
+                context={{ profile: { pregnant: m.pregnant } }}
+                userId={userId}
+                at={at}
+              />
+            )
+          }
         />
         <NumberCard
           label={t('results.numbers.whtr.label')}
@@ -71,6 +86,7 @@ export default function KeyNumbers({ measures: m }) {
               : t('results.numbers.whtr.missing')
           }
           source={t('results.numbers.whtr.source')}
+          explain={m.waistCm && <ExplainFold kind="waist" input={{ waistCm: m.waistCm, heightCm: m.heightCm ?? null, sex }} userId={userId} at={at} />}
         />
         <NumberCard
           label={t('results.numbers.bp.label')}
@@ -95,6 +111,7 @@ export default function KeyNumbers({ measures: m }) {
             )
           }
           source={t('results.numbers.bp.source')}
+          explain={m.bpCategory && <ExplainFold kind="bp" input={{ systolic: m.systolic, diastolic: m.diastolic }} userId={userId} at={at} />}
         />
         <NumberCard
           label={t('results.numbers.findrisc.label')}

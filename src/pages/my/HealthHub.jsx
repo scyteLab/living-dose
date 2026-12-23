@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Calculator, Stethoscope, ChevronRight, ClipboardList, ClipboardPlus, FileHeart, Flame, HeartHandshake, HeartPulse, Target, Upload } from 'lucide-react'
+import {
+  Calculator,
+  Gauge,
+  Stethoscope,
+  ChevronRight,
+  ClipboardList,
+  ClipboardPlus,
+  FileHeart,
+  Flame,
+  HeartHandshake,
+  HeartPulse,
+  Target,
+  Upload,
+} from 'lucide-react'
 import { FeatureGrid, HubCard, HubHeader, Stat } from '@/components/member/Hub'
 import styles from '@/components/member/Hub.module.css'
 import ScoreRing from '@/components/ui/ScoreRing'
@@ -67,6 +80,14 @@ export default function HealthHub() {
           },
         ]
       : []),
+    {
+      key: 'numbers',
+      to: '/health/numbers',
+      icon: Gauge,
+      tone: 'leaf',
+      label: t('health.tools.numbers.title'),
+      body: t('health.tools.numbers.body'),
+    },
     {
       key: 'calculators',
       to: '/health/calculators',

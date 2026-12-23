@@ -1,0 +1,432 @@
+{
+  "title": "Understand my numbers",
+  "intro": "Type any reading wey you get, from pharmacy, machine for house, clinic or our screening, and we go explain wetin e mean for simple words, how much you suppose worry (most times, no too much), and wetin to do next.",
+  "cardAria": "Wetin your {{kind}} reading mean",
+  "gaugeAria": "{{label}}: {{value}}, for scale from low reach high",
+  "fold": "Wetin this {{kind}} reading mean?",
+  "disclaimer": "This one dey explain your numbers in general. E no be diagnosis. Living Dose health professionals fit look your readings with you.",
+  "levels": {
+    "healthy": {
+      "title": "E dey okay",
+      "short": "E dey healthy range. Continue wetin you dey do."
+    },
+    "watch": {
+      "title": "Watch am",
+      "short": "No panic. Measure again and make small small changes."
+    },
+    "soon": {
+      "title": "See health worker soon",
+      "short": "E no be emergency, but book check for the next few days or weeks."
+    },
+    "now": {
+      "title": "Get help now",
+      "short": "Abeg get medical help today. No wait."
+    }
+  },
+  "sections": {
+    "meaning": "Wetin e mean",
+    "worry": "I suppose worry?",
+    "todo": "Wetin to do",
+    "urgent": "Get help sharp sharp if",
+    "tips": "Good to know"
+  },
+  "pattern": {
+    "oneOff_one": "Your last reading dey healthy range, so this one fit be just one time. Measure again go show you.",
+    "oneOff_other": "Your last {{count}} readings dey healthy range, so this one fit be just one time. Measure again go show you.",
+    "repeated_one": "Your last reading sef no dey healthy range, so e be like pattern, no be one time.",
+    "repeated_other": "Your last {{count}} readings sef no dey healthy range, so e be like pattern, no be one time.",
+    "steady_one": "Your last reading dey healthy too. E dey steady well well.",
+    "steady_other": "Your last {{count}} readings dey healthy too. E dey steady well well.",
+    "improving_one": "E better pass your last reading. Wetin you dey do dey help.",
+    "improving_other": "E better pass your last reading. Wetin you dey do dey help.",
+    "worsening_one": "E high pass your last reading. Dey watch am.",
+    "worsening_other": "E high pass your last reading. Dey watch am.",
+    "mixed_one": "E almost the same as your last reading.",
+    "mixed_other": "Your recent readings dey go up and down. Few more go show the real picture."
+  },
+  "kinds": {
+    "bp": {
+      "name": "Blood pressure",
+      "help": "Type the two numbers from the machine: the top (big) one and the bottom (small) one. 120/80 mean top 120, bottom 80.",
+      "whatIsTitle": "Wetin the two numbers mean?"
+    },
+    "sugar": {
+      "name": "Blood sugar",
+      "help": "Type the number from the meter and choose the unit wey dey the screen. Tell us when you take am: e dey change wetin be normal.",
+      "whatIsTitle": "Wetin this test dey measure?"
+    },
+    "bmi": {
+      "name": "BMI",
+      "help": "Your weight and height go give your body mass index (BMI), quick check of your weight for your height.",
+      "whatIsTitle": "Wetin be BMI?"
+    },
+    "waist": {
+      "name": "Waist",
+      "help": "Measure round your belle for where your belle button dey. If you add your height, the answer go better.",
+      "whatIsTitle": "Why waist size matter?"
+    },
+    "weight": {
+      "name": "Weight",
+      "help": "We go compare this one with your former weight to show how e dey change.",
+      "whatIsTitle": "Why to track weight over time?"
+    },
+    "pulse": {
+      "name": "Pulse",
+      "help": "How many times your heart dey beat for one minute when you dey rest. Most blood pressure machine dey show am too.",
+      "whatIsTitle": "Wetin be resting pulse?"
+    }
+  },
+  "fields": {
+    "systolic": "Top number",
+    "diastolic": "Bottom number",
+    "sugar": "Reading",
+    "unit": "Unit for your meter",
+    "context": "When you take am?",
+    "weightKg": "Weight",
+    "heightCm": "Height",
+    "waistCm": "Waist",
+    "pulse": "Pulse",
+    "sex": "Sex",
+    "date": "Day wey you take am",
+    "optional": "(if you want)"
+  },
+  "units": {
+    "mgdl": "mg/dL",
+    "mmol": "mmol/L"
+  },
+  "sex": {
+    "female": "Woman",
+    "male": "Man"
+  },
+  "symptoms": {
+    "question": "You dey feel any of these now?",
+    "help": "Leave all of dem if you dey feel fine. Dem go help us tell you if you need help today.",
+    "chestPain": "Chest pain or chest dey tight",
+    "severeHeadache": "Very bad headache",
+    "vision": "Eye dey blur or you no dey see",
+    "weakness": "One side of body weak or numb",
+    "breathless": "E hard to breathe",
+    "confused": "Confused or sleep dey carry you too much",
+    "fainting": "Faint or almost faint"
+  },
+  "errors": {
+    "bpRange": "Abeg check the two numbers. Top number dey usually 70–250 and bottom number 40–150.",
+    "bpOrder": "Top number suppose big pass bottom number. Abi you put dem the wrong way?",
+    "sugarRange": "Abeg check the reading and the unit. For mg/dL most readings dey 40–600; for mmol/L, 2–33.",
+    "bmiRange": "Abeg put your weight for kg and your height for cm.",
+    "waistRange": "Abeg put your waist for cm (most dey 50–150 cm).",
+    "heightRange": "Abeg check your height for cm, or leave am empty.",
+    "waistNeeds": "Add your height, or choose woman or man, so we go know which healthy range to use.",
+    "weightRange": "Abeg put your weight for kg.",
+    "pulseRange": "Abeg check your pulse. Most resting pulse dey 40–150.",
+    "save": "We no fit save am now. Abeg check your network and try again.",
+    "kind": "Abeg choose the type of reading."
+  },
+  "latest": {
+    "title": "My latest numbers"
+  },
+  "entry": {
+    "title": "Explain one reading",
+    "pick": "Type of reading",
+    "explain": "Explain this reading"
+  },
+  "result": {
+    "title": "Wetin your reading mean",
+    "save": "Save am for my records",
+    "saveHelp": "Readings wey you save go help us see pattern over time. Na only you fit see dem.",
+    "saved": "E don save for your records."
+  },
+  "history": {
+    "title": "My former {{kind}} readings",
+    "loading": "We dey load your readings",
+    "empty": "No reading yet. Explain one for up and save am, or do check-in or health check.",
+    "explain": "Explain",
+    "delete": "Delete reading from {{date}}",
+    "confirmDelete": "Delete this reading from your records?",
+    "note": "This list get readings from your check-ins, health checks and screenings. Na only the ones wey you type here you fit delete."
+  },
+  "sources": {
+    "mine": "You type am",
+    "checkin": "Daily check-in",
+    "healthCheck": "Health check",
+    "screening": "Living Dose screening"
+  },
+  "bp": {
+    "top": "Top number",
+    "bottom": "Bottom number",
+    "bands": {
+      "low": "Low",
+      "healthy": "Healthy",
+      "raised": "Small high",
+      "high": "High",
+      "veryHigh": "Very high",
+      "severe": "Too high"
+    },
+    "whatAreTheNumbers": "Your heart dey push blood round your body. The top number (systolic) na the pressure when your heart beat. The bottom number (diastolic) na the pressure when e rest between beats. Healthy na below 130 for top and below 85 for bottom. Any one of the two fit high by itself.",
+    "meaning": {
+      "healthy": "{{sys}}/{{dia}} dey healthy range. Your top and bottom numbers dey where dem suppose dey.",
+      "raised": {
+        "top": "{{sys}}/{{dia}} pass ideal small. Your top number ({{sys}}) high small; your bottom number ({{dia}}) dey fine.",
+        "bottom": "{{sys}}/{{dia}} pass ideal small. Your bottom number ({{dia}}) high small; your top number ({{sys}}) dey fine.",
+        "both": "{{sys}}/{{dia}} pass ideal small. The two numbers high small, but dem never high reach."
+      },
+      "high": {
+        "top": "{{sys}}/{{dia}} dey high range because of your top number ({{sys}}). Your bottom number ({{dia}}) dey fine.",
+        "bottom": "{{sys}}/{{dia}} dey high range because of your bottom number ({{dia}}), even though your top number ({{sys}}) dey fine. This one common, especially for young adults, and one reading no be diagnosis.",
+        "both": "{{sys}}/{{dia}} dey high range: your top and bottom numbers dey above healthy level."
+      },
+      "veryHigh": {
+        "top": "{{sys}}/{{dia}} high well well, mainly because of your top number ({{sys}}).",
+        "bottom": "{{sys}}/{{dia}} high well well, mainly because of your bottom number ({{dia}}).",
+        "both": "{{sys}}/{{dia}} high well well: the two numbers dey far above healthy level."
+      },
+      "severe": "{{sys}}/{{dia}} too high. Reading wey high like this need doctor check today.",
+      "low": {
+        "top": "{{sys}}/{{dia}} dey low side because your top number ({{sys}}) dey below 90.",
+        "bottom": "{{sys}}/{{dia}} dey low side because your bottom number ({{dia}}) dey below 60.",
+        "both": "{{sys}}/{{dia}} dey low side: the two numbers dey below normal range."
+      }
+    },
+    "worry": {
+      "healthy": "No. This na good reading.",
+      "raised": "No need to worry. This no be high blood pressure. E be early reminder to take care of your heart with small changes.",
+      "low": "Most times, no. Plenty healthy people, especially slim and active ones, dey run low. E only matter if you dey feel dizzy, faint or tire well well.",
+      "high": "Not yet. One high reading no mean say you get high blood pressure. Stress, rushing, coffee, full bladder, talking or cuff wey no fit your arm fit push am up. Wetin matter na if e still high when you measure again, calm, for different days.",
+      "highRepeated": "No need to panic, but e don reach time to act. Your readings don high pass one time, so doctor or nurse suppose check am. High blood pressure common well well and e get treatment, and to catch am early dey protect your heart, brain and kidney.",
+      "veryHigh": "Take am serious, but calm down. Sit quiet for 5 minutes and measure again. If e still high like this, see doctor inside the next few days.",
+      "severe": "Yes, this one need attention today. Sit quiet and measure again after 5 minutes. If e still be 180/120 or more, go hospital or clinic today, even if you dey feel fine.",
+      "redFlag": "Yes. High reading plus how you dey feel now need doctor today. Abeg go the nearest hospital or call for help."
+    },
+    "todo": {
+      "keep": "Continue to chop well, move body and reduce salt.",
+      "yearly": "Check your blood pressure at least once every year.",
+      "remeasure": "Sit quiet for 5 minutes, put your feet flat, rest your arm for heart level, and measure again. Take 2 readings one minute apart and use the second one.",
+      "remeasureNow": "Sit down, breathe slowly and measure again after 5 minutes.",
+      "recheckDays": "Measure again for 3 different days this week, the same time of day, and save each reading here.",
+      "lessSalt": "Use less salt and seasoning cube, and reduce salty snacks and processed food.",
+      "move": "Move body for 30 minutes most days: fast walking count.",
+      "monthly": "Check again after one month to see if e don come down.",
+      "doctorIfStill": "If e still be 140/90 or more most days, book check with doctor or nurse.",
+      "bookDoctorWeeks": "Book check with doctor or nurse inside the next 2–4 weeks. Carry your saved readings.",
+      "bookDoctorDays": "If e still high like this after you rest, see doctor inside few days.",
+      "keepLog": "Continue to measure few times every week and save each reading, so doctor go see the pattern.",
+      "noStopMeds": "If you dey take blood pressure medicine, continue as dem prescribe am. No stop or change am by yourself.",
+      "hospitalToday": "If e still be 180/120 or more, go hospital or clinic today.",
+      "lowDrink": "Drink water through the day and no skip food.",
+      "lowStand": "Stand up slowly, especially after you sit or lie down.",
+      "lowDoctor": "If you dey feel dizzy or faint often, tell doctor. Some medicine fit cause low blood pressure."
+    },
+    "urgent": "You get chest pain, very bad headache, eye dey blur, one side of body weak or numb, you no fit talk well, or e hard to breathe. Go the nearest hospital or call for help.",
+    "tips": {
+      "howToMeasure": "For correct reading: no coffee, smoking or exercise for 30 minutes before. Ease yourself first, sit with your back supported and no talk. Use cuff wey fit your arm."
+    }
+  },
+  "sugar": {
+    "contexts": {
+      "fasting": "Fasting (8+ hours without food)",
+      "random": "Any time",
+      "afterMeal": "2 hours after food"
+    },
+    "bands": {
+      "veryLow": "Very low",
+      "low": "Low",
+      "healthy": "Healthy",
+      "raised": "High small",
+      "high": "High",
+      "veryHigh": "Very high"
+    },
+    "whatIs": {
+      "fasting": "Fasting test na when you never chop for at least 8 hours, usually first thing for morning. E dey show how your body dey manage sugar without recent food. Healthy na 70–99 mg/dL (3.9–5.5 mmol/L).",
+      "random": "Random test fit happen any time, after food or not, so normal fit reach 140 mg/dL (7.8 mmol/L). To see am clear, fasting test better.",
+      "afterMeal": "Two hours after you start to chop, your sugar suppose dey come down. Healthy na below 140 mg/dL (7.8 mmol/L)."
+    },
+    "meaning": {
+      "veryLow": "{{value}} mg/dL ({{mmol}} mmol/L) low well well. Your body need sugar now.",
+      "low": "{{value}} mg/dL ({{mmol}} mmol/L) low small.",
+      "healthy": "{{value}} mg/dL ({{mmol}} mmol/L) dey healthy range for this kind test.",
+      "raised": "{{value}} mg/dL ({{mmol}} mmol/L) pass healthy range small for this kind test.",
+      "high": "{{value}} mg/dL ({{mmol}} mmol/L) high for this kind test.",
+      "veryHigh": "{{value}} mg/dL ({{mmol}} mmol/L) high well well."
+    },
+    "worry": {
+      "veryLow": "Yes: act now. Chop or drink something wey get sugar sharp sharp. Sugar wey low like this fit make you faint.",
+      "low": "No, if you treat am. Take something sweet now and you suppose feel better inside 15 minutes.",
+      "healthy": "No. This na good reading.",
+      "raised": "No need to panic. Reading wey high small fit come from food wey you just chop, stress or sickness. If fasting test high too, e fit be early warning (dem dey call am prediabetes) wey food and exercise fit turn around.",
+      "raisedRepeated": "No need to panic, but take am as sign. Your readings don high small pass one time. This one dey often be early stage wey food and exercise fit turn around, so e good make doctor check you.",
+      "high": "Not yet. One high reading no be diagnosis. Fasting test, or test wey dem dey call HbA1c for lab or clinic, go tell you more.",
+      "highRepeated": "Calm down, but abeg act. Your readings don high pass one time, and e fit be sign of diabetes. E dey very manageable, and to start early dey make big difference.",
+      "veryHigh": "This one need attention today. Drink water and see doctor today, especially if thirst dey catch you well well, you dey tire or you no feel well."
+    },
+    "todo": {
+      "eatNow": "Take something sweet now: half glass of juice or soft drink (no be diet), 3 sugar cubes or one spoon of honey.",
+      "recheck15": "Check again after 15 minutes. If e still dey below 70, take more sugar, then chop proper food.",
+      "helpIfNotBetter": "If you no feel better, or you dey confused or sleep dey carry you, get help sharp sharp.",
+      "lowDoctor": "If e dey happen again and again, tell your doctor, especially if you dey take diabetes medicine.",
+      "keep": "Continue to chop balanced food with vegetables, beans and whole grains.",
+      "yearly": "Check your sugar once every year, or more if diabetes dey your family.",
+      "fastingTest": "Do fasting test: no chop anything for 8 hours (overnight), then test first thing for morning.",
+      "food": "Change sugary drinks to water, reduce how much swallow and rice you dey chop, and add vegetables and beans to every food.",
+      "move": "Waka for 10–15 minutes after food. E dey help bring sugar down.",
+      "dietitian": "Living Dose dietitian fit help you plan food wey go keep your sugar steady.",
+      "doctorIfStill": "If your fasting reading be 126 or more, or e still dey high, book check with doctor.",
+      "bookDoctorWeeks": "Book check with doctor inside the next 2–4 weeks and ask about HbA1c test. Carry your saved readings.",
+      "keepLog": "Continue to test few times every week (fasting and after food) and save each reading.",
+      "drinkWater": "Drink water now. No take sugary drinks.",
+      "doctorToday": "See doctor today.",
+      "noStopMeds": "If you dey take diabetes medicine, continue as dem prescribe am and tell your doctor about this reading."
+    },
+    "urgent": "Your sugar low well well and e no improve after you take sugar, or you dey confused, sleep dey carry you too much or you dey faint, you dey vomit, you dey breathe fast, or thirst dey catch you well well and you dey urinate plenty with very high reading.",
+    "tips": {
+      "units": "Meters dey show mg/dL or mmol/L. To change mmol/L to mg/dL, multiply am by 18 (so 5.5 mmol/L na 99 mg/dL). Wash and dry your hand before you test: sugar for your finger fit give false high reading."
+    }
+  },
+  "bmi": {
+    "label": "BMI",
+    "bands": {
+      "under": "Under",
+      "healthy": "Healthy",
+      "over": "Over",
+      "obese": "Obese",
+      "severe": "Too much"
+    },
+    "whatIs": "BMI na your weight (kg) divide by your height (m) times itself. E be quick guide for adults, no be perfect measure: e no fit separate muscle from fat, and e no apply when woman get belle or for children.",
+    "meaning": {
+      "under": "BMI of {{value}} dey below healthy range (18.5–24.9). For your height, healthy weight na around {{min}}–{{max}} kg.",
+      "healthy": "BMI of {{value}} dey healthy range (18.5–24.9). For your height, healthy weight na around {{min}}–{{max}} kg.",
+      "over": "BMI of {{value}} dey above healthy range (18.5–24.9). For your height, healthy weight na around {{min}}–{{max}} kg.",
+      "obese": "BMI of {{value}} dey obese range (30 or more). For your height, healthy weight na around {{min}}–{{max}} kg.",
+      "severe": "BMI of {{value}} dey far above healthy range. For your height, healthy weight na around {{min}}–{{max}} kg.",
+      "pregnant": "BMI no apply when you get belle: your weight dey change for good reason. Your midwife or doctor go guide you."
+    },
+    "worry": {
+      "under": "No be by force: some people dey naturally slim. But if weight dey go down without you trying, or you dey feel weak often, e good make dem check you.",
+      "healthy": "No. Your weight dey healthy for your height.",
+      "over": "No need to worry, but e good to act. Even if you lose 5% of your weight, e go reduce your risk of high blood pressure and diabetes.",
+      "obese": "No shame, no panic: this one common well well and you fit change am. E dey raise the risk of high blood pressure, diabetes and joint pain, so e good to get support.",
+      "severe": "E good to act now, with support. Weight for this level dey stress your heart and joints, and doctor and dietitian fit help you make safe plan."
+    },
+    "todo": {
+      "eatMore": "Chop 3 times and 2 snacks every day, with protein for every food (beans, egg, fish, meat, groundnut).",
+      "dietitian": "Living Dose dietitian fit make plan wey fit your food and your pocket.",
+      "doctorIfLosing": "If weight dey go down without you trying, see doctor.",
+      "keep": "Continue your healthy habits and check again after few months.",
+      "smallSteps": "Try lose about half kilo every week: small portions, less sugary drinks and fried snacks, more vegetables.",
+      "waist": "Measure your waist too: e dey show health risk pass weight alone.",
+      "move": "Build am up to 30 minutes of exercise most days.",
+      "checkBpSugar": "Check your blood pressure and sugar, because weight dey affect the two.",
+      "doctor": "See doctor for full check and safe plan to lose weight.",
+      "pregnant": "Follow your antenatal plan and ask your midwife about healthy weight gain."
+    },
+    "tips": {
+      "limits": "People wey get plenty muscle fit get high BMI without extra fat. Your waist size na good second check."
+    }
+  },
+  "waist": {
+    "ratioLabel": "Waist ÷ height",
+    "cmLabel": "Waist",
+    "bands": {
+      "healthy": "Healthy",
+      "raised": "High small",
+      "high": "High"
+    },
+    "whatIs": "Fat for belle side (belle fat) dey connect to heart disease and diabetes pass fat for other places. Simple rule: make your waist no reach half of your height.",
+    "meaning": {
+      "healthy": {
+        "height": "Your waist ({{waist}} cm) na {{pct}}% of your height. Under 50% na healthy, so you dey good place.",
+        "cm": "Your waist ({{waist}} cm) dey healthy range."
+      },
+      "raised": {
+        "height": "Your waist ({{waist}} cm) na {{pct}}% of your height. Under 50% na healthy, so you pass am small. Try make am under {{aim}} cm.",
+        "cm": "Your waist ({{waist}} cm) pass healthy range small (under {{aim}} cm)."
+      },
+      "high": {
+        "height": "Your waist ({{waist}} cm) na {{pct}}% of your height. E pass the healthy 50% well well. Try make am under {{aim}} cm.",
+        "cm": "Your waist ({{waist}} cm) pass healthy range well well (under {{aim}} cm)."
+      }
+    },
+    "worry": {
+      "healthy": "No. That one na healthy waist size.",
+      "raised": "No need to worry, but e good to work on am. To bring am down even few cm dey help your heart and blood sugar.",
+      "high": "E no be emergency, but e good to act. Belle fat for this level dey raise the risk of high blood pressure and diabetes, so check those ones too."
+    },
+    "todo": {
+      "keep": "Continue like that. Measure again after few months.",
+      "food": "Reduce sugary drinks, alcohol and fried food. Na dem dey add belle fat pass.",
+      "move": "Waka fast for 30 minutes most days. Your waist dey often reduce before the scale move.",
+      "checkBpSugar": "Check your blood pressure and blood sugar."
+    },
+    "tips": {
+      "howToMeasure": "Stand up, breathe out normal and measure round your belle for belle-button level. Make the tape tight small, no too tight."
+    }
+  },
+  "weight": {
+    "whatIs": "Your weight for one day no useful like how e dey change. Slow, steady change wey you plan dey fine. Big change wey you no plan fit be sign to check.",
+    "meaning": {
+      "first": "{{value}} kg na your first saved weight. Next time, we go show how e dey change.",
+      "steady": "{{value}} kg: almost the same as {{months}} month(s) ago ({{from}} kg).",
+      "loss": "{{value}} kg: e don reduce {{change}} kg ({{pct}}%) inside {{months}} month(s).",
+      "bigLoss": "{{value}} kg: e don reduce {{change}} kg ({{pct}}%) inside {{months}} month(s). That one na big change.",
+      "gain": "{{value}} kg: e don add {{change}} kg ({{pct}}%) inside {{months}} month(s).",
+      "bigGain": "{{value}} kg: e don add {{change}} kg ({{pct}}%) inside {{months}} month(s). That one na big change."
+    },
+    "worry": {
+      "first": "Nothing to worry about. We just need few more readings to see the trend.",
+      "steady": "No. Steady weight dey good.",
+      "loss": "No, especially if you wan lose weight. Slow and steady dey healthy.",
+      "bigLoss": "To lose this much without trying, e good make doctor check you, just to make sure say no hidden cause.",
+      "bigLossGoal": "Well done for your progress. Just make sure say you no dey lose am too fast: half to 1 kg every week na the safest.",
+      "gain": "No need to worry. Small gain easy to turn around.",
+      "bigGain": "No need to panic, but e good to look am. If the gain come quick with swollen feet or you dey breathe hard, see doctor."
+    },
+    "todo": {
+      "sameTime": "Check your weight the same time every day, better for morning before you chop.",
+      "bmi": "Check your BMI to see wetin be healthy weight for your height.",
+      "slowDown": "Try lose around half to 1 kg every week. Weight wey you lose fast hard to keep off.",
+      "protein": "Make sure say every food get protein and vegetables so you go keep your strength.",
+      "doctorLoss": "Book check with doctor inside the next few weeks.",
+      "eatWell": "Continue to chop regular food while you dey wait.",
+      "keepGoing": "Continue, and check your weight every one or two weeks.",
+      "portions": "Watch how much you dey chop, especially swallow, rice and drinks.",
+      "move": "Add 30 minutes of waka most days.",
+      "dietitian": "Living Dose dietitian fit help you go back on track.",
+      "swelling": "If your feet or legs swell or you dey breathe hard, see doctor soon."
+    }
+  },
+  "pulse": {
+    "label": "Pulse",
+    "bands": {
+      "veryLow": "Very slow",
+      "low": "Slow",
+      "healthy": "Healthy",
+      "fast": "Fast",
+      "veryFast": "Very fast"
+    },
+    "whatIs": "Your pulse na how many times your heart dey beat for one minute. When you dey rest, 60–100 na normal for adults. People wey fit dey often get slow pulse, and fear, coffee, fever or exercise dey make am fast.",
+    "meaning": {
+      "veryLow": "{{value}} beats for one minute slow well well for resting pulse.",
+      "low": "{{value}} beats for one minute slow small. E dey often normal for active people.",
+      "healthy": "{{value}} beats for one minute na healthy resting pulse.",
+      "fast": "{{value}} beats for one minute fast small for resting pulse.",
+      "veryFast": "{{value}} beats for one minute fast for resting pulse."
+    },
+    "worry": {
+      "veryLow": "If you dey feel fine and you fit well well, e fit be normal for you. If you dey feel dizzy, tire or faint, dem need check am soon.",
+      "low": "Most times, no, especially if you dey exercise well and you dey feel fine.",
+      "healthy": "No. That one na healthy pulse.",
+      "fast": "Most times, no. Rushing, stress, coffee, fever or if you no drink enough water fit make am fast. Rest and check again.",
+      "veryFast": "Rest first, then check again. If e still fast like this when you dey rest, see doctor soon."
+    },
+    "todo": {
+      "keep": "Nothing to do. Regular exercise dey keep your heart strong.",
+      "rest": "Sit quiet for 5 minutes, then measure again.",
+      "remeasure": "Measure the same time for few days and save each reading.",
+      "doctorIfStill": "If e still dey outside 60–100 when you dey rest, tell doctor.",
+      "doctorSoon": "If e still slow or fast like this after you rest, see doctor inside few days."
+    },
+    "urgent": "Your fast or slow pulse come with chest pain, fainting, e hard to breathe or confusion.",
+    "tips": {
+      "howToMeasure": "Rest for 5 minutes first. Press two fingers for inside your wrist under your thumb, count the beats for 30 seconds and double am."
+    }
+  }
+}

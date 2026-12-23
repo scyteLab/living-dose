@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { CalendarDays, MapPin, Phone, Stethoscope } from 'lucide-react'
 import clsx from 'clsx'
 import styles from '@/components/screening/Screening.module.css'
+import { ExplainFold } from '@/components/readings/ReadingExplainer'
 import Button from '@/components/ui/Button'
 import useAuth from '@/hooks/useAuth'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
@@ -17,11 +18,12 @@ const tone = (flags, prefix) => {
   return f.some((x) => URGENT.includes(x) || x.endsWith('High') || x === 'bmiObese') ? styles.alert : styles.watch
 }
 
-function Results({ s }) {
+function Results({ s, userId }) {
   const { t } = useTranslation('member')
   const r = s.results
   const flags = s.flags ?? []
   const bmi = bmiOf(r)
+  const at = s.recordedAt ?? `${s.date}T12:00:00`
   return (
     <>
       <dl className={styles.values}>
@@ -72,6 +74,14 @@ function Results({ s }) {
         <p className={styles.allGood}>{t('screening.allGood')}</p>
       )}
       {r.notes && <p className={styles.note}>{t('screening.clinicNote', { note: r.notes })}</p>}
+      <div className={styles.explained}>
+        {r.systolic != null && r.diastolic != null && (
+          <ExplainFold kind="bp" input={{ systolic: r.systolic, diastolic: r.diastolic }} userId={userId} at={at} />
+        )}
+        {r.sugar != null && <ExplainFold kind="sugar" input={{ sugar: r.sugar, context: r.sugarType ?? 'random' }} userId={userId} at={at} />}
+        {bmi != null && <ExplainFold kind="bmi" input={{ weightKg: r.weightKg, heightCm: r.heightCm }} userId={userId} at={at} />}
+        {r.waistCm != null && r.heightCm != null && <ExplainFold kind="waist" input={{ waistCm: r.waistCm, heightCm: r.heightCm }} userId={userId} at={at} />}
+      </div>
     </>
   )
 }
@@ -181,7 +191,7 @@ export default function MyScreeningsPage() {
                 </div>
               </div>
               <Referral s={s} />
-              <Results s={s} />
+              <Results s={s} userId={user.id} />
             </div>
           ))}
           <p className={styles.note}>{t('screening.resultsNote')}</p>

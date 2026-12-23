@@ -28,6 +28,11 @@ export const SERVICES = [
   { key: 'shop', to: '/shop', words: 'shop market buy order groceries foodstuff delivery basket meal pack' },
   { key: 'orders', to: '/orders', words: 'my orders delivery track order status' },
   { key: 'calculators', to: '/health/calculators', words: 'bmi calculator weight height calories water body fat waist' },
+  {
+    key: 'numbers',
+    to: '/health/numbers',
+    words: 'understand my numbers reading explain meaning blood pressure bp sugar glucose bmi waist pulse heart rate weight result normal high low worried',
+  },
   { key: 'goals', to: '/health/goals', words: 'goals target lose weight steps reminders progress' },
   { key: 'records', to: '/health/records', words: 'records lab results documents upload report test result prescription' },
   { key: 'carePlans', to: '/care/plans', words: 'care plan follow up advice from doctor dietitian tasks' },

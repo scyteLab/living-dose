@@ -116,5 +116,9 @@
     "top": "Na your top number ({{sys}}) high here.",
     "bottom": "Na your bottom number ({{dia}}) high here, even though the top one ({{sys}}) dey okay. If any number high, e count.",
     "both": "Both numbers high."
+  },
+  "explained": {
+    "title": "Your readings today, we explain am",
+    "more": "Explain more readings and see your former ones"
   }
 }

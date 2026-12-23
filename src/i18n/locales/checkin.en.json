@@ -116,5 +116,9 @@
     "top": "Here it’s your top number ({{sys}}) that’s high.",
     "bottom": "Here it’s your bottom number ({{dia}}) that’s high, even though the top one ({{sys}}) is fine. Either number being high counts.",
     "both": "Both numbers are high."
+  },
+  "explained": {
+    "title": "Your readings today, explained",
+    "more": "Explain more readings and see your history"
   }
 }

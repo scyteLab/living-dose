@@ -742,3 +742,8 @@
     animation: none;
   }
 }
+
+/* "What does this mean?" fold-out inside a number card */
+.number > details {
+  margin-top: var(--space-2);
+}

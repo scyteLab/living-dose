@@ -209,6 +209,10 @@
         "title": "Health calculators",
         "body": "BMI, calories, water, body fat and the weight wey fit you."
       },
+      "numbers": {
+        "title": "Understand my numbers",
+        "body": "Type any reading and see wetin e mean, calm and for simple words."
+      },
       "goals": {
         "title": "Health goals",
         "body": "Set target and time, follow am and get reminder."

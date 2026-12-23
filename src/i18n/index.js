@@ -21,6 +21,7 @@ import shuttleEn from './locales/shuttle.en.json'
 import simpleEn from './locales/simple.en.json'
 import checkinEn from './locales/checkin.en.json'
 import familyEn from './locales/family.en.json'
+import numbersEn from './locales/numbers.en.json'
 import pushEn from './locales/push.en.json'
 import memberEn from './locales/member.en.json'
 
@@ -59,6 +60,7 @@ i18n.use(initReactI18next).init({
       simple: simpleEn,
       checkin: checkinEn,
       family: familyEn,
+      numbers: numbersEn,
       push: pushEn,
       member: memberEn,
     },

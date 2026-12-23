@@ -590,6 +590,10 @@
         "title": "Health calculators",
         "body": "BMI, calories, water and body fat"
       },
+      "numbers": {
+        "title": "Understand my numbers",
+        "body": "Blood pressure, sugar, BMI and more, explained for simple words"
+      },
       "goals": {
         "title": "Health goals",
         "body": "Set target and follow am"

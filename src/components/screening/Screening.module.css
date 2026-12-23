@@ -216,3 +216,10 @@
   color: var(--moss);
   line-height: 1.5;
 }
+
+/* "What does this mean?" fold-outs under screening results */
+.explained {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}

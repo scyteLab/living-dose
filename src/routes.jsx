@@ -17,6 +17,7 @@ const WellnessHub = lazy(() => import('@/pages/my/WellnessHub'))
 const ProgressPage = lazy(() => import('@/pages/my/ProgressPage'))
 const WalletPage = lazy(() => import('@/pages/my/WalletPage'))
 const CalculatorsPage = lazy(() => import('@/pages/my/CalculatorsPage'))
+const NumbersPage = lazy(() => import('@/pages/my/NumbersPage'))
 const GoalsPage = lazy(() => import('@/pages/my/GoalsPage'))
 const FoodDiaryPage = lazy(() => import('@/pages/my/FoodDiaryPage'))
 const AssistantPage = lazy(() => import('@/pages/my/AssistantPage'))
@@ -124,6 +125,14 @@ export const routes = [
         element: (
           <RequireAuth>
             <CalculatorsPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'health/numbers',
+        element: (
+          <RequireAuth>
+            <NumbersPage />
           </RequireAuth>
         ),
       },

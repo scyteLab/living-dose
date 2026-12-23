@@ -209,6 +209,10 @@
         "title": "Health calculators",
         "body": "BMI, calories, water, body fat and ideal weight."
       },
+      "numbers": {
+        "title": "Understand my numbers",
+        "body": "Type in any reading and see what it means, calmly and in plain words."
+      },
       "goals": {
         "title": "Health goals",
         "body": "Set a target and a timeline, track it and get reminders."
