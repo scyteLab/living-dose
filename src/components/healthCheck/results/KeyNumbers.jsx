@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Tag from '@/components/ui/Tag'
+import { bpDriver } from '@/lib/healthCheck/scoring'
 import { GuidelineScale } from '@/components/healthCheck/Controls'
 import {
   BMI_TONE,
@@ -77,7 +78,22 @@ export default function KeyNumbers({ measures: m }) {
           unit={m.bpCategory ? 'mmHg' : null}
           tag={m.bpCategory && <Tag tone={BP_TONE[m.bpCategory]}>{t(`categories.bp.${m.bpCategory}`)}</Tag>}
           scale={m.bpCategory && <GuidelineScale segments={bpSegments(t)} markerPct={bpPct(m.systolic, m.diastolic)} />}
-          note={m.bpCategory ? t(`results.numbers.bp.notes.${m.bpCategory}`) : t('results.numbers.bp.missing')}
+          note={
+            m.bpCategory ? (
+              <>
+                {t(`results.numbers.bp.notes.${m.bpCategory}`)}{' '}
+                {bpDriver(m.systolic, m.diastolic)
+                  ? t(`bpExplain.${bpDriver(m.systolic, m.diastolic)}`, {
+                      sys: m.systolic,
+                      dia: m.diastolic,
+                      range: t(`categories.bp.${m.bpCategory}`).toLowerCase(),
+                    })
+                  : ''}
+              </>
+            ) : (
+              t('results.numbers.bp.missing')
+            )
+          }
           source={t('results.numbers.bp.source')}
         />
         <NumberCard

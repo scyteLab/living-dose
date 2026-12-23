@@ -51,8 +51,25 @@ export function bpCategory(systolic, diastolic) {
   return 'normal'
 }
 
-export const isBpCrisis = (history = {}) =>
-  !history.bpUnknown && bpCategory(num(history.systolic), num(history.diastolic)) === 'crisis'
+const BP_RANK = ['normal', 'highNormal', 'grade1', 'grade2', 'crisis']
+const sysCategory = (s) => (s >= 180 ? 'crisis' : s >= 160 ? 'grade2' : s >= 140 ? 'grade1' : s >= 130 ? 'highNormal' : 'normal')
+const diaCategory = (d) => (d >= 110 ? 'crisis' : d >= 100 ? 'grade2' : d >= 90 ? 'grade1' : d >= 85 ? 'highNormal' : 'normal')
+
+/**
+ * Which number puts a reading in its range: 'top' (systolic), 'bottom' (diastolic), 'both',
+ * or null when the reading is normal. Either number on its own can make a reading high,
+ * so 110/95 is high because of the bottom number.
+ */
+export function bpDriver(systolic, diastolic) {
+  if (systolic == null || diastolic == null) return null
+  const top = BP_RANK.indexOf(sysCategory(systolic))
+  const bottom = BP_RANK.indexOf(diaCategory(diastolic))
+  if (top === 0 && bottom === 0) return null
+  if (top === bottom) return 'both'
+  return top > bottom ? 'top' : 'bottom'
+}
+
+export const isBpCrisis = (history = {}) => !history.bpUnknown && bpCategory(num(history.systolic), num(history.diastolic)) === 'crisis'
 
 /** FINDRISC bands with the published 10-year risk. */
 export const FINDRISC_BANDS = [
@@ -195,7 +212,12 @@ function guidelines(answers, measures) {
       progress: clamp((activity.minutes / 150) * 100),
     },
     { id: 'strength', you: activity.strengthDays, status: activity.strengthDays >= 2 ? 'meets' : 'below', progress: [0, 50, 100, 100][activity.strengthDays] },
-    { id: 'drinks', you: eating.drinks, status: eating.drinks <= 0 ? 'meets' : eating.drinks === 1 ? 'check' : 'above', progress: [100, 65, 30, 10][eating.drinks] },
+    {
+      id: 'drinks',
+      you: eating.drinks,
+      status: eating.drinks <= 0 ? 'meets' : eating.drinks === 1 ? 'check' : 'above',
+      progress: [100, 65, 30, 10][eating.drinks],
+    },
     { id: 'salt', you: eating.cubes, status: eating.cubes <= 1 ? 'meets' : 'check', progress: [100, 80, 50, 20][eating.cubes] },
     {
       id: 'sleep',
@@ -207,7 +229,12 @@ function guidelines(answers, measures) {
       id: 'habits',
       you: { tobacco: habits.tobacco, alcohol: habits.alcohol },
       status: habits.tobacco === 2 || habits.alcohol >= 2 ? 'above' : 'meets',
-      progress: Math.round(weighted([[TOBACCO[habits.tobacco], 0.6], [ALCOHOL[habits.alcohol], 0.4]])),
+      progress: Math.round(
+        weighted([
+          [TOBACCO[habits.tobacco], 0.6],
+          [ALCOHOL[habits.alcohol], 0.4],
+        ]),
+      ),
     },
   ]
   if (measures.pregnant) return rows.filter((r) => r.id !== 'strength')

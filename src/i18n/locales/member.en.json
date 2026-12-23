@@ -173,8 +173,8 @@
     "seeResults": "See results",
     "lastCheck": "Last health check: {{date}}",
     "dueNow": "Your next health check is due now.",
-    "dueIn_one": "Next health check in 1 day.",
-    "dueIn_other": "Next health check in {{count}} days.",
+    "dueIn_one": "We’ll remind you in {{count}} day. Retake any time.",
+    "dueIn_other": "We’ll remind you in {{count}} days. Retake any time.",
     "noScore": "Take the 5-minute health check to get your Living Score: a simple number for how you're doing, and what to work on first.",
     "startCheck": "Start health check",
     "readingsTitle": "Latest readings",
@@ -494,14 +494,16 @@
       }
     },
     "waist": {
-      "name": "Waist check",
-      "what": "Keep your waist to less than half your height. It's one of the best signs of heart health.",
+      "name": "Waist-to-height check",
+      "what": "Compares your waist with your height. Fat around the belly is linked to diabetes and heart disease, even when your weight looks fine, so this is a quick extra check. Healthy: your waist is less than half your height.",
       "resultLabel": "Waist to height",
       "explain": {
         "healthy": "Your waist is less than half your height. That's healthy.",
         "raised": "Your waist is a little more than half your height. Aim for under {{aim}} cm.",
         "high": "Your waist is well over half your height, which raises heart and diabetes risk. Aim for under {{aim}} cm."
-      }
+      },
+      "howTo": "Use a soft tape measure on bare skin. Breathe out normally, then measure around your belly at the level of your belly button. Keep the tape level and snug, not tight. Use your height in centimetres.",
+      "meaning": "Your waist is {{pct}}% of your height (a ratio of {{ratio}}). Under 50% (0.5) is healthy; 50% to 60% is raised; over 60% is high."
     },
     "bands": {
       "bmi": {

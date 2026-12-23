@@ -11,7 +11,7 @@ import HistorySection, { HistoryLive } from '@/components/healthCheck/sections/H
 import useDocumentTitle from '@/hooks/useDocumentTitle'
 import useHealthCheck from '@/hooks/useHealthCheck'
 import { isBpCrisis } from '@/lib/healthCheck/scoring'
-import { SECTION_IDS, firstIncomplete, isSectionComplete } from '@/lib/healthCheck/sections'
+import { SECTION_IDS, firstIncomplete, isSectionComplete, missingParts } from '@/lib/healthCheck/sections'
 
 const SECTIONS = {
   about: { Form: AboutSection },
@@ -57,6 +57,7 @@ export default function HealthCheckSection() {
       onBack={goBack}
       onContinue={goNext}
       canContinue={isSectionComplete(sectionId, answers)}
+      missing={missingParts(sectionId, answers)}
       continueLabel={last ? t('seeResults') : undefined}
     >
       <Form />

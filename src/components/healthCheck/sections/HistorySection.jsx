@@ -4,7 +4,7 @@ import { ArrowRight, TriangleAlert } from 'lucide-react'
 import Tag from '@/components/ui/Tag'
 import useHealthCheck from '@/hooks/useHealthCheck'
 import { BP_TONE } from '@/lib/healthCheck/display'
-import { bpCategory } from '@/lib/healthCheck/scoring'
+import { bpCategory, bpDriver } from '@/lib/healthCheck/scoring'
 import { CONDITIONS, validBp } from '@/lib/healthCheck/sections'
 import { ChoiceGroup, LiveCard, MultiChoice, NumberField } from '../Controls'
 import styles from './Sections.module.css'
@@ -46,11 +46,27 @@ export default function HistorySection() {
         </legend>
         {!h.bpUnknown && (
           <div className={styles.bpRow}>
-            <NumberField label={t('history.bpTop')} unit={t('history.bpUnit')} value={h.systolic} onChange={digits('systolic')} placeholder="120" inputMode="numeric" maxLength={3} />
+            <NumberField
+              label={t('history.bpTop')}
+              unit={t('history.bpUnit')}
+              value={h.systolic}
+              onChange={digits('systolic')}
+              placeholder="120"
+              inputMode="numeric"
+              maxLength={3}
+            />
             <span className={styles.slash} aria-hidden="true">
               /
             </span>
-            <NumberField label={t('history.bpBottom')} unit={t('history.bpUnit')} value={h.diastolic} onChange={digits('diastolic')} placeholder="80" inputMode="numeric" maxLength={3} />
+            <NumberField
+              label={t('history.bpBottom')}
+              unit={t('history.bpUnit')}
+              value={h.diastolic}
+              onChange={digits('diastolic')}
+              placeholder="80"
+              inputMode="numeric"
+              maxLength={3}
+            />
           </div>
         )}
         <label className={styles.checkLine}>
@@ -90,6 +106,18 @@ export default function HistorySection() {
   )
 }
 
+/** Says which of the two numbers makes a reading high, e.g. 110/95 is high because of the 95. */
+export function BpExplain({ systolic, diastolic, category }) {
+  const { t } = useTranslation('healthCheck')
+  const driver = bpDriver(systolic, diastolic)
+  if (!driver) return <p className={styles.bpExplain}>{t('bpExplain.normal')}</p>
+  return (
+    <p className={styles.bpExplain}>
+      {t(`bpExplain.${driver}`, { sys: systolic, dia: diastolic, range: t(`categories.bp.${category}`).toLowerCase() })} {t('bpExplain.what')}
+    </p>
+  )
+}
+
 export function HistoryLive() {
   const { t } = useTranslation('healthCheck')
   const { answers } = useHealthCheck()
@@ -106,6 +134,7 @@ export function HistoryLive() {
             <small> mmHg</small>
           </p>
           <Tag tone={BP_TONE[cat]}>{t(`categories.bp.${cat}`)}</Tag>
+          <BpExplain systolic={parseInt(h.systolic, 10)} diastolic={parseInt(h.diastolic, 10)} category={cat} />
         </>
       ) : (
         <p className={styles.liveEmpty}>{t('history.liveBpEmpty')}</p>

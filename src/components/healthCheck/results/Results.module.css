@@ -442,10 +442,16 @@
   border-radius: var(--radius-pill);
 }
 
-.fill_meets { background: var(--leaf); }
+.fill_meets {
+  background: var(--leaf);
+}
 .fill_below,
-.fill_above { background: var(--ember); }
-.fill_check { background: var(--sky); }
+.fill_above {
+  background: var(--ember);
+}
+.fill_check {
+  background: var(--sky);
+}
 
 .sideCards {
   display: grid;
@@ -557,8 +563,14 @@
   height: 48px;
   border-radius: 16px;
 }
-.sky  { background: var(--sky-tint);  color: var(--sky-deep); }
-.leaf { background: var(--leaf-tint); color: var(--leaf-deep); }
+.sky {
+  background: var(--sky-tint);
+  color: var(--sky-deep);
+}
+.leaf {
+  background: var(--leaf-tint);
+  color: var(--leaf-deep);
+}
 
 .nextTitle {
   font-family: var(--font-display);
@@ -623,11 +635,19 @@
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes grow {
-  from { width: 0; }
+  from {
+    width: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,7 +11,8 @@ import { supabase } from '@/lib/supabase'
 
 export const FEELINGS = ['great', 'good', 'okay', 'unwell', 'bad']
 export const SLEEP = ['good', 'okay', 'poor']
-export const SYMPTOMS = ['headache', 'dizzy', 'tired', 'fever', 'cough', 'stomach', 'bodyPain', 'chestPain', 'breathless']
+export const SYMPTOMS = ['headache', 'dizzy', 'tired', 'fever', 'cough', 'stomach', 'bodyPain', 'chestPain', 'breathless', 'other']
+export const OTHER_MAX = 120
 export const FULL_CHECK_EVERY_DAYS = 28 // matches the health check's 4-week reminder
 
 const key = (userId) => `ld.checkins.${userId}`
@@ -52,6 +53,12 @@ export function cleanCheckin(input, now = new Date()) {
     note: String(input.note ?? '')
       .trim()
       .slice(0, 300),
+    // "Something else" in question 3: what the person typed, when it isn't on the list
+    other: (input.symptoms ?? []).includes('other')
+      ? String(input.other ?? '')
+          .trim()
+          .slice(0, OTHER_MAX)
+      : '',
   }
   return { ...entry, flags: flagsFor(entry) }
 }
@@ -134,10 +141,18 @@ const toRow = (userId, c) => ({
   systolic: c.bp?.systolic ?? null,
   diastolic: c.bp?.diastolic ?? null,
   sugar_mgdl: c.sugar,
-  note: c.note || null,
+  // The server keeps "something else" on the first line of the note, marked so it can be read back
+  note: [c.other ? `${OTHER_MARK}${c.other}` : '', c.note].filter(Boolean).join('\n') || null,
   flags: c.flags,
   updated_at: c.at,
 })
+
+const OTHER_MARK = '[Other] '
+const splitNote = (note = '') => {
+  if (!note.startsWith(OTHER_MARK)) return { other: '', note }
+  const [first, ...rest] = note.split('\n')
+  return { other: first.slice(OTHER_MARK.length), note: rest.join('\n') }
+}
 
 export const fromRow = (r) => ({
   date: r.day,
@@ -147,7 +162,7 @@ export const fromRow = (r) => ({
   symptoms: r.symptoms ?? [],
   bp: r.systolic && r.diastolic ? { systolic: r.systolic, diastolic: r.diastolic } : null,
   sugar: r.sugar_mgdl ?? null,
-  note: r.note ?? '',
+  ...splitNote(r.note ?? ''),
   flags: r.flags ?? [],
 })
 

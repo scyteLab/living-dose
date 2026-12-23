@@ -17,14 +17,7 @@ export function ChoiceGroup({ legend, help, options, value, onChange, columns })
       <div className={styles.choices} style={{ '--cols': columns ?? options.length }}>
         {options.map((o) => (
           <label key={o.value} className={clsx(styles.choice, value === o.value && styles.choiceOn)}>
-            <input
-              type="radio"
-              className={styles.hiddenInput}
-              name={name}
-              value={o.value}
-              checked={value === o.value}
-              onChange={() => onChange(o.value)}
-            />
+            <input type="radio" className={styles.hiddenInput} name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
             <span>{o.label}</span>
           </label>
         ))}

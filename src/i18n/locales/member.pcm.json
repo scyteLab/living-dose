@@ -173,8 +173,8 @@
     "seeResults": "See result",
     "lastCheck": "Last health check: {{date}}",
     "dueNow": "Time don reach for your next health check.",
-    "dueIn_one": "Next health check go reach in 1 day.",
-    "dueIn_other": "Next health check go reach in {{count}} days.",
+    "dueIn_one": "We go remind you in {{count}} day. You fit do am again any time.",
+    "dueIn_other": "We go remind you in {{count}} days. You fit do am again any time.",
     "noScore": "Do the 5-minute health check make you get your Living Score: one simple number wey show how you dey, and wetin to work on first.",
     "startCheck": "Start health check",
     "readingsTitle": "Your last readings",
@@ -494,14 +494,16 @@
       }
     },
     "waist": {
-      "name": "Waist check",
-      "what": "Make your waist no pass half of your height. Na one of the best sign of heart health.",
-      "resultLabel": "Waist and height",
+      "name": "Waist-to-height check",
+      "what": "E dey compare your waist with your height. Fat for belle dey bring diabetes and heart wahala, even if your weight look okay, so na quick extra check. Healthy: your waist no reach half of your height.",
+      "resultLabel": "Waist to height",
       "explain": {
         "healthy": "Your waist no reach half of your height. E healthy.",
         "raised": "Your waist pass half of your height small. Try make am under {{aim}} cm.",
         "high": "Your waist pass half of your height well well, and e dey increase heart and diabetes risk. Try make am under {{aim}} cm."
-      }
+      },
+      "howTo": "Use soft tape for your bare body. Breathe out normal, then measure round your belle for the level of your navel. Keep the tape straight, no too tight. Use your height for centimetres.",
+      "meaning": "Your waist na {{pct}}% of your height (ratio {{ratio}}). Under 50% (0.5) dey healthy; 50% to 60% don rise; pass 60% e high."
     },
     "bands": {
       "bmi": {

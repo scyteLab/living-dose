@@ -50,13 +50,7 @@ export default function BodySection() {
       )}
 
       <div className={styles.card}>
-        <NumberField
-          label={t('body.waist')}
-          labelExtra={t('body.waistOptional')}
-          unit={metric ? 'cm' : 'in'}
-          value={body.waist}
-          onChange={set('waist')}
-        />
+        <NumberField label={t('body.waist')} labelExtra={t('body.waistOptional')} unit={metric ? 'cm' : 'in'} value={body.waist} onChange={set('waist')} />
         <p className={styles.tip}>
           <Ruler size={16} strokeWidth={2} aria-hidden="true" />
           {t('body.waistHow')}

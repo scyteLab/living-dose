@@ -132,3 +132,18 @@ describe('sections', () => {
     expect(firstIncomplete({ ...adaeze, habits: {} })).toBe('habits')
   })
 })
+
+describe('which blood pressure number is high', async () => {
+  const { bpCategory, bpDriver } = await import('./scoring')
+  it('explains 110/95: the bottom number makes it high', () => {
+    expect(bpCategory(110, 95)).toBe('grade1')
+    expect(bpDriver(110, 95)).toBe('bottom')
+  })
+  it('knows when it is the top number, both, or neither', () => {
+    expect(bpDriver(150, 80)).toBe('top')
+    expect(bpDriver(145, 92)).toBe('both')
+    expect(bpDriver(165, 92)).toBe('top')
+    expect(bpDriver(118, 76)).toBe(null)
+    expect(bpDriver(null, 80)).toBe(null)
+  })
+})

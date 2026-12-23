@@ -205,7 +205,28 @@
       "short": "E no reach wetin dem recommend",
       "healthy": "E dey healthy range",
       "long": "E pass normal"
-    }
+    },
+    "level": "How active you dey for normal day?",
+    "levelHelp": "Count anything wey dey make you breathe fast small, for work, for house or for road.",
+    "levels": {
+      "sitting": {
+        "title": "I dey sit down most of the day",
+        "examples": "Office work, driving, siddon for shop or for house; small waka."
+      },
+      "light": {
+        "title": "I dey waka or move small most days",
+        "examples": "Short waka, light house work, stand for work part of the day."
+      },
+      "moderate": {
+        "title": "Like 30 minutes of quick waka or work every day",
+        "examples": "Trek go work or bus stop, sweep, dance, market trading, bicycle."
+      },
+      "active": {
+        "title": "Hard work or exercise for one hour or more most days",
+        "examples": "Farm work, building site, carry load, football, gym or long waka every day."
+      }
+    },
+    "exactToggle": "I know my exact active minutes for one week"
   },
   "habits": {
     "questions": {
@@ -265,7 +286,7 @@
       "none": "None of these"
     },
     "bpTitle": "Your last blood pressure (BP)",
-    "bpOptional": "(if you know am)",
+    "bpOptional": "(you fit leave am empty if you no know am)",
     "bpTop": "Top number",
     "bpBottom": "Down number",
     "bpUnit": "mmHg",
@@ -640,5 +661,13 @@
     "typo": "I type am wrong, make I go back",
     "continue": "I dey feel fine, show my result"
   },
-  "incomplete": "Abeg answer every question for this part make you continue."
+  "incomplete": "Abeg answer every question for this part make you continue.",
+  "stillToAnswer": "Remain to answer: {{list}}",
+  "bpExplain": {
+    "normal": "Both numbers dey for healthy range.",
+    "top": "Na your top number ({{sys}}) put am for {{range}} range; your bottom number ({{dia}}) dey okay.",
+    "bottom": "Na your bottom number ({{dia}}) put am for {{range}} range, even though your top number ({{sys}}) dey okay.",
+    "both": "Both numbers ({{sys}} and {{dia}}) dey for {{range}} range.",
+    "what": "Top number na the pressure when your heart beat; bottom number na the pressure between beats. If any one of dem high, the reading don high."
+  }
 }

@@ -205,7 +205,28 @@
       "short": "Less than recommended",
       "healthy": "In the healthy range",
       "long": "More than usual"
-    }
+    },
+    "level": "How active are you on a normal day?",
+    "levelHelp": "Count anything that makes you breathe a little faster, at work, at home or on the way.",
+    "levels": {
+      "sitting": {
+        "title": "I sit most of the day",
+        "examples": "Office work, driving, sitting at a shop or at home; little walking."
+      },
+      "light": {
+        "title": "I walk or move a little most days",
+        "examples": "Short walks, light housework, standing at work for part of the day."
+      },
+      "moderate": {
+        "title": "About 30 minutes of brisk activity every day",
+        "examples": "Walking or trekking to work or the bus stop, sweeping, dancing, market trading, cycling."
+      },
+      "active": {
+        "title": "Physical work or exercise for an hour or more most days",
+        "examples": "Farm work, building sites, carrying loads, football, the gym or a long daily walk."
+      }
+    },
+    "exactToggle": "I know my exact active minutes a week"
   },
   "habits": {
     "questions": {
@@ -265,7 +286,7 @@
       "none": "None of these"
     },
     "bpTitle": "Your latest blood pressure",
-    "bpOptional": "(if you know it)",
+    "bpOptional": "(optional: leave blank if you don’t know it)",
     "bpTop": "Top number",
     "bpBottom": "Bottom number",
     "bpUnit": "mmHg",
@@ -640,5 +661,13 @@
     "typo": "I typed it wrongly, go back",
     "continue": "I feel well, show my results"
   },
-  "incomplete": "Please answer every question in this section to continue."
+  "incomplete": "Please answer every question in this section to continue.",
+  "stillToAnswer": "Still to answer: {{list}}",
+  "bpExplain": {
+    "normal": "Both numbers are in the healthy range.",
+    "top": "Your top number ({{sys}}) is what puts this in the {{range}} range; your bottom number ({{dia}}) is fine.",
+    "bottom": "Your bottom number ({{dia}}) is what puts this in the {{range}} range, even though your top number ({{sys}}) is fine.",
+    "both": "Both numbers ({{sys}} and {{dia}}) are in the {{range}} range.",
+    "what": "The top number is the pressure when your heart beats; the bottom number is the pressure between beats. If either one is high, the reading counts as high."
+  }
 }

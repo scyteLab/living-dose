@@ -3,9 +3,19 @@
   "title": "How are you today?",
   "lead": "One minute, four questions. Your answers help you and your doctor see how you're doing over time.",
   "feelingQ": "How do you feel today?",
-  "feelings": { "great": "Great", "good": "Good", "okay": "Okay", "unwell": "Unwell", "bad": "Very bad" },
+  "feelings": {
+    "great": "Great",
+    "good": "Good",
+    "okay": "Okay",
+    "unwell": "Unwell",
+    "bad": "Very bad"
+  },
   "sleepQ": "How did you sleep last night?",
-  "sleepOptions": { "good": "Well", "okay": "Okay", "poor": "Badly" },
+  "sleepOptions": {
+    "good": "Well",
+    "okay": "Okay",
+    "poor": "Badly"
+  },
   "symptomsQ": "Is anything bothering you?",
   "symptomsHint": "Tap all that apply.",
   "none": "Nothing",
@@ -18,7 +28,8 @@
     "stomach": "Stomach trouble",
     "bodyPain": "Body pain",
     "chestPain": "Chest pain",
-    "breathless": "Hard to breathe"
+    "breathless": "Hard to breathe",
+    "other": "Something else"
   },
   "measureQ": "Did you measure anything today?",
   "measureHint": "Optional. Only if you have a machine at home or checked at a pharmacy.",
@@ -45,7 +56,12 @@
     "edit": "Change today's answers",
     "home": "Back to home"
   },
-  "days": { "done": "Checked in", "missed": "Missed", "today": "Today", "future": "Coming up" },
+  "days": {
+    "done": "Checked in",
+    "missed": "Missed",
+    "today": "Today",
+    "future": "Coming up"
+  },
   "urgent": {
     "title": "Please get help now",
     "chestPain": "Chest pain can be serious.",
@@ -67,11 +83,11 @@
   },
   "fullCheck": {
     "never": "Take your full health check to get your Living Score.",
-    "due": "It's time for your monthly health check. It takes about 5 minutes and updates your Living Score.",
-    "soon_one": "Your monthly health check is due in {{count}} day.",
-    "soon_other": "Your monthly health check is due in {{count}} days.",
+    "due": "Time for your health check. It takes about 5 minutes and updates your Living Score. You can retake it any time.",
+    "soon_one": "We’ll remind you about your health check in {{count}} day. You can retake it any time.",
+    "soon_other": "We’ll remind you about your health check in {{count}} days. You can retake it any time.",
     "start": "Take the health check",
-    "title": "Monthly health check"
+    "title": "Health check"
   },
   "scores": {
     "title": "Your Living Score over time",
@@ -93,5 +109,12 @@
   "simple": {
     "todo": "How are you today? Tap here",
     "done": "You checked your health today"
+  },
+  "otherLabel": "What’s bothering you?",
+  "otherPlaceholder": "e.g. swollen feet, poor appetite",
+  "bpWhich": {
+    "top": "Here it’s your top number ({{sys}}) that’s high.",
+    "bottom": "Here it’s your bottom number ({{dia}}) that’s high, even though the top one ({{sys}}) is fine. Either number being high counts.",
+    "both": "Both numbers are high."
   }
 }

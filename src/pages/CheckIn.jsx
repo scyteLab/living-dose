@@ -9,13 +9,14 @@ import Button from '@/components/ui/Button'
 import useAuth from '@/hooks/useAuth'
 import useCheckins from '@/hooks/useCheckins'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
-import { FEELINGS, SLEEP, SYMPTOMS, fullCheckStatus, isUrgent, unwellStreak, weekDots } from '@/lib/checkin/checkins'
+import { bpDriver } from '@/lib/healthCheck/scoring'
+import { FEELINGS, SLEEP, SYMPTOMS, fullCheckStatus, isUrgent, unwellStreak, weekDots, OTHER_MAX } from '@/lib/checkin/checkins'
 import { loadLatestResult, loadScoreHistory } from '@/lib/healthCheck/storage'
 import { alertFamily } from '@/lib/push/push'
 import { formatLocale } from '@/i18n'
 
 const WARN = new Set(['chestPain', 'breathless'])
-const EMPTY = { feeling: null, sleep: null, symptoms: [], systolic: '', diastolic: '', sugar: '', note: '' }
+const EMPTY = { feeling: null, sleep: null, symptoms: [], systolic: '', diastolic: '', sugar: '', note: '', other: '' }
 
 const fromEntry = (c) =>
   c
@@ -27,6 +28,7 @@ const fromEntry = (c) =>
         diastolic: c.bp?.diastolic ?? '',
         sugar: c.sugar ?? '',
         note: c.note ?? '',
+        other: c.other ?? '',
       }
     : EMPTY
 
@@ -160,6 +162,19 @@ export default function CheckIn() {
               </button>
             ))}
           </div>
+          {form.symptoms.includes('other') && (
+            <label className={styles.otherBox}>
+              <span className={styles.label}>{t('otherLabel')}</span>
+              <input
+                className={styles.input}
+                value={form.other}
+                maxLength={OTHER_MAX}
+                autoFocus
+                placeholder={t('otherPlaceholder')}
+                onChange={(e) => set({ other: e.target.value })}
+              />
+            </label>
+          )}
         </fieldset>
 
         <details className={styles.measure} open={Boolean(form.systolic || form.sugar)}>
@@ -295,7 +310,12 @@ export default function CheckIn() {
         <section className={styles.panel}>
           <ul className={styles.adviceList}>
             {advice.map((k) => (
-              <li key={k}>{t(`advice.${k}`)}</li>
+              <li key={k}>
+                {t(`advice.${k}`)}
+                {k === 'bpHigh' && todays.bp && bpDriver(todays.bp.systolic, todays.bp.diastolic) && (
+                  <> {t(`bpWhich.${bpDriver(todays.bp.systolic, todays.bp.diastolic)}`, { sys: todays.bp.systolic, dia: todays.bp.diastolic })}</>
+                )}
+              </li>
             ))}
           </ul>
           <Button to="/care" variant="outline" size="sm" className={styles.submit}>
@@ -342,7 +362,7 @@ export default function CheckIn() {
               <span className={styles.small}>
                 {[
                   c.sleep && `${SLEEP_EMOJI[c.sleep]} ${t(`sleepOptions.${c.sleep}`)}`,
-                  c.symptoms.length ? c.symptoms.map((s) => t(`symptoms.${s}`)).join(', ') : t('none'),
+                  c.symptoms.length ? c.symptoms.map((s) => (s === 'other' && c.other ? c.other : t(`symptoms.${s}`))).join(', ') : t('none'),
                   c.bp && `BP ${c.bp.systolic}/${c.bp.diastolic}`,
                   c.sugar && `${c.sugar} mg/dL`,
                 ]

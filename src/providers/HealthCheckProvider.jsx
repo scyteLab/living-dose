@@ -4,7 +4,7 @@ import { HealthCheckContext } from '@/context/HealthCheckContext'
 import useAuth from '@/hooks/useAuth'
 import { clearDraft, loadDraft, saveDraft } from '@/lib/healthCheck/storage'
 
-const EMPTY = { about: {}, body: { unit: 'metric' }, eating: {}, activity: { minutes: 0, sleepHours: 7 }, habits: {}, mind: {}, history: { conditions: [] } }
+const EMPTY = { about: {}, body: { unit: 'metric' }, eating: {}, activity: { sleepHours: 7 }, habits: {}, mind: {}, history: { conditions: [] } }
 
 /**
  * Holds the answers while someone moves through the health check.

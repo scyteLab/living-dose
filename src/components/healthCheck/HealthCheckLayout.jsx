@@ -17,7 +17,7 @@ import styles from './HealthCheckLayout.module.css'
  *   right (desktop): live result and "Why we ask"
  * On smaller screens the side columns fold into the page.
  */
-export default function HealthCheckLayout({ sectionId, live, onBack, onContinue, canContinue, continueLabel, busy, children }) {
+export default function HealthCheckLayout({ sectionId, live, onBack, onContinue, canContinue, continueLabel, busy, missing = [], children }) {
   const { t } = useTranslation('healthCheck')
   const { answers, saveNow } = useHealthCheck()
   const index = SECTION_IDS.indexOf(sectionId)
@@ -48,14 +48,7 @@ export default function HealthCheckLayout({ sectionId, live, onBack, onContinue,
             <span>{t('title')}</span>
             <span className={styles.muted}>{t('progress', { pct })}</span>
           </div>
-          <div
-            className={styles.bar}
-            role="progressbar"
-            aria-label={t('title')}
-            aria-valuenow={pct}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
+          <div className={styles.bar} role="progressbar" aria-label={t('title')} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
             <span style={{ width: `${pct}%` }} />
           </div>
         </div>
@@ -140,7 +133,7 @@ export default function HealthCheckLayout({ sectionId, live, onBack, onContinue,
 
             {attempted && !canContinue && (
               <p className={styles.incomplete} role="alert">
-                {t('incomplete')}
+                {missing.length ? t('stillToAnswer', { list: missing.map((k) => t(k)).join(' · ') }) : t('incomplete')}
               </p>
             )}
 

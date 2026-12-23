@@ -494,3 +494,9 @@
     animation: none;
   }
 }
+
+.otherBox {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-3);
+}

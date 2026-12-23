@@ -3,9 +3,19 @@
   "title": "How you dey today?",
   "lead": "One minute, four questions. Wetin you answer go help you and your doctor see how your body dey over time.",
   "feelingQ": "How your body dey today?",
-  "feelings": { "great": "I dey kampe", "good": "I dey fine", "okay": "I dey manage", "unwell": "I no too well", "bad": "E bad well well" },
+  "feelings": {
+    "great": "I dey kampe",
+    "good": "I dey fine",
+    "okay": "I dey manage",
+    "unwell": "I no too well",
+    "bad": "E bad well well"
+  },
   "sleepQ": "How you sleep last night?",
-  "sleepOptions": { "good": "I sleep well", "okay": "E dey okay", "poor": "I no sleep well" },
+  "sleepOptions": {
+    "good": "I sleep well",
+    "okay": "E dey okay",
+    "poor": "I no sleep well"
+  },
   "symptomsQ": "Anything dey worry you?",
   "symptomsHint": "Press all the ones wey dey worry you.",
   "none": "Nothing",
@@ -18,7 +28,8 @@
     "stomach": "Belle dey worry me",
     "bodyPain": "Body pain",
     "chestPain": "Chest pain",
-    "breathless": "E hard to breathe"
+    "breathless": "E hard to breathe",
+    "other": "Another thing"
   },
   "measureQ": "You check anything today?",
   "measureHint": "E no compulsory. Na only if you get machine for house or you check for chemist.",
@@ -45,7 +56,12 @@
     "edit": "Change wetin I answer today",
     "home": "Go back home"
   },
-  "days": { "done": "You check in", "missed": "You miss am", "today": "Today", "future": "E never reach" },
+  "days": {
+    "done": "You check in",
+    "missed": "You miss am",
+    "today": "Today",
+    "future": "E never reach"
+  },
   "urgent": {
     "title": "Abeg find help now now",
     "chestPain": "Chest pain fit be serious matter.",
@@ -67,11 +83,11 @@
   },
   "fullCheck": {
     "never": "Do your full health check make you get your Living Score.",
-    "due": "E don reach time for your monthly health check. E go take about 5 minutes and e go update your Living Score.",
-    "soon_one": "Your monthly health check go reach in {{count}} day.",
-    "soon_other": "Your monthly health check go reach in {{count}} days.",
+    "due": "Time don reach for your health check. E go take like 5 minutes and e go update your Living Score. You fit do am again any time.",
+    "soon_one": "We go remind you about your health check in {{count}} day. You fit do am again any time.",
+    "soon_other": "We go remind you about your health check in {{count}} days. You fit do am again any time.",
     "start": "Do the health check",
-    "title": "Monthly health check"
+    "title": "Health check"
   },
   "scores": {
     "title": "How your Living Score don dey move",
@@ -93,5 +109,12 @@
   "simple": {
     "todo": "How you dey today? Press here",
     "done": "You don check your health today"
+  },
+  "otherLabel": "Wetin dey worry you?",
+  "otherPlaceholder": "e.g. leg swell, no appetite",
+  "bpWhich": {
+    "top": "Na your top number ({{sys}}) high here.",
+    "bottom": "Na your bottom number ({{dia}}) high here, even though the top one ({{sys}}) dey okay. If any number high, e count.",
+    "both": "Both numbers high."
   }
 }

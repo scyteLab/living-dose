@@ -211,6 +211,7 @@ function Result({ calc, r, values }) {
           count: r.glasses,
         })}
       </p>
+      {calc === 'waist' && <p className={styles.resultText}>{t('calc.waist.meaning', { ratio: r.value, pct: Math.round(r.value * 100) })}</p>}
       {action && (
         <Link to={action.to} className={styles.resultAction}>
           {action.label}
@@ -283,10 +284,10 @@ export default function CalculatorsPage() {
               />
             ))}
           </div>
-          {calc === 'bodyFat' && (
+          {(calc === 'bodyFat' || calc === 'waist') && (
             <p className={styles.measure}>
               <Ruler size={16} strokeWidth={2} aria-hidden="true" />
-              {t('calc.bodyFat.howTo')}
+              {t(`calc.${calc}.howTo`)}
             </p>
           )}
         </div>
