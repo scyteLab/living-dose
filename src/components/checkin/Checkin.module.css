@@ -500,3 +500,54 @@
   gap: 6px;
   margin-top: var(--space-3);
 }
+
+/* Blood sugar: the reading plus FBS / RBS, side by side on wider screens */
+.sugarBlock {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--oat);
+}
+.sugarType {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sugarTypes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.sugarTypeBtn {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  justify-items: start;
+  padding: var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sugarTypeBtn strong {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+.sugarTypeBtn span {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.sugarTypeBtn small {
+  color: var(--moss);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+.sugarTypeOn {
+  border-color: var(--leaf-deep);
+  background: var(--leaf-tint);
+}

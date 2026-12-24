@@ -13,6 +13,8 @@ export const FEELINGS = ['great', 'good', 'okay', 'unwell', 'bad']
 export const SLEEP = ['good', 'okay', 'poor']
 export const SYMPTOMS = ['headache', 'dizzy', 'tired', 'fever', 'cough', 'stomach', 'bodyPain', 'chestPain', 'breathless', 'other']
 export const OTHER_MAX = 120
+/** How a blood sugar reading was taken: FBS (fasting, overnight) or RBS (random, any time). */
+export const SUGAR_TYPES = ['fasting', 'random']
 export const FULL_CHECK_EVERY_DAYS = 28 // matches the health check's 4-week reminder
 
 const key = (userId) => `ld.checkins.${userId}`
@@ -50,6 +52,7 @@ export function cleanCheckin(input, now = new Date()) {
     symptoms,
     bp,
     sugar: int(input.sugar, 20, 600), // mg/dL
+    sugarType: int(input.sugar, 20, 600) == null ? null : SUGAR_TYPES.includes(input.sugarType) ? input.sugarType : 'random',
     note: String(input.note ?? '')
       .trim()
       .slice(0, 300),
@@ -66,6 +69,7 @@ export function cleanCheckin(input, now = new Date()) {
 /**
  * Things that need attention. 'urgent' flags mean "get help now".
  * Cut-offs: BP 180/110 (hypertensive crisis), sugar under 70 or 300 and over mg/dL.
+ * "High" sugar depends on the test: 126+ fasting (FBS), 200+ random (RBS).
  */
 export function flagsFor(c) {
   const flags = []
@@ -76,7 +80,7 @@ export function flagsFor(c) {
   if (c.bp && c.bp.systolic < 90 && c.symptoms?.includes('dizzy')) flags.push('bpLow')
   if (c.sugar != null && c.sugar < 70) flags.push('urgent:sugarLow')
   else if (c.sugar != null && c.sugar >= 300) flags.push('urgent:sugarVeryHigh')
-  else if (c.sugar != null && c.sugar >= 200) flags.push('sugarHigh')
+  else if (c.sugar != null && c.sugar >= (c.sugarType === 'fasting' ? 126 : 200)) flags.push(c.sugarType === 'fasting' ? 'sugarHighFasting' : 'sugarHigh')
   if (c.symptoms?.includes('fever')) flags.push('fever')
   return flags
 }
@@ -141,6 +145,7 @@ const toRow = (userId, c) => ({
   systolic: c.bp?.systolic ?? null,
   diastolic: c.bp?.diastolic ?? null,
   sugar_mgdl: c.sugar,
+  sugar_type: c.sugar == null ? null : (c.sugarType ?? 'random'),
   // The server keeps "something else" on the first line of the note, marked so it can be read back
   note: [c.other ? `${OTHER_MARK}${c.other}` : '', c.note].filter(Boolean).join('\n') || null,
   flags: c.flags,
@@ -162,6 +167,7 @@ export const fromRow = (r) => ({
   symptoms: r.symptoms ?? [],
   bp: r.systolic && r.diastolic ? { systolic: r.systolic, diastolic: r.diastolic } : null,
   sugar: r.sugar_mgdl ?? null,
+  sugarType: r.sugar_mgdl == null ? null : (r.sugar_type ?? 'random'),
   ...splitNote(r.note ?? ''),
   flags: r.flags ?? [],
 })

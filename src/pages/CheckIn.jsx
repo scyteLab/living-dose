@@ -13,13 +13,13 @@ import useDocumentTitle from '@/hooks/useDocumentTitle'
 import { ExplainFold } from '@/components/readings/ReadingExplainer'
 import { RED_FLAGS } from '@/lib/readings/explain'
 import { bpDriver } from '@/lib/healthCheck/scoring'
-import { FEELINGS, SLEEP, SYMPTOMS, fullCheckStatus, isUrgent, unwellStreak, weekDots, OTHER_MAX } from '@/lib/checkin/checkins'
+import { FEELINGS, SLEEP, SUGAR_TYPES, SYMPTOMS, fullCheckStatus, isUrgent, unwellStreak, weekDots, OTHER_MAX } from '@/lib/checkin/checkins'
 import { loadLatestResult, loadScoreHistory } from '@/lib/healthCheck/storage'
 import { alertFamily } from '@/lib/push/push'
 import { formatLocale } from '@/i18n'
 
 const WARN = new Set(['chestPain', 'breathless'])
-const EMPTY = { feeling: null, sleep: null, symptoms: [], systolic: '', diastolic: '', sugar: '', note: '', other: '' }
+const EMPTY = { feeling: null, sleep: null, symptoms: [], systolic: '', diastolic: '', sugar: '', sugarType: null, note: '', other: '' }
 
 const fromEntry = (c) =>
   c
@@ -30,6 +30,7 @@ const fromEntry = (c) =>
         systolic: c.bp?.systolic ?? '',
         diastolic: c.bp?.diastolic ?? '',
         sugar: c.sugar ?? '',
+        sugarType: c.sugar != null ? (c.sugarType ?? 'random') : null,
         note: c.note ?? '',
         other: c.other ?? '',
       }
@@ -62,7 +63,7 @@ export default function CheckIn() {
 
   const set = (patch) => {
     setForm((f) => ({ ...f, ...patch }))
-    if (status === 'needFeeling') setStatus('idle')
+    if (status === 'needFeeling' || (status === 'needSugarType' && patch.sugarType)) setStatus('idle')
   }
   const toggleSymptom = (id) => set({ symptoms: form.symptoms.includes(id) ? form.symptoms.filter((s) => s !== id) : [...form.symptoms, id] })
 
@@ -71,6 +72,12 @@ export default function CheckIn() {
     if (!form.feeling) {
       setStatus('needFeeling')
       document.getElementById('q-feeling')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      return
+    }
+    // FBS or RBS changes what counts as normal, so ask whenever a sugar reading is given
+    if (form.sugar && !form.sugarType) {
+      setStatus('needSugarType')
+      document.getElementById('q-sugar-type')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
     setStatus('saving')
@@ -211,16 +218,41 @@ export default function CheckIn() {
               </label>
             </div>
           </div>
-          <label>
-            <span className={styles.label}>{t('sugar')}</span>
-            <input
-              className={styles.input}
-              inputMode="numeric"
-              value={form.sugar}
-              onChange={(e) => set({ sugar: e.target.value.replace(/\D/g, '').slice(0, 3) })}
-              placeholder={t('sugarPlaceholder')}
-            />
-          </label>
+          <div className={styles.sugarBlock}>
+            <label>
+              <span className={styles.label}>{t('sugar')}</span>
+              <input
+                className={styles.input}
+                inputMode="numeric"
+                value={form.sugar}
+                onChange={(e) => set({ sugar: e.target.value.replace(/\D/g, '').slice(0, 3) })}
+                placeholder={t('sugarPlaceholder')}
+              />
+            </label>
+            <fieldset className={styles.sugarType} id="q-sugar-type">
+              <legend className={styles.label}>{t('sugarType.question')}</legend>
+              <div className={styles.sugarTypes}>
+                {SUGAR_TYPES.map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    aria-pressed={form.sugarType === type}
+                    className={clsx(styles.sugarTypeBtn, form.sugarType === type && styles.sugarTypeOn)}
+                    onClick={() => set({ sugarType: type })}
+                  >
+                    <strong>{t(`sugarType.${type}.short`)}</strong>
+                    <span>{t(`sugarType.${type}.name`)}</span>
+                    <small>{t(`sugarType.${type}.help`)}</small>
+                  </button>
+                ))}
+              </div>
+              {status === 'needSugarType' && (
+                <p className={styles.error} role="alert">
+                  {t('sugarType.needed')}
+                </p>
+              )}
+            </fieldset>
+          </div>
           <label>
             <span className={styles.label}>{t('note')}</span>
             <textarea
@@ -324,7 +356,12 @@ export default function CheckIn() {
             />
           )}
           {todays.sugar != null && (
-            <ExplainFold kind="sugar" input={{ sugar: todays.sugar, context: 'random' }} userId={user.id} at={todays.at ?? `${todays.date}T12:00:00`} />
+            <ExplainFold
+              kind="sugar"
+              input={{ sugar: todays.sugar, context: todays.sugarType ?? 'random' }}
+              userId={user.id}
+              at={todays.at ?? `${todays.date}T12:00:00`}
+            />
           )}
           <Link to="/health/numbers" className={styles.small}>
             {t('explained.more')}
@@ -390,7 +427,7 @@ export default function CheckIn() {
                   c.sleep && `${SLEEP_EMOJI[c.sleep]} ${t(`sleepOptions.${c.sleep}`)}`,
                   c.symptoms.length ? c.symptoms.map((s) => (s === 'other' && c.other ? c.other : t(`symptoms.${s}`))).join(', ') : t('none'),
                   c.bp && `BP ${c.bp.systolic}/${c.bp.diastolic}`,
-                  c.sugar && `${c.sugar} mg/dL`,
+                  c.sugar && `${c.sugar} mg/dL (${t(`sugarType.${c.sugarType ?? 'random'}.short`)})`,
                 ]
                   .filter(Boolean)
                   .join(' · ')}

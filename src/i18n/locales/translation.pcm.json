@@ -84,31 +84,88 @@
       }
     },
     "loop": {
-      "title": "One cycle. Better every week.",
-      "intro": "Every part of Living Dose dey feed the next one, so small-small change go add up.",
-      "assess": {
-        "title": "Check",
-        "body": "Five-minute health check go show where you dey start from."
-      },
-      "plan": {
-        "title": "Plan",
-        "body": "Meal plan for your body, wetin you like, and your pocket."
-      },
-      "eat": {
-        "title": "Chop",
-        "body": "Buy the basket, order ready meal or cook the recipes."
-      },
-      "track": {
-        "title": "Track",
-        "body": "Snap your food, record water and connect your watch."
-      },
-      "support": {
-        "title": "Get support",
-        "body": "Experts and groups dey there when you need dem."
-      },
-      "improve": {
-        "title": "Improve",
-        "body": "Monthly report go show wetin dey work."
+      "title": "One loop. E dey better every week.",
+      "intro": "We no just give you consultation. We dey waka the whole journey with you, and every step dey feed the next one, so small small changes every day go add up.",
+      "hint": "Tap one step to see am for the app",
+      "stepsLabel": "The steps for Living Dose loop",
+      "previewLabel": "How {{step}} be for the app",
+      "prev": "Step wey pass",
+      "next": "Next step",
+      "stepOf": "Step {{n}} of {{total}}",
+      "soon": "E dey come soon",
+      "steps": {
+        "discover": {
+          "title": "Discover",
+          "body": "Learn wetin healthy living mean for your body and the way you dey live.",
+          "headline": "Your daily health partner",
+          "sub": "Simple guides wey science back, made for African food and lifestyle.",
+          "cta": "Read today tip",
+          "items": ["Why ugu good for your blood", "5 easy ways to use less salt", "Change soft drink to zobo wey no get sugar"]
+        },
+        "assess": {
+          "title": "Assess",
+          "body": "Understand how your health and nutrition be now.",
+          "headline": "Where you dey start from?",
+          "sub": "Do short checkup to see where your health and nutrition dey.",
+          "cta": "Start checkup",
+          "items": ["Body: BMI and waist", "Heart: blood pressure", "Food, sleep and exercise"]
+        },
+        "connect": {
+          "title": "Connect",
+          "body": "Talk direct with nutrition and health professionals wey qualify.",
+          "headline": "Talk to pro. No waiting room.",
+          "sub": "Book quick session with nutritionist or clinician wey we don verify.",
+          "cta": "Find specialist",
+          "items": ["Video, voice or chat", "Dietitians and doctors wey we verify", "Care plan after every session"]
+        },
+        "plan": {
+          "title": "Plan",
+          "body": "Get nutrition and wellness roadmap wey dey personal to you.",
+          "headline": "Made just for you",
+          "sub": "Meal and wellness plan wey make sense, built round your pocket and your local market.",
+          "cta": "See my plan",
+          "items": ["Breakfast: oats with groundnut and banana", "Lunch: ofada rice, light stew and ugu", "Your shopping list for the week"]
+        },
+        "shop": {
+          "title": "Shop",
+          "body": "Get healthy food and products wey no cost too much, from local farms.",
+          "headline": "Good food, we go deliver am",
+          "sub": "Fresh produce, foodstuff and meal packs from local farmers, for fair price.",
+          "cta": "Go the shop",
+          "items": ["Fresh vegetables and fruit", "Whole grains and beans", "Ready meal packs"]
+        },
+        "track": {
+          "title": "Track",
+          "body": "Follow your daily habits, food and health numbers.",
+          "headline": "See your progress",
+          "sub": "One-minute check-in, food diary, and your readings explained for simple words.",
+          "cta": "Do today check-in",
+          "items": ["Daily check-in streak", "Blood pressure and sugar log", "Water and food"]
+        },
+        "engage": {
+          "title": "Engage",
+          "body": "Join communities wey dey support, wellness challenges and events.",
+          "headline": "You no dey alone for this",
+          "sub": "Groups, challenges and events with people wey dey the same journey.",
+          "cta": "Join the community",
+          "items": ["Healthy eating group", "Water challenge", "Free screening days"]
+        },
+        "save": {
+          "title": "Save",
+          "body": "Plan and save for your health needs for future.",
+          "headline": "Save for your health",
+          "sub": "Keep small money aside for care, food and checkup, for you and your family.",
+          "cta": "See wetin dey come",
+          "items": ["Health savings goal", "Family wallet", "Pay for care and food"]
+        },
+        "improve": {
+          "title": "Improve",
+          "body": "Get insights wey data back, wey go keep you dey better.",
+          "headline": "E dey better every week",
+          "sub": "Your Living Score and progress reports dey show wetin dey work and wetin to try next.",
+          "cta": "See my progress",
+          "items": ["Living Score trend", "Monthly progress report", "Your next best step"]
+        }
       }
     },
     "budget": {
@@ -371,23 +428,66 @@
     "mission": "To bring healthy food wey no cost too much, nutrition support and care wey dey prevent sickness to every family, with technology, local food systems and the power of community.",
     "visionTitle": "Our vision",
     "vision": "World where every family, no matter how much dem dey earn or where dem dey live, fit chop well, understand their health and get care before sickness start.",
-    "valuesTitle": "Wetin we stand for",
-    "values": {
-      "food": {
-        "title": "Food first",
-        "body": "We dey start from wetin dey your plate, with local food wey you don like before."
+    "beliefsTitle": "Wetin we come fix, and how we dey reason",
+    "beliefsIntro": "Tap any card to read more.",
+    "tabs": {
+      "gaps": "The 6 gaps wey we dey close",
+      "philosophy": "Our core philosophy"
+    },
+    "gaps": {
+      "scattered": {
+        "title": "Tools wey scatter everywhere",
+        "body": "People dey use one app for water, another one for recipe, another for exercise and another to see nutritionist. Living Dose put everything for one profile."
       },
-      "honest": {
-        "title": "Health wey no get lie",
-        "body": "We dey label estimate as estimate, and registered dietitian dey check every plan for sickness."
+      "foreign": {
+        "title": "Advice wey dey based on foreign food",
+        "body": "Most nutrition apps dey use oyinbo food list. We start with the local food, seasons and dishes wey you dey chop already."
+      },
+      "distance": {
+        "title": "Care wey far",
+        "body": "To see expert fit mean long journey and long queue. We dey bring consultation, screening and healthy food reach your door."
+      },
+      "household": {
+        "title": "Plans wey be for only one person",
+        "body": "Family dey chop together, but most plans think say na only you you dey cook for. Our plans and shopping lists dey work for the whole house."
+      },
+      "burnout": {
+        "title": "Tracking wey dey tire people",
+        "body": "To count every calorie dey tire people inside few weeks. We dey use photo, one-minute check-in and small reminders, and we dey reward people wey dey consistent pass people wey perfect."
+      },
+      "cost": {
+        "title": "Healthy food wey cost too much",
+        "body": "Diet advice dey often mean superfood wey cost well well and hard to find. We dey plan round your pocket with local food wey no cost too much."
+      }
+    },
+    "philosophy": {
+      "prevention": {
+        "title": "Health before sickness",
+        "body": "To prevent sickness na to act early, no be to wait. We dey help you act before sickness start."
+      },
+      "food": {
+        "title": "Food na the foundation",
+        "body": "Food wey get nutrients na the foundation of health for life."
       },
       "affordable": {
-        "title": "We build am make e no cost too much",
-        "body": "Free to start, no card needed, and no surprise cost."
+        "title": "Make e reach everybody, make e no cost too much",
+        "body": "Healthy living no be luxury. Our solutions dey follow how money be for real life."
       },
       "local": {
-        "title": "Local roots, we dey reach everywhere",
-        "body": "We build am for Lagos with local farmers, for families for home and abroad."
+        "title": "Local solutions",
+        "body": "Africa local food and local farmers na the centre of better health."
+      },
+      "tech": {
+        "title": "Technology wey carry everybody along",
+        "body": "Technology suppose remove wahala, e no suppose create am."
+      },
+      "community": {
+        "title": "Community and partnership",
+        "body": "Change wey go last dey happen when people and organisations work together."
+      },
+      "evidence": {
+        "title": "Evidence and new ideas wey no dey stop",
+        "body": "Science, data and learning wey no dey stop dey guide every advice wey we give."
       }
     },
     "ctaTitle": "Start with free health check.",

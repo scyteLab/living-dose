@@ -223,8 +223,8 @@
   },
   "sugar": {
     "contexts": {
-      "fasting": "Fasting (8+ hours without food)",
-      "random": "Any time",
+      "fasting": "Fasting (FBS): no food for 8+ hours",
+      "random": "Random (RBS): any time",
       "afterMeal": "2 hours after eating"
     },
     "bands": {

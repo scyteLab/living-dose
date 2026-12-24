@@ -112,7 +112,7 @@ export async function readingHistory(userId) {
   for (const c of loadCheckins(userId)) {
     const at = c.at ?? `${c.date}T12:00:00`
     if (c.bp) add('bp', at, 'checkin', { systolic: c.bp.systolic, diastolic: c.bp.diastolic })
-    if (c.sugar) add('sugar', at, 'checkin', { mgdl: c.sugar, context: 'random' })
+    if (c.sugar) add('sugar', at, 'checkin', { mgdl: c.sugar, context: c.sugarType ?? 'random' })
   }
   for (const m of checks) {
     if (m.systolic && m.diastolic) add('bp', m.at, 'healthCheck', { systolic: m.systolic, diastolic: m.diastolic })

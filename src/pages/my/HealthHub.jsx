@@ -172,7 +172,7 @@ export default function HealthHub() {
             <Stat
               label={t('health.sugar')}
               value={latestSugar ? `${latestSugar.sugar}` : '–'}
-              note={latestSugar ? `mg/dL · ${dateOf(latestSugar.date)}` : t('health.notYet')}
+              note={latestSugar ? `mg/dL ${tc(`sugarType.${latestSugar.sugarType ?? 'random'}.short`)} · ${dateOf(latestSugar.date)}` : t('health.notYet')}
             />
             <Stat
               label={t('health.feeling')}

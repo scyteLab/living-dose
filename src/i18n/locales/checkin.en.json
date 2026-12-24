@@ -32,12 +32,26 @@
     "other": "Something else"
   },
   "measureQ": "Did you measure anything today?",
-  "measureHint": "Optional. Only if you have a machine at home or checked at a pharmacy.",
+  "measureHint": "Optional. Blood pressure, or blood sugar from a fasting (FBS) or random (RBS) test, if you have a machine at home or checked at a pharmacy.",
   "bp": "Blood pressure",
   "systolic": "Top number",
   "diastolic": "Bottom number",
   "sugar": "Blood sugar (mg/dL)",
   "sugarPlaceholder": "e.g. 110",
+  "sugarType": {
+    "question": "Which test was it?",
+    "needed": "Please choose FBS or RBS. It changes what counts as normal.",
+    "fasting": {
+      "short": "FBS",
+      "name": "Fasting",
+      "help": "Taken in the morning before eating, after an overnight fast (8+ hours)"
+    },
+    "random": {
+      "short": "RBS",
+      "name": "Random",
+      "help": "Taken any time of day, before or after eating"
+    }
+  },
   "note": "Anything else? (optional)",
   "notePlaceholder": "e.g. started new medicine, skipped breakfast",
   "save": "Save my check-in",
@@ -77,6 +91,7 @@
     "bpHigh": "Your blood pressure is higher than ideal. Sit quietly for 5 minutes and measure again. If it stays at 140/90 or above, book a doctor.",
     "bpLow": "Low blood pressure with dizziness: sit or lie down, drink water, and stand up slowly.",
     "sugarHigh": "Your blood sugar is high. Drink water, avoid sweet drinks today, and speak to a doctor if it stays high.",
+    "sugarHighFasting": "Your fasting blood sugar is high (126 or more). One reading isn't a diagnosis: test again on another morning, and speak to a doctor if it stays high.",
     "fever": "For a fever, rest and drink plenty of water. If it lasts more than 2 days, or you have malaria signs, see a doctor.",
     "unwell3": "You've felt unwell for 3 days in a row. It's a good idea to speak to a doctor.",
     "book": "Book a consultation"

@@ -42,7 +42,7 @@ export default function ProHistory({ checkins = [], scores = [] }) {
                     c.sleep && `${t('sleepQ').replace(/\?$/, '')}: ${t(`sleepOptions.${c.sleep}`)}`,
                     c.symptoms.length > 0 && c.symptoms.map((s) => t(`symptoms.${s}`)).join(', '),
                     c.bp && `BP ${c.bp.systolic}/${c.bp.diastolic}`,
-                    c.sugar != null && `${t('sugar').replace(/\s*\(.*\)/, '')} ${c.sugar} mg/dL`,
+                    c.sugar != null && `${t('sugar').replace(/\s*\(.*\)/, '')} ${c.sugar} mg/dL (${t(`sugarType.${c.sugarType ?? 'random'}.short`)})`,
                   ]
                     .filter(Boolean)
                     .join(' · ')}

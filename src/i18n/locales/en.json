@@ -85,30 +85,87 @@
     },
     "loop": {
       "title": "One loop. Better every week.",
-      "intro": "Every part of Living Dose feeds the next, so small changes add up.",
-      "assess": {
-        "title": "Assess",
-        "body": "A five-minute health check sets your starting point."
-      },
-      "plan": {
-        "title": "Plan",
-        "body": "A meal plan for your body, your taste and your budget."
-      },
-      "eat": {
-        "title": "Eat",
-        "body": "Shop the basket, order ready meals or cook the recipes."
-      },
-      "track": {
-        "title": "Track",
-        "body": "Snap meals, log water and sync your watch."
-      },
-      "support": {
-        "title": "Get support",
-        "body": "Experts and groups are there when you need them."
-      },
-      "improve": {
-        "title": "Improve",
-        "body": "A monthly report shows what's working."
+      "intro": "We don't just give you a consultation. We walk the whole journey with you, and every step feeds the next, so small daily changes add up.",
+      "hint": "Tap a step to see it in the app",
+      "stepsLabel": "The steps of the Living Dose loop",
+      "previewLabel": "Preview of {{step}} in the app",
+      "prev": "Previous step",
+      "next": "Next step",
+      "stepOf": "Step {{n}} of {{total}}",
+      "soon": "Coming soon",
+      "steps": {
+        "discover": {
+          "title": "Discover",
+          "body": "Learn what healthy living means for your body and lifestyle.",
+          "headline": "Your daily health partner",
+          "sub": "Simple, science-backed guides made for African foods and lifestyles.",
+          "cta": "Read today's tip",
+          "items": ["Why ugu is good for your blood", "5 easy ways to use less salt", "Swap soft drinks for unsweetened zobo"]
+        },
+        "assess": {
+          "title": "Assess",
+          "body": "Understand your current health and nutrition status.",
+          "headline": "Where are you starting?",
+          "sub": "Take a short checkup to see your health and nutrition baseline.",
+          "cta": "Start checkup",
+          "items": ["Body: BMI and waist", "Heart: blood pressure", "Food, sleep and activity"]
+        },
+        "connect": {
+          "title": "Connect",
+          "body": "Speak directly with qualified nutrition and health professionals.",
+          "headline": "Talk to a pro. No waiting rooms.",
+          "sub": "Book a quick session with a verified nutritionist or clinician.",
+          "cta": "Find a specialist",
+          "items": ["Video, voice or chat", "Verified dietitians and doctors", "A care plan after every session"]
+        },
+        "plan": {
+          "title": "Plan",
+          "body": "Get a personalised nutrition and wellness roadmap.",
+          "headline": "Made just for you",
+          "sub": "A practical meal and wellness plan built around your budget and local market.",
+          "cta": "View my plan",
+          "items": ["Breakfast: oats with groundnut and banana", "Lunch: ofada rice, light stew and ugu", "Your shopping list for the week"]
+        },
+        "shop": {
+          "title": "Shop",
+          "body": "Get affordable, locally sourced healthy food and products.",
+          "headline": "Good food, delivered",
+          "sub": "Fresh produce, staples and meal packs from local farmers, at fair prices.",
+          "cta": "Visit the shop",
+          "items": ["Fresh vegetables and fruit", "Whole grains and beans", "Ready meal packs"]
+        },
+        "track": {
+          "title": "Track",
+          "body": "Follow your daily habits, nutrition and health numbers.",
+          "headline": "See your progress",
+          "sub": "A one-minute check-in, a food diary, and your readings explained in plain words.",
+          "cta": "Do today's check-in",
+          "items": ["Daily check-in streak", "Blood pressure and sugar log", "Water and meals"]
+        },
+        "engage": {
+          "title": "Engage",
+          "body": "Join supportive communities, wellness challenges and events.",
+          "headline": "You're not doing this alone",
+          "sub": "Groups, challenges and events with people on the same journey.",
+          "cta": "Join the community",
+          "items": ["Healthy eating group", "Water challenge", "Free screening days"]
+        },
+        "save": {
+          "title": "Save",
+          "body": "Plan and save toward your future health needs.",
+          "headline": "Save for your health",
+          "sub": "Put a little aside for care, food and checkups, for you and your family.",
+          "cta": "See what's coming",
+          "items": ["Health savings goal", "Family wallet", "Pay for care and food"]
+        },
+        "improve": {
+          "title": "Improve",
+          "body": "Get ongoing, data-backed insights that keep you getting better.",
+          "headline": "Better every week",
+          "sub": "Your Living Score and progress reports show what's working and what to try next.",
+          "cta": "See my progress",
+          "items": ["Living Score trend", "Monthly progress report", "Your next best step"]
+        }
       }
     },
     "budget": {
@@ -371,23 +428,66 @@
     "mission": "To bring affordable healthy food, nutrition support and preventive care to every household, using technology, local food systems and the power of community.",
     "visionTitle": "Our vision",
     "vision": "A world where every family, whatever it earns and wherever it lives, can eat well, understand its health and get care before illness starts.",
-    "valuesTitle": "What we stand for",
-    "values": {
-      "food": {
-        "title": "Food first",
-        "body": "We start with what's on your plate, using local foods you already love."
+    "beliefsTitle": "What we're here to fix, and how we think",
+    "beliefsIntro": "Tap a card to read more.",
+    "tabs": {
+      "gaps": "The 6 gaps we're closing",
+      "philosophy": "Our core philosophy"
+    },
+    "gaps": {
+      "scattered": {
+        "title": "Scattered tools",
+        "body": "People juggle one app for water, another for recipes, another for workouts and another to see a nutritionist. Living Dose puts it all under one profile."
       },
-      "honest": {
-        "title": "Honest health",
-        "body": "Estimates are labelled as estimates, and every condition plan is checked by a registered dietitian."
+      "foreign": {
+        "title": "Advice built on foreign food",
+        "body": "Most nutrition apps are built on Western food databases. We start with the local staples, seasons and dishes you already eat."
+      },
+      "distance": {
+        "title": "Care that feels far away",
+        "body": "Seeing an expert can mean long trips and long queues. We bring consultations, screenings and healthy food to your door."
+      },
+      "household": {
+        "title": "Plans made for one person",
+        "body": "Families eat together, but most plans assume you cook only for yourself. Our plans and shopping lists work for the whole household."
+      },
+      "burnout": {
+        "title": "Tracking that wears people out",
+        "body": "Counting every calorie leads to burnout within weeks. We use photos, one-minute check-ins and small nudges, and reward consistency over perfection."
+      },
+      "cost": {
+        "title": "Healthy food that costs too much",
+        "body": "Diet advice often means pricey, hard-to-find superfoods. We plan around your budget with affordable local food."
+      }
+    },
+    "philosophy": {
+      "prevention": {
+        "title": "Health before sickness",
+        "body": "Prevention is proactive, not reactive. We help you act early, before illness starts."
+      },
+      "food": {
+        "title": "Food as foundation",
+        "body": "Nutritious food is the bedrock of lifelong health."
       },
       "affordable": {
-        "title": "Affordable by design",
-        "body": "Free to start, no card needed, and no surprise costs."
+        "title": "Accessibility and affordability",
+        "body": "Healthy living isn't a luxury. Our solutions reflect real economic needs."
       },
       "local": {
-        "title": "Local roots, global reach",
-        "body": "Built in Lagos with local farmers, for families at home and abroad."
+        "title": "Local solutions",
+        "body": "Africa's indigenous foods and local farmers are central to better health."
+      },
+      "tech": {
+        "title": "Technology for inclusion",
+        "body": "Technology should remove barriers, never create them."
+      },
+      "community": {
+        "title": "Community and partnership",
+        "body": "Lasting change happens when people and organisations work together."
+      },
+      "evidence": {
+        "title": "Evidence and continuous innovation",
+        "body": "Every recommendation is guided by science, data and ongoing learning."
       }
     },
     "ctaTitle": "Start with a free health check.",

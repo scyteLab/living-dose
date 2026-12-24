@@ -1,5 +1,23 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Globe2, HandCoins, ShieldCheck, Wheat } from 'lucide-react'
+import {
+  AppWindow,
+  ArrowRight,
+  BatteryLow,
+  ChevronDown,
+  FlaskConical,
+  Globe2,
+  HandCoins,
+  Handshake,
+  HeartPulse,
+  House,
+  MapPinned,
+  Sprout,
+  Wallet,
+  Wheat,
+  Wifi,
+} from 'lucide-react'
+import clsx from 'clsx'
 import PageIntro from '@/components/page/PageIntro'
 import Pillars from '@/components/landing/Pillars'
 import Button from '@/components/ui/Button'
@@ -8,17 +26,47 @@ import SectionHeader from '@/components/ui/SectionHeader'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
 import styles from './About.module.css'
 
-const VALUES = [
-  { key: 'food', icon: Wheat, tone: 'leaf' },
-  { key: 'honest', icon: ShieldCheck, tone: 'sky' },
-  { key: 'affordable', icon: HandCoins, tone: 'ember' },
-  { key: 'local', icon: Globe2, tone: 'plum' },
+// "The 6 gaps we're closing" (drafted from the project brief, for the owner to confirm)
+const GAPS = [
+  { key: 'scattered', icon: AppWindow, tone: 'sky' },
+  { key: 'foreign', icon: Globe2, tone: 'leaf' },
+  { key: 'distance', icon: MapPinned, tone: 'ember' },
+  { key: 'household', icon: House, tone: 'plum' },
+  { key: 'burnout', icon: BatteryLow, tone: 'sky' },
+  { key: 'cost', icon: Wallet, tone: 'ember' },
 ]
+
+// "Our core philosophy", in the owner's words
+const PHILOSOPHY = [
+  { key: 'prevention', icon: HeartPulse, tone: 'leaf' },
+  { key: 'food', icon: Wheat, tone: 'ember' },
+  { key: 'affordable', icon: HandCoins, tone: 'sky' },
+  { key: 'local', icon: Sprout, tone: 'leaf' },
+  { key: 'tech', icon: Wifi, tone: 'sky' },
+  { key: 'community', icon: Handshake, tone: 'plum' },
+  { key: 'evidence', icon: FlaskConical, tone: 'ember' },
+]
+
+const TABS = { gaps: GAPS, philosophy: PHILOSOPHY }
 
 export default function About() {
   const { t } = useTranslation()
   useDocumentTitle(t('about.docTitle'))
   const story = t('about.story', { returnObjects: true })
+  const [tab, setTab] = useState('gaps')
+  const [open, setOpen] = useState(null)
+  const pick = (k) => {
+    setTab(k)
+    setOpen(null)
+  }
+  const onKey = (e) => {
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault()
+      const next = tab === 'gaps' ? 'philosophy' : 'gaps'
+      pick(next)
+      document.getElementById(`beliefs-tab-${next}`)?.focus()
+    }
+  }
 
   return (
     <div className={styles.page}>
@@ -46,21 +94,59 @@ export default function About() {
         </Reveal>
       </div>
 
-      <section className={styles.values} aria-labelledby="values-title">
+      <section className={styles.values} aria-labelledby="beliefs-title">
         <Reveal>
-          <SectionHeader id="values-title" title={t('about.valuesTitle')} />
+          <SectionHeader id="beliefs-title" title={t('about.beliefsTitle')} />
         </Reveal>
-        <ul className={styles.valueGrid}>
-          {VALUES.map(({ key, icon: Icon, tone }, i) => (
-            <Reveal as="li" key={key} delay={i * 80} className={styles.value}>
-              <span className={`${styles.valueIcon} ${styles[tone]}`} aria-hidden="true">
-                <Icon size={22} strokeWidth={1.8} />
-              </span>
-              <h3 className={styles.valueTitle}>{t(`about.values.${key}.title`)}</h3>
-              <p className={styles.valueBody}>{t(`about.values.${key}.body`)}</p>
-            </Reveal>
+        <div className={styles.tabs} role="tablist" aria-label={t('about.beliefsTitle')} onKeyDown={onKey}>
+          {Object.keys(TABS).map((k) => (
+            <button
+              key={k}
+              id={`beliefs-tab-${k}`}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              aria-controls="beliefs-panel"
+              tabIndex={tab === k ? 0 : -1}
+              className={clsx(styles.tab, tab === k && styles.tabOn)}
+              onClick={() => pick(k)}
+            >
+              {t(`about.tabs.${k}`)}
+              <span className={styles.tabCount}>{TABS[k].length}</span>
+            </button>
           ))}
-        </ul>
+        </div>
+        <div id="beliefs-panel" role="tabpanel" aria-labelledby={`beliefs-tab-${tab}`} className={styles.beliefPanel}>
+          <p className={styles.beliefHint}>{t('about.beliefsIntro')}</p>
+          <ul className={styles.valueGrid} key={tab}>
+            {TABS[tab].map(({ key, icon: Icon, tone }, i) => {
+              const isOpen = open === key
+              return (
+                <li key={key} className={clsx(styles.value, isOpen && styles.valueOpen)}>
+                  <button
+                    type="button"
+                    className={styles.valueHead}
+                    aria-expanded={isOpen}
+                    aria-controls={`belief-${key}`}
+                    onClick={() => setOpen(isOpen ? null : key)}
+                  >
+                    <span className={`${styles.valueIcon} ${styles[tone]}`} aria-hidden="true">
+                      <Icon size={22} strokeWidth={1.8} />
+                    </span>
+                    <span className={styles.valueTitle}>
+                      {tab === 'gaps' && <span className={styles.valueNum}>{i + 1}</span>}
+                      {t(`about.${tab}.${key}.title`)}
+                    </span>
+                    <ChevronDown className={styles.chevron} size={20} strokeWidth={2.2} aria-hidden="true" />
+                  </button>
+                  <div id={`belief-${key}`} className={styles.valueBodyWrap} hidden={!isOpen}>
+                    <p className={styles.valueBody}>{t(`about.${tab}.${key}.body`)}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </section>
 
       <Pillars />
