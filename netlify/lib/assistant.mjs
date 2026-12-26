@@ -106,7 +106,7 @@ export function buildGeminiChat(messages, context) {
   return {
     systemInstruction: { parts: [{ text: systemPrompt(context) }] },
     contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })),
-    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: ANSWER_SCHEMA, maxOutputTokens: 2000, temperature: 0.6 },
+    generationConfig: { responseMimeType: 'application/json', responseJsonSchema: ANSWER_SCHEMA, maxOutputTokens: 8192 },
   }
 }
 

@@ -874,7 +874,7 @@
   "assistant": {
     "title": "Nutrition assistant",
     "intro": "Ask about food, get meal ideas and recipes, and plan meals that fit your budget.",
-    "disclaimer": "General food and nutrition information, not medical advice. It does not diagnose. For anything about your health, talk to a professional. Your chat stays on this device.",
+    "disclaimer": "General food and nutrition information, not medical advice. For anything about your health, talk to a professional.",
     "startersTitle": "Try asking:",
     "starters": {
       "breakfast": "What breakfast keeps my blood sugar steady?",
@@ -891,8 +891,8 @@
     "placeholder": "Ask a food question…",
     "send": "Send",
     "useGoals": "Use my goals: {{goals}}",
-    "private": "Your chat stays on this device.",
-    "newChat": "Start a new chat",
+    "private": "Your chats are saved privately to your account.",
+    "newChat": "New chat",
     "recipesLabel": "Recipes to try",
     "recipeMeta": "{{kcal}} kcal · {{minutes}} min",
     "urgent": {
@@ -911,7 +911,40 @@
       "slow-down": "You’ve asked a lot of questions this hour. Please try again a little later.",
       "not-signed-in": "Please sign in again to use the assistant.",
       "ai-unavailable": "The assistant couldn’t answer just now. Please try again.",
-      "bad-request": "The assistant couldn’t answer just now. Please try again."
+      "bad-request": "The assistant couldn’t answer just now. Please try again.",
+      "notSaved": "Your answer is here, but we couldn't save it to your account. Check your connection.",
+      "loadChat": "We couldn't open this chat. Check your connection and try again."
+    },
+    "copy": "Copy answer",
+    "copied": "Copied",
+    "chatsLabel": "Your chats",
+    "openChats": "Show your chats",
+    "hideChats": "Hide your chats",
+    "closeChats": "Close",
+    "loadingChats": "Loading your chats…",
+    "loadingChat": "Loading chat",
+    "noChats": "Your chats will appear here.",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Previous 7 days",
+      "older": "Older"
+    },
+    "chatOptions": "Options for {{title}}",
+    "rename": "Rename",
+    "renameLabel": "Chat name",
+    "delete": "Delete",
+    "confirmDelete": "Delete this chat? This can't be undone.",
+    "deleteAll": "Delete all chats",
+    "confirmDeleteAll": "Delete all your chats? This can't be undone.",
+    "synced": "Saved to your account, on every device you sign in on.",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "morningPlain": "Good morning",
+      "afternoonPlain": "Good afternoon",
+      "eveningPlain": "Good evening"
     }
   },
   "work": {

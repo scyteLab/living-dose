@@ -874,7 +874,7 @@
   "assistant": {
     "title": "Food assistant",
     "intro": "Ask about food, get meal ideas and recipe, and plan meal wey fit your pocket.",
-    "disclaimer": "Na general food and nutrition information, no be doctor advice. E no dey diagnose. For anything about your health, talk to professional. Your chat dey stay for this phone only.",
+    "disclaimer": "Na general food and nutrition information, no be doctor advice. For anything about your health, talk to professional.",
     "startersTitle": "Try ask:",
     "starters": {
       "breakfast": "Which breakfast go keep my sugar steady?",
@@ -891,8 +891,8 @@
     "placeholder": "Ask your food question…",
     "send": "Send",
     "useGoals": "Use my goals: {{goals}}",
-    "private": "Your chat dey stay for this phone only.",
-    "newChat": "Start new chat",
+    "private": "We dey keep your chats private for your account.",
+    "newChat": "New chat",
     "recipesLabel": "Recipe wey you fit try",
     "recipeMeta": "{{kcal}} kcal · {{minutes}} min",
     "urgent": {
@@ -911,7 +911,40 @@
       "slow-down": "You don ask plenty question this hour. Abeg wait small and try again.",
       "not-signed-in": "Abeg sign in again to use the assistant.",
       "ai-unavailable": "Assistant no fit answer now. Abeg try again.",
-      "bad-request": "Assistant no fit answer now. Abeg try again."
+      "bad-request": "Assistant no fit answer now. Abeg try again.",
+      "notSaved": "Your answer dey here, but we no fit save am for your account. Check your network.",
+      "loadChat": "We no fit open this chat. Check your network and try again."
+    },
+    "copy": "Copy answer",
+    "copied": "E don copy",
+    "chatsLabel": "Your chats",
+    "openChats": "Show your chats",
+    "hideChats": "Hide your chats",
+    "closeChats": "Close",
+    "loadingChats": "We dey load your chats…",
+    "loadingChat": "We dey load the chat",
+    "noChats": "Your chats go show here.",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Last 7 days",
+      "older": "Before"
+    },
+    "chatOptions": "Options for {{title}}",
+    "rename": "Change name",
+    "renameLabel": "Chat name",
+    "delete": "Delete",
+    "confirmDelete": "Delete this chat? You no fit bring am back.",
+    "deleteAll": "Delete all chats",
+    "confirmDeleteAll": "Delete all your chats? You no fit bring dem back.",
+    "synced": "E dey your account, for every phone or computer wey you sign in.",
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "morningPlain": "Good morning",
+      "afternoonPlain": "Good afternoon",
+      "eveningPlain": "Good evening"
     }
   },
   "work": {

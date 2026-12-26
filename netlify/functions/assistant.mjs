@@ -7,10 +7,15 @@
  *   GEMINI_API_KEY (free, from aistudio.google.com), optional GEMINI_MODEL,
  *   or ANTHROPIC_API_KEY, optional ANTHROPIC_MODEL, and AI_PROVIDER to choose.
  * Only signed-in members can use it, with a limit per member each hour.
- * Conversations are not stored here; they stay on the member's device.
+ *
+ * GET /.netlify/functions/assistant  → a quick check for the site owner: which AI is set
+ * up, which model answered, and what's wrong if nothing did (no keys or answers shown).
+ * This function doesn't store conversations. The app saves them to the member's own
+ * account (tables assistant_chats and assistant_messages), private to them.
  */
 import { buildClaudeChat, buildGeminiChat, cleanAnswer, cleanContext, cleanMessages, dangerSigns } from '../lib/assistant.mjs'
-import { geminiInput, toolInput } from '../lib/vision.mjs'
+import { callGemini, parseJson } from '../lib/gemini.mjs'
+import { toolInput } from '../lib/vision.mjs'
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
@@ -52,14 +57,12 @@ async function failed(name, res) {
 }
 
 async function askGemini(messages, context) {
-  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify(buildGeminiChat(messages, context)),
-  }).catch(() => null)
-  if (!res?.ok) return failed('Gemini', res)
-  return geminiInput(await res.json())
+  const result = await callGemini(buildGeminiChat(messages, context))
+  if (!result.text) {
+    console.error('assistant: Gemini gave no answer', result.problem, result.model ?? '')
+    return undefined
+  }
+  return parseJson(result.text)
 }
 
 async function askClaude(messages, context) {
@@ -72,7 +75,39 @@ async function askClaude(messages, context) {
   return toolInput(await res.json())
 }
 
+/** GET: is the assistant working? A tiny test question, a few times an hour at most. */
+async function selfCheck(req) {
+  const provider = pickProvider()
+  if (!provider) return json({ ok: false, provider: null, problem: 'not-configured', fix: 'Add GEMINI_API_KEY in Netlify, then redeploy.' })
+  const ip = req.headers.get('x-nf-client-connection-ip') ?? 'check'
+  if (!allowed(`check:${ip}`, 6)) return json({ ok: false, problem: 'slow-down', fix: 'Wait a few minutes and open this page again.' }, 429)
+  if (provider === 'claude') {
+    const raw = await askClaude([{ role: 'user', text: 'Is garri healthy? One sentence.' }], cleanContext({}))
+    return json({ ok: Boolean(raw?.reply), provider })
+  }
+  const result = await callGemini(buildGeminiChat([{ role: 'user', text: 'Is garri healthy? One sentence.' }], cleanContext({})))
+  const answer = result.text ? cleanAnswer(parseJson(result.text), 'Is garri healthy?') : null
+  return json({
+    ok: Boolean(answer),
+    provider,
+    model: result.model ?? null,
+    problem: answer ? null : (result.problem ?? 'unreadable-answer'),
+    fix: answer ? null : (FIXES[result.problem] ?? FIXES.other),
+  })
+}
+const FIXES = {
+  'model-not-found': 'The Gemini model name is out of date. In Netlify, delete the GEMINI_MODEL variable (or set it to gemini-3.8-flash) and redeploy.',
+  'bad-key': 'The GEMINI_API_KEY is wrong. Make a new key at aistudio.google.com, paste it into Netlify, and redeploy.',
+  'key-not-allowed': 'Google refused the key. Check the key in aistudio.google.com is active and the Gemini API is turned on for its project.',
+  'region-blocked': 'Google does not allow the Gemini API from the server region. Contact support or use ANTHROPIC_API_KEY instead.',
+  quota: 'The free Gemini limit is used up for now. Wait, or turn on billing for the key in aistudio.google.com.',
+  'google-down': 'Google is having a problem. Try again later.',
+  'cut-off': 'The answer was cut off. Redeploy the latest version of the site.',
+  other: 'Look at Netlify > Logs > Functions > assistant for the error, and send it to the developer.',
+}
+
 export default async (req) => {
+  if (req.method === 'GET') return selfCheck(req)
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
   const provider = pickProvider()
   if (!provider) return json({ error: 'not-configured' }, 503)

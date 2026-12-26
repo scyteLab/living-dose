@@ -7,7 +7,7 @@
  *
  * Settings (Netlify → Site configuration → Environment variables):
  *   GEMINI_API_KEY      free key from aistudio.google.com. Mark it as a secret.
- *   GEMINI_MODEL        optional; defaults to gemini-3.5-flash.
+ *   GEMINI_MODEL        optional; otherwise current Gemini Flash models are tried in turn (netlify/lib/gemini.mjs).
  *   ANTHROPIC_API_KEY   paid key from console.anthropic.com (use instead of, or as well as, Gemini).
  *   ANTHROPIC_MODEL     optional; defaults to claude-sonnet-5-5.
  *   AI_PROVIDER         optional: 'gemini' or 'claude' when both keys are set (default: claude).
@@ -15,7 +15,8 @@
  * signed-in members can use it, so the API key can't be run up by strangers.
  * Photos are never stored here.
  */
-import { buildGeminiRequest, buildRequest, cleanPlate, cleanWater, geminiInput, readImage, toolInput } from '../lib/vision.mjs'
+import { callGemini, parseJson } from '../lib/gemini.mjs'
+import { buildGeminiRequest, buildRequest, cleanPlate, cleanWater, readImage, toolInput } from '../lib/vision.mjs'
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
@@ -92,12 +93,10 @@ async function askClaude(mode, image) {
 }
 
 async function askGemini(mode, image) {
-  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify(buildGeminiRequest(mode, image)),
-  }).catch(() => null)
-  if (!res?.ok) return failed('Gemini', res)
-  return geminiInput(await res.json())
+  const result = await callGemini(buildGeminiRequest(mode, image))
+  if (!result.text) {
+    console.error('vision: Gemini gave no answer', result.problem, result.model ?? '')
+    return undefined
+  }
+  return parseJson(result.text)
 }

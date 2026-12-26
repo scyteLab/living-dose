@@ -197,7 +197,7 @@ describe('the vision function', () => {
     const res = await call({ mode: 'plate', image: 'QUJD' })
     expect(await res.json()).toEqual({ isFood: true, items: [{ source: 'food', id: 'eba', portion: 1.5, confidence: 'high' }] })
     const [url, init] = globalThis.fetch.mock.calls[0]
-    expect(url).toContain('generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent')
+    expect(url).toContain('generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent')
     expect(init.headers['x-goog-api-key']).toBe('gem-test')
   })
 

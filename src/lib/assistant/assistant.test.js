@@ -126,3 +126,27 @@ describe('assistant: on the device', async () => {
     ])
   })
 })
+
+describe('saved chats', async () => {
+  const { titleFrom, groupChats } = await import('./history')
+  it('titles a chat from its first question', () => {
+    expect(titleFrom('  Is   garri healthy? ')).toBe('Is garri healthy?')
+    const long = titleFrom('What can I cook for my family of five this week with beans, plantain and a small budget please')
+    expect(long.length).toBeLessThanOrEqual(61)
+    expect(long.endsWith('…')).toBe(true)
+    expect(titleFrom('')).toBe('New chat')
+  })
+  it('groups chats by when they were last used', () => {
+    const now = new Date('2026-12-26T12:00:00')
+    const g = groupChats(
+      [
+        { id: 'a', updatedAt: '2026-12-26T09:00:00' },
+        { id: 'b', updatedAt: '2026-12-25T20:00:00' },
+        { id: 'c', updatedAt: '2026-12-22T10:00:00' },
+        { id: 'd', updatedAt: '2026-11-01T10:00:00' },
+      ],
+      now,
+    )
+    expect(g.map((x) => x.group)).toEqual(['today', 'yesterday', 'week', 'older'])
+  })
+})
