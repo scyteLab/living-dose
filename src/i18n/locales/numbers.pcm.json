@@ -3,7 +3,14 @@
   "intro": "Type any reading wey you get, from pharmacy, machine for house, clinic or our screening, and we go explain wetin e mean for simple words, how much you suppose worry (most times, no too much), and wetin to do next.",
   "cardAria": "Wetin your {{kind}} reading mean",
   "gaugeAria": "{{label}}: {{value}}, for scale from low reach high",
-  "fold": "Wetin this {{kind}} reading mean?",
+  "foldLabels": {
+    "bp": "Wetin my blood pressure mean?",
+    "sugar": "Wetin my blood sugar mean?",
+    "bmi": "Wetin my BMI mean?",
+    "waist": "Wetin my waist size mean?",
+    "weight": "Wetin my weight change mean?",
+    "pulse": "Wetin my pulse mean?"
+  },
   "disclaimer": "This one dey explain your numbers in general. E no be diagnosis. Living Dose health professionals fit look your readings with you.",
   "levels": {
     "healthy": {

@@ -276,26 +276,95 @@
   background: var(--paper);
 }
 .fold > summary {
-  display: flex;
+  /* question and arrow on the first line, the calm level badge under it */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'text chevron'
+    'pill chevron';
   align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  gap: 6px var(--space-2);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
   cursor: pointer;
-  font-weight: 700;
   list-style: none;
+  /* set every text style here, so the card around it can't change how this looks */
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--leaf-deep);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+.fold > summary:hover {
+  background: var(--oat);
+}
+.fold > summary:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
 }
 .fold > summary::-webkit-details-marker {
   display: none;
 }
-.fold > summary > svg {
-  margin-left: auto;
+.foldText {
+  grid-area: text;
+  min-width: 0;
+  font: inherit;
 }
-.fold[open] > summary > svg {
+.fold > summary .pill {
+  grid-area: pill;
+  justify-self: start;
+}
+.foldChevron {
+  grid-area: chevron;
+  color: var(--moss);
+  transition: transform 0.2s;
+}
+.fold[open] > summary .foldChevron {
   transform: rotate(180deg);
+}
+.fold[open] > summary {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 .fold > article {
   border: 0;
   border-top: 4px solid var(--tone);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+/* Inside a fold-out (results cards are narrow): smaller text, stacked header */
+.compact {
+  padding: var(--space-4);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.compact .value {
+  font-size: 1.75rem;
+}
+.compact .head {
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.compact .levelBox {
+  justify-items: start;
+  max-width: none;
+  text-align: left;
+}
+.compact .blockTitle {
+  font-size: 0.9375rem;
+}
+.compact .gaugeHead {
+  font-size: 0.8125rem;
+}
+.more summary {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.compact .disclaimer {
+  font-size: 0.75rem;
 }

@@ -3,7 +3,14 @@
   "intro": "Type in any reading, from a pharmacy, a home machine, a clinic or our screenings, and we'll explain what it means in plain words, how worried to be (usually not very), and what to do next.",
   "cardAria": "What your {{kind}} reading means",
   "gaugeAria": "{{label}}: {{value}}, shown on a scale from low to high",
-  "fold": "What does this {{kind}} reading mean?",
+  "foldLabels": {
+    "bp": "What does my blood pressure mean?",
+    "sugar": "What does my blood sugar mean?",
+    "bmi": "What does my BMI mean?",
+    "waist": "What does my waist size mean?",
+    "weight": "What does my weight change mean?",
+    "pulse": "What does my pulse mean?"
+  },
   "disclaimer": "This explains your numbers in general terms. It is not a diagnosis. Living Dose health professionals can look at your readings with you.",
   "levels": {
     "healthy": {

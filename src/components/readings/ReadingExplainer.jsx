@@ -192,9 +192,9 @@ export function ExplainFold({ kind, input, context = {}, label, userId, at }) {
   return (
     <details className={styles.fold}>
       <summary>
+        <span className={styles.foldText}>{label ?? t(`foldLabels.${kind}`)}</span>
         <LevelPill level={e.level} size="sm" />
-        <span>{label ?? t('fold', { kind: t(`kinds.${kind}.name`).toLowerCase() })}</span>
-        <ChevronDown size={16} strokeWidth={2.2} aria-hidden="true" />
+        <ChevronDown className={styles.foldChevron} size={18} strokeWidth={2.2} aria-hidden="true" />
       </summary>
       <ReadingExplainer explanation={e} compact />
     </details>
