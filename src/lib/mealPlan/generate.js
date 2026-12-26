@@ -1,8 +1,10 @@
 /**
  * Builds a 7-day plan from the recipe library.
  *
- * Hard rules: never include something the person avoids; in pregnancy only
- * pregnancy-suitable recipes. Soft preferences (weighted): recipes that match the
+ * Hard rules: never include something the person avoids (food groups, single foods
+ * they've added, and what their health needs rule out, e.g. dairy for lactose);
+ * in pregnancy only pregnancy-suitable recipes. When they've asked to build the week
+ * around their kitchen, recipes using what they have come first. Soft preferences (weighted): recipes that match the
  * health focus, the budget level, and variety: no meal twice in a week while
  * there are others to choose from, and the base (rice, swallow, beans, yam…)
  * changes from day to day and between lunch and dinner.
@@ -12,13 +14,19 @@
  */
 import { RECIPES, RECIPES_BY_ID } from '@/data/recipes'
 import { isRecipeHidden } from '@/lib/catalog/catalog'
+import { coverage, haveSet } from './kitchen'
+import { focusWith, hardRules, healthScore, usesFood } from './preferences'
 
 export const SLOTS = ['breakfast', 'lunch', 'dinner', 'snack']
 const SHARE_WITH_SNACK = { breakfast: 0.25, lunch: 0.35, dinner: 0.3, snack: 0.1 }
 const SHARE_NO_SNACK = { breakfast: 0.28, lunch: 0.38, dinner: 0.34 }
 const BUDGET_MAX = { low: 1, balanced: 2, flexible: 3 }
 
-export const DEFAULT_SETTINGS = { household: 1, budget: 'balanced', avoid: [], snacks: true }
+/**
+ * avoidFoods: single foods left out (ingredient ids); health: needs from preferences.js;
+ * kitchen: { items, basics } saved when "Build my week around my kitchen" is on, else null.
+ */
+export const DEFAULT_SETTINGS = { household: 1, budget: 'balanced', avoid: [], avoidFoods: [], health: [], kitchen: null, snacks: true }
 
 // ---- deterministic randomness
 function hash(str) {
@@ -62,16 +70,24 @@ export function baseOf(recipe) {
 }
 
 /** Recipes allowed at all for this person, for one meal slot. */
-export function eligible(slot, settings, focus) {
+export function eligible(slot, settings, baseFocus) {
+  const focus = focusWith(baseFocus, settings)
+  const { groups, foods } = hardRules(settings)
   return RECIPES.filter(
     (r) =>
-      r.meal === slot && !isRecipeHidden(r.id) && !r.contains.some((c) => settings.avoid.includes(c)) && (!focus.pregnancy || r.tags.includes('pregnancy')),
+      r.meal === slot &&
+      !isRecipeHidden(r.id) &&
+      !r.contains.some((c) => groups.has(c)) &&
+      !usesFood(r, foods) &&
+      (!focus.pregnancy || r.tags.includes('pregnancy')),
   )
 }
 
 /** How well a recipe suits this person right now (higher is better). */
-function suitability(r, settings, focus) {
-  let s = 0
+function suitability(r, settings, baseFocus) {
+  const focus = focusWith(baseFocus, settings)
+  let s = healthScore(r, focus)
+  if (settings.kitchen?.items?.length) s += coverage(r, haveSet(settings.kitchen)) * 9
   if (focus.diabetic) s += r.tags.includes('diabetic') ? 3 : -2
   if (focus.heart) s += r.tags.includes('heart') ? 3 : r.salt > 1.5 ? -2 : 0
   if (focus.lose) s += r.fibre >= 6 ? 1 : 0

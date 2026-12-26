@@ -23,7 +23,7 @@ export default function MealCard({ slot, meal, eaten, onToggleEaten, onSwap, onR
 
   const r = RECIPES_BY_ID[meal.recipeId]
   const kcal = Math.round(r.kcal * meal.portion)
-  const tags = [...r.tags.filter((x) => x !== 'pregnancy').slice(0, 2), ...(r.cost === 1 ? ['lowCost'] : [])]
+  const tags = r.tags.filter((x) => x !== 'pregnancy').slice(0, 2)
 
   return (
     <article className={clsx(styles.meal, styles[`slot_${slot}`], eaten && styles.mealEaten)} aria-label={`${t(`slots.${slot}`)}: ${r.name}`}>
@@ -38,6 +38,9 @@ export default function MealCard({ slot, meal, eaten, onToggleEaten, onSwap, onR
         <h3 className={styles.mealName}>{r.name}</h3>
         <p className={styles.mealMeta}>
           <span className={styles.kcal}>{kcal} kcal</span>
+          <span className={styles[`cost${r.cost}`]} title={t('costLevels.help')}>
+            {'₦'.repeat(r.cost)} {t(`costLevels.${r.cost}`)}
+          </span>
           <span>{t(`portion.${meal.portion}`)}</span>
           <span className={styles.metaIcon}>
             <Clock size={14} strokeWidth={2} aria-hidden="true" />
@@ -48,7 +51,7 @@ export default function MealCard({ slot, meal, eaten, onToggleEaten, onSwap, onR
         {tags.length > 0 && (
           <div className={styles.mealTags}>
             {tags.map((tag) => (
-              <Tag key={tag} tone={tag === 'lowCost' ? 'neutral' : TAG_TONE[tag]}>
+              <Tag key={tag} tone={TAG_TONE[tag]}>
                 {t(`tags.${tag}`)}
               </Tag>
             ))}

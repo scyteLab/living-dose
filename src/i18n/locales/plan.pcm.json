@@ -20,13 +20,42 @@
     "defaultCta": "Do the free health check make e fit you well",
     "retake": "Update your health check"
   },
-  "focus": { "diabetic": "Blood sugar wey steady", "heart": "Good for heart, less salt", "pregnancy": "Safe for pregnancy", "lose": "Lose weight gently" },
+  "focus": {
+    "diabetic": "Blood sugar wey steady",
+    "heart": "Good for heart, less salt",
+    "pregnancy": "Safe for pregnancy",
+    "lose": "Lose weight gently"
+  },
   "dailyTarget": "{{kcal}} kcal every day",
-  "tabs": { "label": "Plan views", "meals": "Food", "shopping": "Shopping list" },
-  "days": { "label": "Days of the week", "eaten": "{{done}} out of {{total}} don chop", "today": "Today" },
-  "slots": { "breakfast": "Breakfast", "lunch": "Lunch", "dinner": "Dinner", "snack": "Small chop" },
-  "slotTimes": { "breakfast": "7 reach 9 AM", "lunch": "12 reach 2 PM", "dinner": "6 reach 8 PM", "snack": "Afternoon" },
-  "portion": { "0.75": "Small portion", "1": "1 portion", "1.25": "1¼ portions", "1.5": "1½ portions" },
+  "tabs": {
+    "label": "Plan views",
+    "meals": "Food",
+    "kitchen": "My kitchen",
+    "shopping": "Shopping list"
+  },
+  "days": {
+    "label": "Days of the week",
+    "eaten": "{{done}} out of {{total}} don chop",
+    "today": "Today"
+  },
+  "slots": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Small chop"
+  },
+  "slotTimes": {
+    "breakfast": "7 reach 9 AM",
+    "lunch": "12 reach 2 PM",
+    "dinner": "6 reach 8 PM",
+    "snack": "Afternoon"
+  },
+  "portion": {
+    "0.75": "Small portion",
+    "1": "1 portion",
+    "1.25": "1¼ portions",
+    "1.5": "1½ portions"
+  },
   "minutes": "{{count}} min",
   "noCook": "No cooking",
   "batch": "Cook once, chop twice",
@@ -34,8 +63,7 @@
     "diabetic": "Good for blood sugar",
     "heart": "Good for heart",
     "protein": "Protein plenty",
-    "pregnancy": "Safe for pregnancy",
-    "lowCost": "E no cost much"
+    "pregnancy": "Safe for pregnancy"
   },
   "actions": {
     "eaten": "I don chop am",
@@ -86,8 +114,18 @@
     "for": "For {{count}} serving",
     "for_other": "For {{count}} servings",
     "estimates": "Nutrition numbers na estimate, from normal portions.",
-    "units": { "kcal": "kcal", "g": "g" },
-    "nutrients": { "kcal": "Energy", "protein": "Protein", "carbs": "Carbohydrate", "fat": "Fat", "fibre": "Fibre", "salt": "Salt" },
+    "units": {
+      "kcal": "kcal",
+      "g": "g"
+    },
+    "nutrients": {
+      "kcal": "Energy",
+      "protein": "Protein",
+      "carbs": "Carbohydrate",
+      "fat": "Fat",
+      "fibre": "Fibre",
+      "salt": "Salt"
+    },
     "time": "{{count}} minutes",
     "contains": "E get: {{list}}",
     "containsNames": {
@@ -127,7 +165,10 @@
     "copied": "Shopping list don copy.",
     "reset": "Untick everything",
     "shop": "Find these ones for Living Dose shop",
-    "copyTitle": "Living Dose shopping list, week of {{date}}"
+    "copyTitle": "Living Dose shopping list, week of {{date}}",
+    "cost": "Around {{amount}} with Living Dose shop price",
+    "costLeft": "Around {{amount}} for wetin remain to buy",
+    "inKitchen": "E dey your kitchen already ({{count}})"
   },
   "settings": {
     "title": "Plan settings",
@@ -136,24 +177,64 @@
     "fewer": "Less people",
     "more": "More people",
     "budget": "Budget",
-    "budgetOptions": { "low": "E no cost much", "balanced": "Balanced", "flexible": "Any price" },
-    "budgetHint": "Cheap option go use more beans, garri, yam and vegetable wey dey season.",
+    "budgetOptions": {
+      "low": "E no cost much",
+      "balanced": "Balanced",
+      "flexible": "Any price"
+    },
     "avoid": "Food wey we go comot",
     "avoidHint": "We no go ever put these ones.",
     "avoidOptions": {
       "pork": "Pork",
-      "beef": "Beef",
+      "beef": "Beef and goat meat",
       "chicken": "Chicken",
-      "fish": "Fish and crayfish",
-      "shellfish": "Shellfish",
+      "fish": "Fish",
+      "shellfish": "Shellfish and crayfish",
       "egg": "Egg",
-      "dairy": "Milk products",
-      "nuts": "Nuts"
+      "dairy": "Dairy (milk, yoghurt)",
+      "nuts": "Nuts and groundnut"
     },
     "snacks": "Add small chop every day",
     "save": "Save and make new plan",
     "cancel": "Cancel",
-    "saved": "Your plan don change."
+    "saved": "Your plan don change.",
+    "budgetHow": "Every food get cost level wey we work out from the main things wey dey inside. Your budget dey decide which level your plan go use pass. Meal cards dey show the level of each food (₦, ₦₦ or ₦₦₦).",
+    "budgetMeans": {
+      "low": "Mostly ₦ food wey dey use everyday foodstuff: beans, garri, yam, egg, pap and vegetables wey dey season. Food wey cost pass like chicken, fish and Irish potato go show only once once.",
+      "balanced": "Mostly everyday food, with ₦₦ food few times every week, like ofada rice, oats, fresh fish or chicken.",
+      "flexible": "Any food fit show, plus ₦₦₦ ones with beef, goat meat, prawns or olive oil, so you go get plenty variety."
+    },
+    "budgetExamples": "Food like these",
+    "budgetCost": "Your shopping for the week for {{count}} person, around",
+    "budgetCost_other": "Your shopping for the week for {{count}} people, around",
+    "budgetCostNote": "Na estimate with Living Dose shop price, if you buy full pack. Food wey dey My kitchen no dey count for the shopping list.",
+    "health": "Health needs",
+    "healthHint": "Pick the ones wey concern you and we go choose food wey suit dem. Wetin your health check find dey inside already.",
+    "healthOptions": {
+      "diabetes": "Diabetes or high blood sugar",
+      "bloodPressure": "High blood pressure",
+      "cholesterol": "High cholesterol",
+      "kidney": "Kidney wahala",
+      "gout": "Gout",
+      "ulcer": "Ulcer or belle wey dey sensitive",
+      "lactose": "Milk no dey agree with my body (lactose)",
+      "gluten": "Wheat no dey agree with my body (gluten)",
+      "pregnancy": "I get belle"
+    },
+    "dietitianNote": "For this one, dietitian fit arrange your plan to match your test results and medicine.",
+    "dietitianLink": "Book dietitian",
+    "diets": "Quick choices",
+    "dietOptions": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "noRedMeat": "No red meat",
+      "pescatarian": "Fish but no meat"
+    },
+    "avoidGroups": "Food groups",
+    "avoidMore": "Leave out another food",
+    "avoidMoreHint": "Type any food wey you no dey chop, because of health, religion or taste: okra, garden egg, pepper, ogbono…",
+    "avoidPlaceholder": "e.g. okra",
+    "avoidUnknown": "None of our food dey use \"{{food}}\", so e no go show for your plan."
   },
   "review": "Recipes follow WHO healthy eating guidance and registered dietitian go review dem.",
   "metaDescription": "Weekly meal plan wey dem build from your health check, local food and your pocket, with shopping list wey match am.",
@@ -162,5 +243,50 @@
     "count_other": "{{count}} different food this week",
     "shuffle": "Shuffle my week",
     "shuffled": "See new week. Food wey you don chop go remain as e be."
+  },
+  "food": {
+    "add": "Add",
+    "remove": "Remove {{food}}",
+    "addedMany": "We don add {{list}}.",
+    "noMatch": "We no fit find \"{{food}}\"."
+  },
+  "kitchen": {
+    "title": "Wetin dey my kitchen",
+    "intro": "Tell us the food wey you get already. We go show food wey you fit cook with am and we fit arrange your week round am, so food no go waste and you go buy less.",
+    "add": "Add food wey you get",
+    "addHint": "Type wetin you get, the way you dey normally call am: eba, beans, tomatoes, titus…",
+    "placeholder": "e.g. beans",
+    "customNote": "The ones wey get dash line never dey our recipes, so dem no go change your food.",
+    "basics": "I get the basic things: salt, seasoning cube and cooking oil",
+    "quick": "Or tap to add",
+    "groups": {
+      "staples": "Rice, swallow and main food",
+      "beans": "Beans, nuts and seeds",
+      "protein": "Fish, meat, egg and dairy",
+      "vegetables": "Vegetables and leaves",
+      "fruit": "Fruit",
+      "seasoning": "Seasoning and others"
+    },
+    "clear": "Clear my kitchen",
+    "followTitle": "Arrange my week round my kitchen",
+    "followBody": "We go rebuild this week plan to use wetin you get first. Food wey you don chop go remain.",
+    "follow": "Arrange my week round am",
+    "followingTitle": "Your week dey follow your kitchen",
+    "followingBody": "{{count}} of this week food mostly dey use food wey you get.",
+    "update": "Update with my latest list",
+    "stop": "Stop",
+    "followed": "Your week don dey use wetin dey your kitchen first.",
+    "stopped": "Your week no dey follow your kitchen again.",
+    "readyTitle": "You fit cook these ones now ({{count}})",
+    "readyNone": "Nothing wey you fit cook with only these ones yet. The food for down need only one or two more things.",
+    "almostTitle": "E don almost reach: one or two things to buy",
+    "haveAll": "You get everything",
+    "need": "You go need: {{list}}"
+  },
+  "costLevels": {
+    "1": "Low cost",
+    "2": "Middle cost",
+    "3": "High cost",
+    "help": "Cost level, from the main things wey dey the food"
   }
 }

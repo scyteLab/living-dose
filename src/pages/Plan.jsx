@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Shuffle } from 'lucide-react'
 import clsx from 'clsx'
 import DayStrip from '@/components/plan/DayStrip'
 import DaySummary from '@/components/plan/DaySummary'
+import KitchenPanel from '@/components/plan/KitchenPanel'
 import MealCard from '@/components/plan/MealCard'
 import PlanGuest from '@/components/plan/PlanGuest'
 import PlanHeader from '@/components/plan/PlanHeader'
@@ -16,7 +17,9 @@ import { RECIPES_BY_ID } from '@/data/recipes'
 import useAuth from '@/hooks/useAuth'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
 import useMealPlan from '@/hooks/useMealPlan'
-import { dayTotals, varietyOf, weekCounts } from '@/lib/mealPlan/generate'
+import { weekCost } from '@/lib/mealPlan/cost'
+import { dayTotals, generatePlan, varietyOf, weekCounts } from '@/lib/mealPlan/generate'
+import { haveSet } from '@/lib/mealPlan/kitchen'
 import { formatLocale } from '@/i18n'
 
 export default function Plan() {
@@ -50,6 +53,13 @@ function PlanForUser({ user }) {
     }
   }, [user.id])
 
+  // The week's shopping at shop prices for a set of settings (Plan settings compares budgets with it)
+  const estimate = useCallback(
+    (settings) =>
+      mp.targets ? weekCost(generatePlan({ seed: user.id, weekStart: mp.weekStart, settings, targets: mp.targets }).days, settings.household).naira : 0,
+    [user.id, mp.weekStart, mp.targets],
+  )
+
   const locale = formatLocale(i18n.language)
   const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }), [locale])
   const fmtLong = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: 'long' }), [locale])
@@ -71,14 +81,15 @@ function PlanForUser({ user }) {
   const eatenCount = (d) => slots.filter((s) => week.eaten[`${d}.${s}`]).length
   const rangeText = t('weekRange', { from: fmt.format(parse(plan.days[0].date)), to: fmt.format(parse(plan.days[6].date)) })
   const recordDate = mp.record ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(mp.record.createdAt)) : null
-  const tabs = ['meals', 'shopping']
+  const tabs = ['meals', 'kitchen', 'shopping']
+  const have = mp.kitchen.items.length ? haveSet(mp.kitchen) : new Set()
   const counts = weekCounts(plan.days)
   const variety = varietyOf(plan.days)
 
   const onTabKey = (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
     e.preventDefault()
-    const next = tabs[(tabs.indexOf(tab) + 1) % tabs.length]
+    const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]
     setTab(next)
     document.getElementById(`plan-tab-${next}`)?.focus()
   }
@@ -169,9 +180,25 @@ function PlanForUser({ user }) {
             <DaySummary dayName={fmtLong.format(parse(day.date))} totals={totals} eatenKcal={eatenKcal} targets={targets} dayIndex={selected} />
           </div>
         </div>
+      ) : tab === 'kitchen' ? (
+        <div id="plan-panel-kitchen" role="tabpanel" aria-labelledby="plan-tab-kitchen">
+          <KitchenPanel
+            kitchen={mp.kitchen}
+            setKitchen={mp.setKitchen}
+            settings={settings}
+            plan={plan}
+            onRecipe={setRecipeMeal}
+            onFollow={(on) => {
+              mp.planFromKitchen(on)
+              setNotice(t(on ? 'kitchen.followed' : 'kitchen.stopped'))
+              setTimeout(() => setNotice(null), 4000)
+            }}
+          />
+        </div>
       ) : (
         <div id="plan-panel-shopping" role="tabpanel" aria-labelledby="plan-tab-shopping">
           <ShoppingList
+            have={have}
             days={plan.days}
             household={settings.household}
             checked={week.checked}
@@ -201,6 +228,8 @@ function PlanForUser({ user }) {
       <SettingsDialog
         open={settingsOpen}
         settings={settings}
+        estimate={estimate}
+        focus={targets.focus}
         onClose={() => setSettingsOpen(false)}
         onSave={(next) => {
           mp.updateSettings(next)

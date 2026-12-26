@@ -3,15 +3,25 @@ import { useTranslation } from 'react-i18next'
 import { ClipboardCopy, RotateCcw, ShoppingBag } from 'lucide-react'
 import clsx from 'clsx'
 import Button from '@/components/ui/Button'
+import { weekCost } from '@/lib/mealPlan/cost'
 import { buildShoppingList } from '@/lib/mealPlan/shoppingList'
 import styles from './Plan.module.css'
 
 const qtyText = (qty, unit) => (unit ? `${qty.toLocaleString()} ${unit}` : `${qty}`)
 
 /** The week's ingredients by aisle, scaled to the household, with ticks that persist. */
-export default function ShoppingList({ days, household, checked, onToggle, onReset, weekText }) {
+export default function ShoppingList({ days, household, checked, onToggle, onReset, weekText, have = new Set() }) {
   const { t } = useTranslation('plan')
-  const groups = useMemo(() => buildShoppingList(days, household), [days, household])
+  const everything = useMemo(() => buildShoppingList(days, household), [days, household])
+  // Foods already in "My kitchen" are set aside, so the list shows only what's left to buy
+  const groups = everything.map((g) => ({ ...g, items: g.items.filter((it) => !have.has(it.id)) })).filter((g) => g.items.length)
+  const inKitchen = everything.flatMap((g) => g.items.filter((it) => have.has(it.id)))
+  const cost = useMemo(() => weekCost(days, household, have).naira, [days, household, have])
+  const naira = new Intl.NumberFormat('en-NG', {
+    style: 'currency',
+    currency: 'NGN',
+    maximumFractionDigits: 0,
+  }).format(cost)
   const all = groups.flatMap((g) => g.items)
   const done = all.filter((it) => checked[it.key]).length
   const [copied, setCopied] = useState(false)
@@ -40,6 +50,7 @@ export default function ShoppingList({ days, household, checked, onToggle, onRes
             {t('shopping.title')}
           </h2>
           <p className={styles.muted}>{t('shopping.intro', { count: household })}</p>
+          {cost > 0 && <p className={styles.costLine}>{t(inKitchen.length ? 'shopping.costLeft' : 'shopping.cost', { amount: naira })}</p>}
         </div>
         <div className={styles.shoppingActions}>
           <span className={styles.progressPill} aria-live="polite">
@@ -73,6 +84,19 @@ export default function ShoppingList({ days, household, checked, onToggle, onRes
             </ul>
           </fieldset>
         ))}
+        {inKitchen.length > 0 && (
+          <div className={clsx(styles.aisle, styles.aisleKitchen)}>
+            <p className={styles.aisleTitle}>{t('shopping.inKitchen', { count: inKitchen.length })}</p>
+            <ul>
+              {inKitchen.map((it) => (
+                <li key={it.key} className={styles.kitchenItem}>
+                  <span className={styles.itemName}>{it.name}</span>
+                  <span className={styles.itemQty}>{qtyText(it.qty, it.unit)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className={styles.shopCta}>

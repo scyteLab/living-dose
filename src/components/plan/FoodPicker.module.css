@@ -1,0 +1,128 @@
+.picker {
+  display: grid;
+  gap: var(--space-2);
+}
+.label {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.help {
+  color: var(--moss);
+  font-size: var(--text-sm);
+}
+.inputRow {
+  display: flex;
+  gap: var(--space-2);
+}
+.combo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--leaf-deep);
+  box-shadow: 0 0 0 3px var(--leaf-tint);
+}
+.list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: 0 12px 30px rgb(30 51 24 / 14%);
+}
+.option {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.optionOn,
+.option:hover {
+  background: var(--leaf-tint);
+}
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--oat);
+  font-weight: 700;
+  cursor: pointer;
+}
+.addBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.message {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--sky-tint);
+  font-size: var(--text-sm);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.chip button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 8%);
+  color: inherit;
+  cursor: pointer;
+}
+.chip button:hover {
+  background: rgb(0 0 0 / 16%);
+}
+.leaf {
+  background: var(--leaf-tint);
+  color: var(--leaf-deep);
+}
+.berry {
+  background: var(--berry-tint);
+  color: var(--berry);
+}
+.custom {
+  border: 1.5px dashed var(--line);
+  background: var(--paper);
+  color: var(--moss);
+}

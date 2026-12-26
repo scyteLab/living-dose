@@ -105,10 +105,18 @@ export default function useMealPlan(user) {
   const updateSettings = useCallback(
     (settings) =>
       setStore((s) => ({
+        ...s,
         settings,
         weeks: Object.fromEntries(Object.entries(s.weeks).map(([k, w]) => [k, { ...w, overrides: {}, kept: {} }])),
       })),
     [],
+  )
+
+  // "What's in my kitchen": the list itself; it shapes the plan only once they ask
+  const setKitchen = useCallback((kitchen) => setStore((s) => ({ ...s, kitchen })), [])
+  const planFromKitchen = useCallback(
+    (on) => updateSettings({ ...store.settings, kitchen: on ? { items: store.kitchen.items, basics: store.kitchen.basics } : null }),
+    [store.settings, store.kitchen, updateSettings],
   )
 
   return {
@@ -129,5 +137,8 @@ export default function useMealPlan(user) {
     toggleChecked,
     resetChecked,
     updateSettings,
+    kitchen: store.kitchen,
+    setKitchen,
+    planFromKitchen,
   }
 }

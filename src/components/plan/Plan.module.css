@@ -301,10 +301,22 @@
   border-radius: 17px;
 }
 
-.slot_breakfast .mealIcon { background: var(--ember-tint); color: var(--ember-deep); }
-.slot_lunch .mealIcon { background: #fdf5dd; color: #8a6400; }
-.slot_dinner .mealIcon { background: var(--sky-tint); color: var(--sky-deep); }
-.slot_snack .mealIcon { background: var(--leaf-tint); color: var(--leaf-deep); }
+.slot_breakfast .mealIcon {
+  background: var(--ember-tint);
+  color: var(--ember-deep);
+}
+.slot_lunch .mealIcon {
+  background: #fdf5dd;
+  color: #8a6400;
+}
+.slot_dinner .mealIcon {
+  background: var(--sky-tint);
+  color: var(--sky-deep);
+}
+.slot_snack .mealIcon {
+  background: var(--leaf-tint);
+  color: var(--leaf-deep);
+}
 
 .mealEaten {
   border-color: var(--leaf);
@@ -565,10 +577,18 @@
   transition: width 400ms var(--ease-out);
 }
 
-.bar_leaf { background: var(--leaf); }
-.bar_ember { background: var(--ember); }
-.bar_sky { background: var(--sky); }
-.barOver { background: var(--berry) !important; }
+.bar_leaf {
+  background: var(--leaf);
+}
+.bar_ember {
+  background: var(--ember);
+}
+.bar_sky {
+  background: var(--sky);
+}
+.barOver {
+  background: var(--berry) !important;
+}
 
 .vegDots {
   grid-column: 1 / -1;
@@ -1042,4 +1062,139 @@
   margin: 0;
   font-weight: 700;
   color: var(--leaf-deep);
+}
+
+/* ================= Plan settings: budget explained, health needs, diets ================= */
+.budgetCard {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--oat);
+}
+.budgetWhat {
+  font-weight: 600;
+  line-height: 1.5;
+}
+.budgetSub {
+  margin-top: var(--space-1);
+  color: var(--moss);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.budgetMeals {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: var(--text-sm);
+}
+.costRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.costCell {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.costCell span {
+  color: var(--moss);
+  font-size: var(--text-xs);
+}
+.costCell strong {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+}
+.costOn {
+  border-color: var(--leaf-deep);
+  background: var(--leaf-tint);
+}
+.fine {
+  color: var(--moss);
+  font-size: 0.75rem;
+}
+.dietitianNote {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--sky-tint);
+  font-size: var(--text-sm);
+}
+.dietitianNote svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sky-deep);
+}
+.dietitianNote a {
+  color: var(--leaf-deep);
+  font-weight: 700;
+}
+.dietRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.dietBtn {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dietOn {
+  border-style: solid;
+  border-color: var(--leaf-deep);
+  background: var(--leaf-tint);
+  color: var(--leaf-deep);
+}
+
+/* Shopping list: what's left to buy costs, and foods already in the kitchen */
+.costLine {
+  margin-top: var(--space-1);
+  font-weight: 700;
+  color: var(--leaf-deep);
+}
+.aisleKitchen {
+  border-style: dashed;
+  background: var(--oat);
+}
+.kitchenItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 0;
+  color: var(--moss);
+  font-size: var(--text-sm);
+}
+
+/* Cost level on each meal, matching the budget setting */
+.cost1 {
+  color: var(--leaf-deep);
+  font-weight: 700;
+}
+.cost2 {
+  color: var(--moss);
+  font-weight: 700;
+}
+.cost3 {
+  color: var(--ember-deep);
+  font-weight: 700;
 }

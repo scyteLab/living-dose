@@ -30,6 +30,7 @@
   "tabs": {
     "label": "Plan views",
     "meals": "Meals",
+    "kitchen": "My kitchen",
     "shopping": "Shopping list"
   },
   "days": {
@@ -62,8 +63,7 @@
     "diabetic": "Blood-sugar friendly",
     "heart": "Heart-healthy",
     "protein": "High protein",
-    "pregnancy": "Pregnancy-safe",
-    "lowCost": "Lower cost"
+    "pregnancy": "Pregnancy-safe"
   },
   "actions": {
     "eaten": "Eaten",
@@ -165,7 +165,10 @@
     "copied": "Shopping list copied.",
     "reset": "Untick all",
     "shop": "Find these in the Living Dose shop",
-    "copyTitle": "Living Dose shopping list, week of {{date}}"
+    "copyTitle": "Living Dose shopping list, week of {{date}}",
+    "cost": "About {{amount}} at Living Dose shop prices",
+    "costLeft": "About {{amount}} for what's left to buy",
+    "inKitchen": "Already in your kitchen ({{count}})"
   },
   "settings": {
     "title": "Plan settings",
@@ -179,23 +182,59 @@
       "balanced": "Balanced",
       "flexible": "Flexible"
     },
-    "budgetHint": "Lower cost leans on beans, garri, yam and seasonal vegetables.",
     "avoid": "Foods to leave out",
     "avoidHint": "We'll never include these.",
     "avoidOptions": {
       "pork": "Pork",
-      "beef": "Beef",
+      "beef": "Beef and goat meat",
       "chicken": "Chicken",
-      "fish": "Fish and crayfish",
-      "shellfish": "Shellfish",
+      "fish": "Fish",
+      "shellfish": "Shellfish and crayfish",
       "egg": "Eggs",
-      "dairy": "Dairy",
-      "nuts": "Nuts"
+      "dairy": "Dairy (milk, yoghurt)",
+      "nuts": "Nuts and groundnuts"
     },
     "snacks": "Include a daily snack",
     "save": "Save and rebuild plan",
     "cancel": "Cancel",
-    "saved": "Your plan has been rebuilt."
+    "saved": "Your plan has been rebuilt.",
+    "budgetHow": "Every meal has a cost level worked out from its main ingredients. Your budget decides which levels your plan uses most. Meal cards show each meal's level (₦, ₦₦ or ₦₦₦).",
+    "budgetMeans": {
+      "low": "Mostly ₦ meals built on everyday foods: beans, garri, yam, eggs, pap and seasonal vegetables. Pricier foods like chicken, fish and Irish potatoes show up rarely.",
+      "balanced": "Mostly everyday meals, with ₦₦ meals a few times a week, like ofada rice, oats, fresh fish or chicken.",
+      "flexible": "Any meal can appear, including ₦₦₦ ones with beef, goat meat, prawns or olive oil, so you get the most variety."
+    },
+    "budgetExamples": "Meals like these",
+    "budgetCost": "Your week's shopping for {{count}} person, about",
+    "budgetCost_other": "Your week's shopping for {{count}} people, about",
+    "budgetCostNote": "Estimate at Living Dose shop prices, buying whole packs. Food already in My kitchen isn't counted on the shopping list.",
+    "health": "Health needs",
+    "healthHint": "Pick any that apply and we'll choose meals that suit them. Anything your health check found is already included.",
+    "healthOptions": {
+      "diabetes": "Diabetes or high blood sugar",
+      "bloodPressure": "High blood pressure",
+      "cholesterol": "High cholesterol",
+      "kidney": "Kidney problems",
+      "gout": "Gout",
+      "ulcer": "Ulcer or sensitive stomach",
+      "lactose": "Lactose intolerance",
+      "gluten": "Gluten or wheat intolerance",
+      "pregnancy": "Pregnant"
+    },
+    "dietitianNote": "For this, a dietitian can tailor your plan to your test results and medicines.",
+    "dietitianLink": "Book a dietitian",
+    "diets": "Quick choices",
+    "dietOptions": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "noRedMeat": "No red meat",
+      "pescatarian": "Fish but no meat"
+    },
+    "avoidGroups": "Food groups",
+    "avoidMore": "Leave out another food",
+    "avoidMoreHint": "Type any food you don't eat, for health, faith or taste: okra, garden egg, pepper, ogbono…",
+    "avoidPlaceholder": "e.g. okra",
+    "avoidUnknown": "None of our meals use \"{{food}}\", so it won't come up in your plan."
   },
   "review": "Recipes follow WHO healthy eating guidance and will be reviewed by a registered dietitian.",
   "metaDescription": "A weekly meal plan built from your health check, local foods and your budget, with a shopping list to match.",
@@ -204,5 +243,50 @@
     "count_other": "{{count}} different meals this week",
     "shuffle": "Shuffle my week",
     "shuffled": "Here’s a fresh week. Meals you’ve already eaten stay as they were."
+  },
+  "food": {
+    "add": "Add",
+    "remove": "Remove {{food}}",
+    "addedMany": "Added {{list}}.",
+    "noMatch": "We couldn't find \"{{food}}\"."
+  },
+  "kitchen": {
+    "title": "What's in my kitchen",
+    "intro": "Tell us what food you already have. We'll show meals you can cook with it and can build your week around it, so less goes to waste and you buy less.",
+    "add": "Add food you have",
+    "addHint": "Type what you have, the way you'd normally say it: eba, beans, tomatoes, titus…",
+    "placeholder": "e.g. beans",
+    "customNote": "Dashed items aren't in our recipes yet, so they won't change your meals.",
+    "basics": "I have the basics: salt, seasoning cubes and cooking oil",
+    "quick": "Or tap to add",
+    "groups": {
+      "staples": "Rice, swallow and staples",
+      "beans": "Beans, nuts and seeds",
+      "protein": "Fish, meat, eggs and dairy",
+      "vegetables": "Vegetables and leaves",
+      "fruit": "Fruit",
+      "seasoning": "Seasoning and others"
+    },
+    "clear": "Clear my kitchen",
+    "followTitle": "Build my week around my kitchen",
+    "followBody": "We'll rebuild this week's plan to use what you have first. Meals you've eaten stay.",
+    "follow": "Build my week around it",
+    "followingTitle": "Your week is built around your kitchen",
+    "followingBody": "{{count}} of this week's meals mostly use food you have.",
+    "update": "Update with my latest list",
+    "stop": "Stop",
+    "followed": "Your week now uses what's in your kitchen first.",
+    "stopped": "Your week no longer follows your kitchen.",
+    "readyTitle": "You can cook these now ({{count}})",
+    "readyNone": "Nothing with just these yet. The meals below need only one or two more things.",
+    "almostTitle": "Almost there: one or two things to buy",
+    "haveAll": "You have everything",
+    "need": "You'd need: {{list}}"
+  },
+  "costLevels": {
+    "1": "Lower cost",
+    "2": "Moderate cost",
+    "3": "Higher cost",
+    "help": "Cost level, from the meal's main ingredients"
   }
 }
